@@ -72,3 +72,4 @@ Housing API and renderer references: [generated catalog API](https://github.com/
 Version 0.4.1 adds housing previews; actual in-game framing and tooltip integration still require a Retail client check
 Version 0.4.2 prevents background tooltip processing from opening previews without a visible tooltip and hover intent, while retaining clicked chat-link previews
 Tooltip visibility is checked on the next tick because Blizzard processes item tooltip callbacks before showing the tooltip; stale queued item callbacks are discarded
+Version 0.5.1 clears previews during loading screens and closes hover previews when the mouse leaves the item or the tooltip changes. Clicked chat links keep their preview until the tooltip closes

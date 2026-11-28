@@ -10,6 +10,8 @@ local SPIN, MAX_SPIN = 0.6, 1.5
 local WIDTH, HEIGHT = SIZE, SIZE
 local spin = SPIN
 local preview
+local inWorld = false
+local pending = setmetatable({}, { __mode = "k" })
 
 local function readable(value)
   return value ~= nil and not (issecretvalue and issecretvalue(value))
@@ -158,20 +160,72 @@ local function loaded(model)
   still(model)
 end
 
+local function isItemControl(control, tooltip)
+  if not readable(control) or control == UIParent or control == WorldFrame or control == tooltip or control == preview
+    or (control.IsForbidden and control:IsForbidden()) or not control.IsVisible or not control:IsVisible() then return false end
+  local width, height = control:GetWidth(), control:GetHeight()
+  return readable(width) and readable(height) and width > 0 and width <= 400 and height > 0 and height <= 200
+end
+
+-- Resolve an actual tooltip owner or anchor, then require mouse focus on that control or a child of it
+local function hoverTarget(tooltip)
+  if tooltip == ItemRefTooltip then return tooltip end
+  local target = tooltip.GetOwner and tooltip:GetOwner()
+  if not isItemControl(target, tooltip) then
+    if not tooltip.GetPoint or tooltip:GetNumPoints() == 0 then return nil end
+    local _, anchor = tooltip:GetPoint(1)
+    if not isItemControl(anchor, tooltip) then return nil end
+    target = anchor
+  end
+  local focus
+  if GetMouseFoci then
+    local foci = GetMouseFoci()
+    focus = foci and foci[1]
+  elseif GetMouseFocus then
+    focus = GetMouseFocus()
+  end
+  while readable(focus) and focus ~= tooltip and focus ~= preview and focus ~= UIParent and focus ~= WorldFrame do
+    if focus == target then
+      local over = target:IsMouseOver()
+      return readable(over) and over == true and target or nil
+    end
+    if focus.IsForbidden and focus:IsForbidden() then return nil end
+    focus = focus.GetParent and focus:GetParent()
+  end
+end
+
+local function hasTooltipData(tooltip, data)
+  return not tooltip.GetPrimaryTooltipData or rawequal(tooltip:GetPrimaryTooltipData(), data)
+end
+
+local function tooltipVisible(tooltip)
+  if not tooltip or (tooltip.IsForbidden and tooltip:IsForbidden()) then return false end
+  local visible = tooltip:IsVisible()
+  return readable(visible) and visible == true
+end
+
+local function staleTooltip(tooltip, data)
+  if not tooltipVisible(tooltip) then return "tooltip hidden" end
+  if not hasTooltipData(tooltip, data) then return "tooltip item changed" end
+end
+
 local function build()
   local frame = CreateFrame("Frame", "WoWCompanionMountPreview", UIParent, "BackdropTemplate")
   frame:SetSize(WIDTH, HEIGHT)
   frame:SetFrameStrata("TOOLTIP")
   frame:SetBackdrop({ bgFile = "Interface/Tooltips/UI-Tooltip-Background", edgeFile = "Interface/Tooltips/UI-Tooltip-Border", tile = true, tileSize = 16, edgeSize = 16, insets = { left = 4, right = 4, top = 4, bottom = 4 } })
   frame:SetBackdropColor(0.05, 0.05, 0.07, 0.95)
+  frame:EnableMouse(false)
   frame:Hide()
   local model = CreateFrame("PlayerModel", nil, frame)
+  model:EnableMouse(false)
   model:SetPoint("TOPLEFT", 6, -6)
   model:SetPoint("BOTTOMRIGHT", -6, 6)
   frame.model = model
   model:SetScript("OnModelLoaded", loaded)
   -- Appearance sets are tried on your own character, the way the game's dressing room does
   local dress = CreateFrame("DressUpModel", nil, frame)
+  dress:EnableMouse(false)
   dress:SetPoint("TOPLEFT", 6, -6)
   dress:SetPoint("BOTTOMRIGHT", -6, 6)
   dress:Hide()
@@ -189,27 +243,29 @@ local function build()
   frame.status:SetPoint("BOTTOM", 0, 9)
   frame.facing = 0
   frame:SetScript("OnUpdate", function(self, elapsed)
-    self.facing = (self.facing + elapsed * spin) % (2 * math.pi)
-    if self.housingActor then self.housingActor:SetYaw(self.facing)
-    elseif self.active then self.active:SetRotation(self.facing) end
-    -- The tooltip is followed every frame: it can move, and its own hide events are not always delivered
-    local owner = self.owner
-    local gone = (not owner or not owner:IsShown()) and "tooltip hidden"
-    -- The tooltip can stay shown after the cursor leaves, so the item under the cursor decides
-    local button = not gone and (self.item or (owner.GetOwner and owner:GetOwner()))
-    if button and button.IsMouseOver then
-      local ok, away = pcall(function() return button:IsMouseOver() == false end)
-      if ok and away then gone = "cursor left the item" end
-    end
-    if gone then
+    local tooltip = self.owner
+    local ok, stale = pcall(staleTooltip, tooltip, self.data)
+    if not ok or stale then
       self.goneFor = (self.goneFor or 0) + elapsed
-      if self.goneFor >= GRACE then ns.hideReason = gone ns.hide() end
+      if self.goneFor >= GRACE then
+        ns.hideReason = ok and stale or "tooltip unavailable"
+        ns.hide()
+      end
+      return
+    end
+    local hovering, target = pcall(hoverTarget, tooltip)
+    if not hovering or target ~= (self.item or tooltip) then
+      ns.hideReason = "cursor left the item"
+      ns.hide()
       return
     end
     self.goneFor = 0
+    self.facing = (self.facing + elapsed * spin) % (2 * math.pi)
+    if self.housingActor then call(self.housingActor, "SetYaw", self.facing)
+    elseif self.active then call(self.active, "SetRotation", self.facing) end
     -- A frame script error would repeat every frame, so placement problems are recorded instead
-    local ok, err = pcall(self.place, owner)
-    if not ok then ns.mountPreviewError = err end
+    local placed, err = pcall(self.place, tooltip)
+    if not placed then ns.mountPreviewError = err end
   end)
   return frame
 end
@@ -221,21 +277,6 @@ local function rect(frame)
   if not ok or not readable(left) or not readable(bottom) or not readable(width) or not readable(height) then return nil end
   local scale = frame:GetEffectiveScale() / UIParent:GetEffectiveScale()
   return left * scale, bottom * scale, width * scale, height * scale
-end
-
--- The frame under the cursor when the tooltip opened, if it is item sized; tooltip owners can be a whole window
-local function hoveredItem(tooltip)
-  local focus
-  if GetMouseFoci then
-    local foci = GetMouseFoci()
-    focus = foci and foci[1]
-  elseif GetMouseFocus then
-    focus = GetMouseFocus()
-  end
-  if not focus or focus == WorldFrame or focus == UIParent or focus == tooltip or focus == preview then return nil end
-  local _, _, width, height = rect(focus)
-  if not width or width > 400 or height > 200 then return nil end
-  return focus
 end
 
 local function overlaps(x, top, left, bottom, width, height)
@@ -279,7 +320,7 @@ end
 local function hide(tooltip)
   if preview and (not tooltip or preview.owner == tooltip) then
     ns.hides = (ns.hides or 0) + 1
-    preview.owner, preview.item, preview.key = nil, nil, nil
+    preview.owner, preview.item, preview.data, preview.key = nil, nil, nil, nil
     preview:Hide()
   end
 end
@@ -311,14 +352,14 @@ function ns.previewSettingsChanged()
   if not enabled() then hide() end
 end
 
-local function show(tooltip, found)
+local function show(tooltip, data, target, found)
   preview = preview or build()
   readLook()
   preview.place = place
   preview.owner = tooltip
+  preview.data = data
   preview.goneFor = 0
-  -- Tooltips refresh while hovered; the item is only looked up when the cursor is over one
-  preview.item = hoveredItem(tooltip) or preview.item
+  preview.item = target ~= tooltip and target or nil
   place(tooltip)
   preview:Show()
   -- Tooltips refresh while hovered; the model is only reloaded when what it shows changes
@@ -406,7 +447,7 @@ local function record()
   ns.debug = WoWCompanionDB.mountDebug
 end
 
-local function onItem(tooltip, data)
+local function onItem(tooltip, data, target)
   ns.hovers = (ns.hovers or 0) + 1
   if not tooltip or (tooltip.IsForbidden and tooltip:IsForbidden()) then ns.last = "tooltip unavailable" return end
   local itemID = data and data.id
@@ -432,33 +473,19 @@ local function onItem(tooltip, data)
     end
   end
   ns.last = "item " .. tostring(itemID) .. ": " .. (found and (found.kind == "mount" and ("mount display " .. tostring(found.displayID)) or found.kind == "set" and (found.key .. " with " .. found.total .. " appearances") or found.key) or table.concat(reasons, ", "))
-  if found then show(tooltip, found) else hide(tooltip) end
+  if found then show(tooltip, data, target, found) else hide(tooltip) end
   record()
 end
 
 if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
   ns.hooked = true
-  local pending = setmetatable({}, { __mode = "k" })
-  local function isHovered(frame)
-    if not frame or frame == UIParent or frame == WorldFrame or frame == preview or not frame.IsMouseOver then return false end
-    local ok, over = pcall(frame.IsMouseOver, frame)
-    return ok and readable(over) and over == true
-  end
-  local function hasIntent(tooltip)
-    -- ItemRefTooltip is explicitly opened by clicking a chat item link
-    local name = tooltip.GetName and tooltip:GetName()
-    if readable(name) and name == "ItemRefTooltip" then return true end
-    local owner = tooltip.GetOwner and tooltip:GetOwner()
-    if isHovered(owner) then return true end
-    local foci = GetMouseFoci and GetMouseFoci() or { GetMouseFocus and GetMouseFocus() }
-    for _, focus in ipairs(foci or {}) do
-      if focus ~= tooltip and isHovered(focus) then return true end
-    end
-    return false
-  end
   -- A preview problem must never break the game's own tooltips
   TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
-    if not tooltip or (tooltip.IsForbidden and tooltip:IsForbidden()) then return end
+    if not inWorld or not readable(tooltip) or (tooltip.IsForbidden and tooltip:IsForbidden()) then return end
+    local ok, target = pcall(function()
+      if hasTooltipData(tooltip, data) then return hoverTarget(tooltip) end
+    end)
+    if not ok or not target then return end
     local request = {}
     pending[tooltip] = request
     -- Post-calls run before Blizzard calls Show; wait one tick rather than
@@ -467,13 +494,8 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
       if pending[tooltip] ~= request then return end
       pending[tooltip] = nil
       local ok, err = pcall(function()
-        if tooltip.IsForbidden and tooltip:IsForbidden() then return end
-        if not tooltip:IsVisible() or not hasIntent(tooltip) then
-          ns.last = "tooltip not visible or not hovered"
-          hide(tooltip)
-          return
-        end
-        onItem(tooltip, data)
+        if staleTooltip(tooltip, data) or hoverTarget(tooltip) ~= target then return end
+        onItem(tooltip, data, target)
       end)
       if not ok then
         pcall(hide, tooltip)
@@ -488,7 +510,19 @@ end
 
 local loader = CreateFrame("Frame")
 loader:RegisterEvent("PLAYER_LOGIN")
-loader:SetScript("OnEvent", record)
+loader:RegisterEvent("PLAYER_ENTERING_WORLD")
+loader:RegisterEvent("PLAYER_LEAVING_WORLD")
+loader:SetScript("OnEvent", function(_, event)
+  if event ~= "PLAYER_LOGIN" then
+    inWorld = event == "PLAYER_ENTERING_WORLD"
+    for tooltip in pairs(pending) do pending[tooltip] = nil end
+    if preview and preview.owner then
+      ns.hideReason = "world transition"
+      hide()
+    end
+  end
+  record()
+end)
 
 local function say(text) print("WOW Companion " .. text) end
 
