@@ -3,7 +3,7 @@
 local _, ns = ...
 ns = ns or {}
 
-local VERSION = "0.5.0"
+local VERSION = "0.5.1"
 local KINDS = {
   { key = "mounts", name = "Mounts", tip = "The mount an item teaches, and whether you have collected it", icon = "Interface/Icons/Ability_Mount_RidingHorse" },
   { key = "pets", name = "Battle pets", tip = "The pet an item teaches, and how many of it you own", icon = "Interface/Icons/INV_Box_PetCarrier_01" },

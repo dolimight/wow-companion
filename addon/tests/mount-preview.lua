@@ -19,22 +19,29 @@ local function region(name)
   function methods.SetBackdrop() end
   function methods.SetBackdropColor() end
   function methods.SetPoint(self, ...) table.insert(self.points, { ... }) end
+  function methods.GetPoint(self, index)
+    local point = self.points[index or 1]
+    return point[1], point[2], point[3], point[4], point[5]
+  end
   function methods.ClearAllPoints(self) self.points = {} end
   function methods.SetWidth() end
-  function methods.RegisterEvent() end
+  function methods.RegisterEvent(self, event) self.events = self.events or {}; self.events[event] = true end
   function methods.SetAllPoints() end
   function methods.SetFrameLevel() end
   function methods.GetFrameLevel() return 1 end
   function methods.IsMouseOver(self) return self.hovered ~= false end
   function methods.IsShown(self) return self.shown end
-  function methods.IsVisible(self) return self.shown end
+  function methods.IsVisible(self) return self.shown and self.visible ~= false end
+  function methods.EnableMouse(self, enabled) self.mouseEnabled = enabled end
   function methods.GetLeft(self) return self.points[1] and self.points[1][4] or nil end
   function methods.GetTop(self) return self.points[1] and self.points[1][5] or nil end
-  function methods.GetWidth(self) return self.width or 240 end
-  function methods.GetHeight(self) return self.height or 290 end
+  function methods.GetWidth(self) return self.width or (self.rect and self.rect[3]) or 240 end
+  function methods.GetHeight(self) return self.height or (self.rect and self.rect[4]) or 290 end
   function methods.GetRect(self) if self.rect then return self.rect[1], self.rect[2], self.rect[3], self.rect[4] end end
   function methods.GetOwner(self) return self.owner end
+  function methods.GetParent(self) return self.parent end
   function methods.GetItem(self) return "name", self.link, 1 end
+  function methods.GetPrimaryTooltipData(self) return self.data end
   function methods.SetCamDistanceScale(self, scale) self.cameraDistance = scale end
   function methods.RefreshCamera(self) self.refreshed = (self.refreshed or 0) + 1 end
   function methods.SetPortraitZoom(self, zoom) self.zoom = zoom end
@@ -62,7 +69,7 @@ local function region(name)
   return setmetatable(frame, { __index = methods })
 end
 
-local function load(saved)
+local function load(saved, startInWorld)
   local state = { calls = 0, mounts = { [100] = { mountID = 7, display = 5555, name = "Test Drake", collected = true }, [200] = { mountID = 8, display = 6666, name = "Rare Cat", collected = false } } }
   WoWCompanionDB = saved
   print = function(text) state.printed = text end
@@ -73,6 +80,13 @@ local function load(saved)
   GetCursorPosition = function() return 500, 400 end
   GetMouseFoci = function() return { state.focus } end
   state.focus = region("HoveredItemButton")
+  state.focus.width, state.focus.height = 40, 40
+  function state.tooltip(name)
+    local tooltip = region(name or "GameTooltip")
+    tooltip.owner = state.focus
+    return tooltip
+  end
+  ItemRefTooltip = state.tooltip("ItemRefTooltip")
   state.timers = {}
   C_Timer = { After = function(_, callback) table.insert(state.timers, callback) end }
   function state.flush()
@@ -84,6 +98,7 @@ local function load(saved)
     local frame = region(name)
     frame.kind = kind
     frame.template = template
+    frame.parent = parent
     if kind == "ModelScene" then
       frame.actor = region()
       function frame.actor:SetModelByFileID(asset) self.asset = asset; self.loads = (self.loads or 0) + 1 end
@@ -93,6 +108,7 @@ local function load(saved)
     end
     state.created = (state.created or 0) + 1
     if name then state[name] = frame end
+    if not name and not parent then state.loader = frame end
     return frame
   end
   C_MountJournal = {
@@ -117,12 +133,21 @@ local function load(saved)
   }
   TooltipDataProcessor = { AddTooltipPostCall = function(kind, callback)
     state.kind = kind
-    state.rawCallback = callback
-    state.callback = function(tooltip, data) callback(tooltip, data); state.flush() end
+    state.postCall = callback
+    state.rawCallback = function(tooltip, data)
+      if tooltip then tooltip.data = data end
+      callback(tooltip, data)
+    end
+    state.callback = function(tooltip, data) state.rawCallback(tooltip, data); state.flush() end
   end }
   local ns = {}
   assert(loadfile("addon/MountPreview.lua"))("WoWCompanion", ns)
   state.ns = ns
+  function state.event(event)
+    check(state.loader.events[event], "missing event registration for " .. event)
+    state.loader.scripts.OnEvent(state.loader, event)
+  end
+  if startInWorld ~= false then state.event("PLAYER_ENTERING_WORLD") end
   -- The addon's own login listener is not part of what the tests count
   state.created = nil
   return state
@@ -135,15 +160,17 @@ end)
 
 test("shows the mount display beside a mount item tooltip", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 100 })
   check(state.created == 4, "expected a frame, two models, and a label layer")
+  local preview = state.WoWCompanionMountPreview
+  check(preview.mouseEnabled == false and preview.model.mouseEnabled == false and preview.dress.mouseEnabled == false, "preview intercepts clicks")
 end)
 
 test("a refreshed tooltip does not reload the model and a second mount does", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   local models = {}
   local original = CreateFrame
@@ -164,7 +191,7 @@ end)
 
 test("non-mount items and secret values leave tooltips alone", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 999 })
   check(state.created == nil, "frame built for a non-mount item")
@@ -179,7 +206,7 @@ end)
 test("errors from the game never escape the tooltip hook", function()
   local state = load({})
   CreateFrame = function() error("boom") end
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 100 })
   check(state.ns.mountPreviewError, "error was not recorded")
@@ -188,7 +215,7 @@ end)
 test("mount command stores the preference and hides the preview", function()
   local saved = {}
   local state = load(saved)
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 100 })
   check(state.ns.command("mount off") == true, "command not handled")
@@ -202,7 +229,7 @@ end)
 
 test("debug reports what the last hover found", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 999 })
   check(state.ns.last == "item 999: housing catalog unavailable, not a mount item, not an appearance set, not a pet item, not wearable", "reason missing")
@@ -214,7 +241,7 @@ end)
 test("diagnostics are written to the saved data", function()
   local saved = {}
   local state = load(saved)
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 100 })
   check(saved.mountDebug and saved.mountDebug.hooked and saved.mountDebug.shown and saved.mountDebug.getMountFromItem, "debug missing")
@@ -223,13 +250,13 @@ end)
 
 test("sits below the hovered item, then beside the tooltip, then by the cursor", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   -- The tooltip's owner is the whole vendor window, which must not be mistaken for the item
   tooltip.owner = region("MerchantFrame")
   tooltip.owner.rect = { 50, 400, 340, 600 }
   tooltip.rect = { 100, 600, 300, 120 }
-  state.focus = region("MerchantItem3ItemButton")
   state.focus.rect = { 600, 500, 150, 40 }
+  tooltip:SetPoint("LEFT", state.focus, "RIGHT")
   state.callback(tooltip, { id = 100 })
   local point = state.WoWCompanionMountPreview.points[1]
   check(point[1] == "TOPLEFT" and point[2] == UIParent and point[3] == "BOTTOMLEFT", "not anchored to the screen")
@@ -237,12 +264,10 @@ test("sits below the hovered item, then beside the tooltip, then by the cursor",
   state.focus.rect = { 600, 100, 150, 40 }
   state.callback(tooltip, { id = 100 })
   check(state.WoWCompanionMountPreview.points[1][5] == 100 + 40 + 4 + 260, "did not open above near the bottom")
-  state.ns.hide()
-  state.focus = tooltip.owner
+  state.focus.rect = nil
   state.callback(tooltip, { id = 100 })
   check(state.ns.placedBy == "tooltip" and state.WoWCompanionMountPreview.points[1][4] == 404, "window treated as the item")
-  state.ns.hide()
-  tooltip.rect, state.focus = nil, nil
+  tooltip.rect = nil
   state.callback(tooltip, { id = 100 })
   check(state.ns.placedBy == "cursor" and state.WoWCompanionMountPreview.points[1][4] == 524, "cursor not used")
 end)
@@ -250,7 +275,7 @@ end)
 test("is square", function()
   local state = load({})
   check(state.WoWCompanionMountPreview == nil, "built before a hover")
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 100 })
   local frame = state.WoWCompanionMountPreview
@@ -259,8 +284,7 @@ end)
 
 test("follows the item and hides when the tooltip goes away or the cursor leaves", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
-  state.focus = region("Button")
+  local tooltip = state.tooltip()
   state.focus.rect = { 600, 300, 150, 40 }
   tooltip.shown = true
   state.callback(tooltip, { id = 100 })
@@ -288,7 +312,7 @@ test("an ensemble is tried on the player and counts collected appearances", func
     if kind == "DressUpModel" then dress = frame end
     return frame
   end
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 300 })
   local preview = state.WoWCompanionMountPreview
@@ -304,7 +328,7 @@ end)
 
 test("a pet item shows the pet with how many you own", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 400 })
   local preview = state.WoWCompanionMountPreview
@@ -314,7 +338,7 @@ end)
 
 test("wearable gear is tried on by itself and skips comparison tooltips", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 500, hyperlink = "|Hitem:500::|h[Test Helm]|h" })
   local preview = state.WoWCompanionMountPreview
@@ -330,7 +354,7 @@ test("each kind can be turned off on its own", function()
   local saved = {}
   local state = load(saved)
   check(state.ns.command("preview items off") == true and saved.settings.previews.items == false, "items not turned off")
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 500 })
   check(state.created == nil, "item shown while off")
@@ -341,7 +365,7 @@ end)
 
 test("a tooltip that blinks while rebuilding does not make the preview flicker", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   tooltip.shown = true
   state.callback(tooltip, { id = 100 })
@@ -362,8 +386,7 @@ end)
 
 test("moves beside the tooltip when the tooltip covers the spot below the item", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
-  state.focus = region("CharacterHeadSlot")
+  local tooltip = state.tooltip()
   state.focus.rect = { 60, 800, 40, 40 }
   -- The tooltip opens to the right of the slot and runs down over where the preview would go
   tooltip.rect = { 100, 400, 250, 440 }
@@ -374,7 +397,7 @@ end)
 
 test("uses the tooltip's exact item link when the data has none", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   tooltip.link = "|Hitem:500::::::::90:250::6:1:1234|h[Hero Helm]|h"
   state.callback(tooltip, { id = 500 })
@@ -389,7 +412,7 @@ local function housing(state, changes)
   local info = { entryType = Enum.HousingCatalogEntryType.Decor, asset = 123456, name = "Test Chair", totalNumStored = 2, totalNumPlaced = 1, remainingRedeemable = 3 }
   for key, value in pairs(changes or {}) do info[key] = value end
   C_HousingCatalog = { GetCatalogEntryInfoByItem = function(id) if id == 600 then return info end end }
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   return tooltip, info
 end
@@ -455,7 +478,7 @@ end)
 test("missing and failing housing APIs preserve ordinary previews", function()
   local state = load({})
   C_HousingCatalog = { GetCatalogEntryInfoByItem = function() error("unavailable") end }
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   state.callback(tooltip, { id = 100 })
   check(state.WoWCompanionMountPreview.model.display == 5555 and not state.ns.mountPreviewError, "housing error broke mount preview")
 end)
@@ -487,18 +510,89 @@ test("failed decor scene hides stale models and can recover", function()
   check(state.WoWCompanionMountPreview.housing.shown, "failed scene could not retry")
 end)
 
-test("login processing with no UI hover cannot open a preview", function()
+test("login processing cannot open a preview and the first world hover works", function()
+  local state = load({}, false)
+  local tooltip = state.tooltip()
+  state.event("PLAYER_LOGIN")
+  state.rawCallback(tooltip, { id = 100 })
+  state.event("PLAYER_ENTERING_WORLD")
+  state.flush()
+  check(not state.WoWCompanionMountPreview, "queued login work opened a preview")
+  state.callback(tooltip, { id = 100 })
+  check(state.WoWCompanionMountPreview.shown, "first hover in the world did not open the preview")
+end)
+
+test("unrelated UI and window background cannot open a preview", function()
   local state = load({})
-  state.focus = UIParent
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.owner = UIParent
   state.callback(tooltip, { id = 100 })
-  check(not state.WoWCompanionMountPreview, "login opened a preview without a hover")
+  check(not state.WoWCompanionMountPreview, "unrelated item-sized frame opened a preview")
+  local window = region("MerchantFrame")
+  tooltip.owner, state.focus = window, window
+  state.callback(tooltip, { id = 100 })
+  check(not state.WoWCompanionMountPreview, "a window background opened a preview")
+end)
+
+test("leaving an item closes its preview even when the same window keeps refreshing the tooltip", function()
+  local state = load({})
+  local button = state.focus
+  local tooltip = state.tooltip()
+  tooltip.owner = region("MerchantFrame")
+  button.parent = tooltip.owner
+  tooltip:SetPoint("LEFT", button, "RIGHT")
+  state.focus = region("ItemIconOverlay")
+  state.focus.parent = button
+  state.callback(tooltip, { id = 100 })
+  local preview = state.WoWCompanionMountPreview
+  check(preview.shown and preview.item == button, "an overlay on the item's control lost the hover")
+  state.focus = region("UnrelatedButton")
+  state.focus.parent = tooltip.owner
+  state.focus.width, state.focus.height = 40, 40
+  preview.scripts.OnUpdate(preview, 0.016)
+  check(not preview.shown, "a visible tooltip left its preview stuck when focus moved off the item")
+  state.callback(tooltip, { id = 100 })
+  check(not preview.shown, "a stale tooltip refresh reopened the preview on an unrelated control")
+end)
+
+test("world transitions close the preview and cancel queued work", function()
+  local state = load({})
+  local tooltip = state.tooltip()
+  state.callback(tooltip, { id = 100 })
+  local preview = state.WoWCompanionMountPreview
+  state.rawCallback(tooltip, { id = 200 })
+  state.event("PLAYER_LEAVING_WORLD")
+  check(not preview.shown, "preview stayed open through the loading screen")
+  state.event("PLAYER_ENTERING_WORLD")
+  state.flush()
+  check(not preview.shown, "pending tooltip opened a preview on world entry")
+end)
+
+test("tooltip content changes close the old preview without displaying queued stale data", function()
+  local state = load({})
+  local tooltip = state.tooltip()
+  state.callback(tooltip, { id = 100 })
+  local preview = state.WoWCompanionMountPreview
+  state.rawCallback(tooltip, { id = 200 })
+  tooltip.data = { type = "spell" }
+  state.flush()
+  check(preview.model.display == 5555, "processed a stale item after the tooltip switched content")
+  preview.scripts.OnUpdate(preview, 0.2)
+  check(not preview.shown, "model stayed open for a reused non-item tooltip")
+end)
+
+test("appended item data does not replace the primary item preview", function()
+  local state = load({})
+  local tooltip = state.tooltip()
+  state.rawCallback(tooltip, { id = 100 })
+  state.postCall(tooltip, { id = 200 })
+  state.flush()
+  check(state.WoWCompanionMountPreview.model.display == 5555, "appended item canceled the actual preview")
 end)
 
 test("hidden scanning tooltips never open a preview even while hovering UI", function()
   local state = load({})
-  local tooltip = region("HiddenScanTooltip")
+  local tooltip = state.tooltip("HiddenScanTooltip")
   tooltip:Hide()
   state.callback(tooltip, { id = 100 })
   check(not state.WoWCompanionMountPreview, "hidden scan opened a preview")
@@ -506,7 +600,7 @@ end)
 
 test("first hover waits for tooltip Show and skips stale queued item data", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip:Hide()
   state.rawCallback(tooltip, { id = 100 })
   check(not state.WoWCompanionMountPreview, "preview opened before tooltip Show")
@@ -518,7 +612,7 @@ end)
 
 test("leaving the item before deferred processing does not show a preview", function()
   local state = load({})
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   state.rawCallback(tooltip, { id = 100 })
   state.focus = nil
   state.flush()
@@ -528,15 +622,20 @@ end)
 test("clicked chat item links still preview without a hovered item", function()
   local state = load({})
   state.focus = nil
-  local tooltip = region("ItemRefTooltip")
+  local tooltip = ItemRefTooltip
   state.callback(tooltip, { id = 100 })
-  check(state.WoWCompanionMountPreview.model.display == 5555, "clicked chat link lost its preview")
+  local preview = state.WoWCompanionMountPreview
+  preview.scripts.OnUpdate(preview, 0.2)
+  check(preview.shown and preview.model.display == 5555, "clicked chat link lost its preview")
+  tooltip:Hide()
+  preview.scripts.OnUpdate(preview, 0.2)
+  check(not preview.shown, "closed chat link left its preview open")
 end)
 
 test("size and turn speed follow the settings and stay in range", function()
   local saved = { settings = { previewSize = 400, previewSpin = 0 } }
   local state = load(saved)
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 100 })
   local frame = state.WoWCompanionMountPreview
@@ -551,7 +650,7 @@ end)
 test("a settings change closes a preview whose kind was turned off", function()
   local saved = { settings = { previews = {} } }
   local state = load(saved)
-  local tooltip = region("GameTooltip")
+  local tooltip = state.tooltip()
   tooltip.rect = { 100, 600, 300, 120 }
   state.callback(tooltip, { id = 100 })
   local frame = state.WoWCompanionMountPreview
