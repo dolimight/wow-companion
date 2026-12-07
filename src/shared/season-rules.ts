@@ -6,8 +6,9 @@ import { socketRulesSchema } from './sockets'
 import { embellishmentRulesSchema } from './item-enhancements'
 
 export const rulesSourceSchema=z.object({title:z.string().min(1),url:z.string().url(),checkedAt:z.string().datetime()})
+const gameBuildSchema=z.string().regex(/^\d+(?:\.\d+)*$/)
 export const seasonRulesetSchema=z.object({
-  schemaVersion:z.literal(1).default(1),id:z.string().min(1),name:z.string().min(1),seasonId:z.string().min(1),builds:z.object({min:z.string().regex(/^\d+(?:\.\d+)*$/),max:z.string().regex(/^\d+(?:\.\d+)*$/)}),regions:z.array(z.string()).default([]),
+  schemaVersion:z.literal(1).default(1),id:z.string().min(1),name:z.string().min(1),seasonId:z.string().min(1),builds:z.object({min:gameBuildSchema,max:gameBuildSchema,additional:gameBuildSchema.array().optional()}),regions:z.array(z.string()).default([]),
   effectiveFrom:z.string().datetime(),effectiveUntil:z.string().datetime().nullable().default(null),status:z.enum(['active','announced','retired']),validated:z.boolean().default(false),sources:z.array(rulesSourceSchema).default([]),validationFixtures:z.array(z.string()).default([]),
   candidateCoverage:z.enum(['complete','partial','unknown']).default('unknown'),constraintsCoverage:z.enum(['complete','partial','unknown']).default('unknown'),
   upgradeTracks:z.array(z.object({id:z.string().min(1),name:z.string(),ranks:z.array(z.object({rank:z.number().int().positive(),itemLevel:z.number().nonnegative(),cost:z.array(currencyCostSchema).nullable(),discountRequired:z.boolean().optional()})).min(1),
@@ -48,7 +49,8 @@ export function rulesetRejectionReasons(rules:SeasonRuleset,context:EvaluationCo
   if(rules.sources.some(source=>Date.parse(source.checkedAt)>now+5*60_000))reasons.push('Ruleset source verification is dated in the future')
   if(rules.status!=='active')reasons.push(rules.status==='announced'?'These rules are announced, not available now':'These rules are retired')
   if(!Number.isFinite(now)||now<Date.parse(rules.effectiveFrom)||(rules.effectiveUntil&&now>=Date.parse(rules.effectiveUntil)))reasons.push('These rules are outside their effective interval')
-  if(!context.gameBuild||compareBuilds(context.gameBuild,rules.builds.min)<0||compareBuilds(context.gameBuild,rules.builds.max)>0)reasons.push('The installed game build is not supported by these rules')
+  const build=context.gameBuild
+  if(!build||(!rules.builds.additional?.includes(build)&&(compareBuilds(build,rules.builds.min)<0||compareBuilds(build,rules.builds.max)>0)))reasons.push('The installed game build is not supported by these rules')
   if(!context.seasonId||context.seasonId!==rules.seasonId)reasons.push('The current season is not established by these rules')
   if(context.rulesetId&&context.rulesetId!==rules.id)reasons.push('A different ruleset was requested')
   if(rules.regions.length&&(!context.region||!rules.regions.includes(context.region.toLowerCase())))reasons.push('The region is not supported by these rules')

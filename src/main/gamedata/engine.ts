@@ -2,7 +2,7 @@ import Database from 'better-sqlite3'
 import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { decodeBlp, encodePng } from './blp'
-import { LocalCasc } from './casc'
+import { EncryptedGameAssetError, LocalCasc } from './casc'
 import { Definitions } from './definitions'
 import { detectInstall, readInstall, type WowInstall } from './install'
 import { readHeader, readTable, type Row } from './wdc'
@@ -970,12 +970,12 @@ export class GameDataEngine {
   /** One model file read with its first skin; `geosets` keeps only those body pieces */
   private async modelPart(file: number, textureFor: (type: number, txid: number) => number | null, options: { geosets?: (available: Set<number>) => Set<number>; animations?: number[]; particleColor?: number } = {}): Promise<ModelPart | null> {
     const casc = await this.openCasc()
-    const m2 = readM2File(await casc.file(file))
+    const m2 = readM2File(await casc.file(file, true))
     const skinId = m2.skins[0]
     if (!skinId) return null
-    const skin = await casc.file(skinId)
+    const skin = await casc.file(skinId, true)
     const geosets = options.geosets?.(new Set(readSkin(skin).sections.map(section => section.id)))
-    return readM2(m2, file, { skin, textureFor, file: id => casc.file(id), geosets, animations: options.animations, particleColors: options.particleColor ? await this.particleColors(options.particleColor) : undefined })
+    return readM2(m2, file, { skin, textureFor, file: id => casc.file(id, true), geosets, animations: options.animations, particleColors: options.particleColor ? await this.particleColors(options.particleColor) : undefined })
   }
 
   /** A display's particle colours from ParticleColor: start, middle, and end for each of its three slots, as RGB */
@@ -1041,6 +1041,7 @@ export class GameDataEngine {
       const found = await this.itemDisplay(itemId, modifiedAppearanceId)
       if (!found || found.itemId !== itemId) return null
       const parts: ModelPart[] = []
+      let encrypted: EncryptedGameAssetError | undefined
       // Shoulders have a model per side; other items show their main model, since a helmet's second one is a variant
       const shown = this.item(itemId)?.inventoryType === 3 ? found.resources : found.resources.slice(0, 1)
       for (const [slot, resource] of shown.entries()) {
@@ -1048,8 +1049,14 @@ export class GameDataEngine {
         if (!file) continue
         // Texture type 0 is a file named by the model; the display fills the others, such as the item's own texture (2) and
         // glow layers (3 and 4). A type the display leaves out stays empty
-        try { const part = await this.modelPart(file, (type, txid) => type === 0 ? txid || null : found.slotTexture(slot, type), { particleColor: found.particleColor }); if (part) parts.push(part) } catch { /* a model this build can't read is left out */ }
+        try {
+          const part = await this.modelPart(file, (type, txid) => type === 0 ? txid || null : found.slotTexture(slot, type), { particleColor: found.particleColor })
+          if (part) parts.push(part)
+        } catch (error) {
+          if (error instanceof EncryptedGameAssetError) encrypted = error
+        }
       }
+      if (!parts.length && encrypted) throw encrypted
       return parts.length ? { itemId, parts } : null
     })
   }

@@ -14,7 +14,7 @@ It also saves the in-game Mythic+ score for the current season, so the app updat
 Season bests per dungeon (the best timed and best overtime key, with the dungeon timer) feed the app's Key range view
 Appearance collection, exact transmog/customization coverage, raid and PvP ratings, and legal item-level ceilings remain unknown
 
-The interface marker targets Retail 12.1.5 and the implementation uses guarded contemporary equipment APIs
+The interface marker targets Retail 12.1.7 and the implementation uses guarded contemporary equipment APIs
 Real client installation and gear-change verification are still required; this repository's automated tests validate desktop import behavior rather than execution inside WoW
 If the client reports the addon as out of date, verify its APIs against the current client before updating the interface marker
 

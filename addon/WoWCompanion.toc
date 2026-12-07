@@ -1,8 +1,8 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: WOW Companion
 ## Notes: Local roster snapshots, automatic favorite companion summoning, and 3D previews of mounts, pets, appearance sets, gear, and housing decor on hover
 ## Author: Local companion
-## Version: 0.5.1
+## Version: 0.5.2
 ## IconTexture: Interface/Icons/INV_Box_PetCarrier_01
 ## AddonCompartmentFunc: WoWCompanion_OnAddonCompartmentClick
 ## SavedVariables: WoWCompanionDB
