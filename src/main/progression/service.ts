@@ -45,6 +45,7 @@ export function createProgressionService(options:{
       const now=(options.now?.()??new Date()).toISOString()
       const installedBuild=options.installedBuild()
       const gameBuild=installedBuild??current.gameBuild
+      const clientEvidenceMatches=!!gameBuild&&clientEvidence.bonusRankBuilds.includes(gameBuild)
       const metadataBuild=options.metadataBuild?.()
       const metadataUsable=!options.metadataBuild||(!!gameBuild&&metadataBuild===gameBuild)
       const observedInventory=(current.inventoryObservations??[]).filter(location=>location.location==='bags'||location.location==='bank')
@@ -56,7 +57,7 @@ export function createProgressionService(options:{
       function enrich(item:GearItem):GearItem{
         const known=item.itemId?byId.get(item.itemId):undefined
         let value=known?{...item,inventoryType:known.inventoryType,requiredLevel:known.requiredLevel,classId:known.classId,subclassId:known.subclassId,allowableClassMask:known.allowableClassMask,specIds:known.specIds,primaryStats:known.primaryStats}:item
-        if(gameBuild===clientEvidence.build&&!value.upgradeTrackId){
+        if(clientEvidenceMatches&&!value.upgradeTrackId){
           const mappings=(value.bonusIds??[]).map(bonus=>(clientEvidence.bonusRanks as Record<string,{trackId:string;rank:number;itemLevel:number}>)[String(bonus)]).filter(Boolean)
           if(mappings.length===1&&mappings[0]!.itemLevel===value.itemLevel)value={...value,upgradeTrackId:mappings[0]!.trackId,upgradeRank:mappings[0]!.rank}
         }
@@ -92,7 +93,7 @@ export function createProgressionService(options:{
       const candidates=ruleset?(options.rules?candidateCatalogSchema.parse(bundle.candidates):bundle.candidates)[ruleset.id]??[]:[]
       const input={baseline,inventory,candidates,ruleset,preferences,context}
       const result=options.evaluator?await options.evaluator(input):evaluateProgression(input)
-      if(ruleset)result.seasonReference={tracks:ruleset.upgradeTracks,candidateCount:candidates.length,candidateCoverage:ruleset.candidateCoverage,constraintsCoverage:ruleset.constraintsCoverage,limitations:gameBuild===clientEvidence.build?clientEvidence.limitations:[]}
+      if(ruleset)result.seasonReference={tracks:ruleset.upgradeTracks,candidateCount:candidates.length,candidateCoverage:ruleset.candidateCoverage,constraintsCoverage:ruleset.constraintsCoverage,limitations:clientEvidenceMatches?clientEvidence.limitations:[]}
       if(current.inventoryObservations?.length)result.assumptions.push('Owned candidates include equipped, bag and observed personal-bank items; Vault choices remain mutually exclusive unclaimed rewards')
       if(!ruleset)result.unresolved.push(catalog.rulesets.length?'No uniquely validated ruleset covers this build, date, and region':'No verified seasonal rules are installed for this game build')
       if(!metadataUsable){

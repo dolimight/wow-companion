@@ -2,9 +2,9 @@
 
 The production catalog deliberately contains no verified seasonal ceiling yet
 
-The installed client last reviewed was 12.1.5.70783. Between 70575 and 70688 the ItemBonus, ItemScalingConfig and ItemBonusTreeNode tables changed, but regenerating produced identical upgrade tracks, costs, and all 4,434 candidate item levels. 70783 matched 70688 on every reviewed table hash, track, cost, and candidate, so the ruleset covers 70688 through 70783
+The rules cover 12.1.5.70688 through 12.1.5.70783 and the separately verified 12.1.7.71319 build. The 12.1.7 tables produced the same upgrade tracks, base costs, bonus-to-rank mappings, and 4,434 candidate records. The candidates retain their original evidence references and the bundle records the new table hashes
 
-Rules have no fixed expiry: the supported build range is the guard, so a new client build turns them off until it is reviewed, and an unchanged build keeps working The local item index is not an exhaustive source of legal, obtainable reward variants, and published base upgrade tracks do not establish every current-season exception
+Rules have no fixed expiry. A new client build needs verification before it can use the rules. The local item index covers part of the obtainable reward pool, and published base upgrade tracks establish only part of the current season’s exceptions
 
 ## Adding a supported ruleset
 
@@ -21,6 +21,7 @@ Synthetic rules and items belong in test fixtures only and never in this product
 Primary references checked:
 
 - [Blizzard 12.1.5 update notes](https://worldofwarcraft.blizzard.com/en-us/news/24304162/1215-content-update-notes)
+- [Blizzard 12.1.7 update notes](https://worldofwarcraft.blizzard.com/en-us/news/24317868/midnight-echoes-of-the-worldcore-content-update-notes)
 - [Client item upgrade API declarations](https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemUpgradeDocumentation.lua)
 - [Client currency API declarations](https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/CurrencyInfoDocumentation.lua)
 

@@ -1,21 +1,22 @@
-/** Explicit maintenance command: npx tsx scripts/build-season-bundle.ts <matching-item-index.sqlite>
+/** Explicit maintenance command: node --import tsx scripts/build-season-bundle.ts <matching-item-index.sqlite>
  * Reads the installed client's numeric tables and a matching read-only item index
  * It never promotes unresolved server conditions into complete reward coverage
  */
 import Database from 'better-sqlite3'
+import { deepStrictEqual } from 'node:assert'
 import {createHash} from 'node:crypto'
-import {mkdir,writeFile} from 'node:fs/promises'
+import {readFile,writeFile} from 'node:fs/promises'
 import {detectInstall} from '../src/main/gamedata/install'
 import {LocalCasc} from '../src/main/gamedata/casc'
 import {Definitions} from '../src/main/gamedata/definitions'
 import {readHeader,readTable,type Row} from '../src/main/gamedata/wdc'
-import {seasonRulesetSchema} from '../src/shared/season-rules'
+import {seasonRulesetSchema,type SeasonRulesCatalog} from '../src/shared/season-rules'
 import {gearItemSchema} from '../src/shared/domain'
 import {toItemVariant,type ItemVariant} from '../src/shared/gear-variants'
 import {gearSlotsForInventoryType} from '../src/shared/gamedata'
-// Each build is reviewed before it is supported; the range runs from the first reviewed build to this one
+// A later patch is reviewed individually. Keep the prior verified range without implying the gap was tested
 // Keys and first availability stay tied to the first review, so saved references survive a re-review of a later build
-const reviewedSince='12.1.5.70688',firstReviewedAt='2026-11-02T20:27:28.597Z',version='12.1.5.70783',install=await detectInstall()
+const reviewedSince='12.1.5.70688',reviewedThrough='12.1.5.70783',firstReviewedAt='2026-11-02T20:27:28.597Z',version='12.1.7.71319',install=await detectInstall()
 if(!install||install.build.version!==version)throw Error(`This reviewed mapping supports exactly ${version}; review another build before generating its rules`)
 if(!process.argv[2])throw Error('Pass the path of the matching item index')
 const index=new Database(process.argv[2],{readonly:true,fileMustExist:true})
@@ -102,10 +103,26 @@ try{
     for(const [key,variant]of possibilities)for(const slot of slots)candidates.push(toItemVariant(gearItemSchema.parse({slot,itemId,name:item.name,itemLevel:variant.itemLevel,inventoryType:item.inventory_type,classId:item.class_id,subclassId:item.subclass_id,requiredLevel:item.required_level,allowableClassMask:item.allowable_class_mask,specIds:item.spec_ids?JSON.parse(String(item.spec_ids)):null,primaryStats:item.primary_stats?JSON.parse(String(item.primary_stats)):null,bonusIds:variant.bonusIds,upgradeTrackId:variant.trackId,upgradeRank:variant.rank}),{variantKey:`client:${reviewedSince}:${itemId}:${key}:${slot}`,owned:false,coverage:'partial',source,availableFrom:firstReviewedAt,currencyCost:null,evidenceRefs:[{id:`client:${reviewedSince}:journal:${reward.ID}`,contentHash:hashes.JournalEncounterItem!}]}))
   }
   const unique=[...new Map(candidates.map(item=>[item.variantKey,item])).values()]
-  const rules=seasonRulesetSchema.parse({schemaVersion:1,id,name:'Midnight Season 2 · installed-client reference',seasonId:'midnight-season-2',builds:{min:reviewedSince,max:version},regions:['us','eu','kr','tw'],effectiveFrom:checkedAt,effectiveUntil:null,status:'active',validated:true,sources:[{title:`Installed Retail ${version} numeric tables · mapping definitions`,url:'https://github.com/wowdev/WoWDBDefs',checkedAt},{title:'Blizzard 12.1.5 content notes',url:'https://news.blizzard.com/en-gb/article/24304162/12-1-5-content-update-notes',checkedAt},{title:'Blizzard hotfixes · Venomstone item-level correction',url:'https://news.blizzard.com/en-gb/article/24307310/hotfixes-october-27-2026',checkedAt}],validationFixtures:['src/main/progression/season-bundle.test.ts'],candidateCoverage:'partial',constraintsCoverage:'partial',upgradeTracks:tracks,ascension,sockets,embellishments,crafting})
-  await mkdir('data/season-rules',{recursive:true})
+  const readJson = async <T,>(name: string): Promise<T> => JSON.parse(await readFile(`data/season-rules/${name}.json`, 'utf8'))
+  const previous = seasonRulesetSchema.parse((await readJson<SeasonRulesCatalog>('catalog')).rulesets.find(rule => rule.id === id))
+  const previousEvidence = await readJson<{ bonusRanks: typeof bonusRanks; tableHashes: Record<string, string>; candidateJournalHash?: string }>('client-evidence')
+  const previousCandidates = (await readJson<Record<string, ItemVariant[]>>('candidates'))[id]!
+  // Keep stable variant keys and evidence references only after verifying identical records from the new build
+  const records = (items: ItemVariant[]) => new Map(items.map(({ evidenceRefs: _evidence, ...item }) => [item.variantKey, item]))
+  deepStrictEqual(records(unique), records(previousCandidates), 'Seasonal reward variants changed; review them before sharing rules across builds')
+  deepStrictEqual(bonusRanks, previousEvidence.bonusRanks, 'The reviewed bonus-to-rank mapping changed')
+  deepStrictEqual({ tracks, ascension, sockets, embellishments, crafting }, {
+    tracks: previous.upgradeTracks, ascension: previous.ascension, sockets: previous.sockets, embellishments: previous.embellishments, crafting: previous.crafting,
+  }, 'Seasonal costs, item levels or restrictions changed; review them before sharing rules across builds')
+  const published = [
+    { title: `Installed Retail ${version} numeric tables · mapping definitions`, url: 'https://github.com/wowdev/WoWDBDefs', checkedAt },
+    { title: 'Blizzard 12.1.7 content notes', url: 'https://worldofwarcraft.blizzard.com/en-us/news/24317868/midnight-echoes-of-the-worldcore-content-update-notes', checkedAt },
+    { title: 'Blizzard · Midnight Season 2 reward hotfix', url: 'https://worldofwarcraft.blizzard.com/en-us/news/24316984/reflecting-on-midnight-season-2-rewards-and-upcoming-reward-changes', checkedAt },
+  ]
+  const rules = seasonRulesetSchema.parse({ ...previous, builds: { min: reviewedSince, max: reviewedThrough, additional: [version] },
+    sources: [...previous.sources.filter(source => !published.some(review => review.title === source.title)), ...published],
+  })
   await writeFile('data/season-rules/catalog.json',JSON.stringify({schemaVersion:1,rulesets:[rules]},null,2)+'\n')
-  await writeFile('data/season-rules/candidates.json',JSON.stringify({[id]:unique},null,2)+'\n')
-  await writeFile('data/season-rules/client-evidence.json',JSON.stringify({schemaVersion:1,build:version,checkedAt,tableHashes:hashes,bonusRanks,currencyNames:Object.fromEntries([3442,3443,3444,3445,3446].map(id=>[id,table('CurrencyTypes').get(id)?.Name_lang])),currencyIcons:Object.fromEntries([3442,3443,3444,3445,3446].map(id=>[id,Number(table('CurrencyTypes').get(id)?.InventoryIconFileID)||null])),limitations:['Server availability conditions and boss/difficulty branches are not fully resolved','Crafted item caps, embellishment limits, PvP scaling and Ascendant Venomstone eligibility are not validated','These are candidate references, not a proven legal seasonal maximum','Base costs exclude character-specific discounts; fresh addon vendor quotes take precedence']},null,2)+'\n')
+  await writeFile('data/season-rules/client-evidence.json',JSON.stringify({schemaVersion:1,build:version,checkedAt,tableHashes:hashes,candidateJournalHash:previousEvidence.candidateJournalHash??previousEvidence.tableHashes.JournalEncounterItem,bonusRankBuilds:[reviewedThrough,version],bonusRanks,currencyNames:Object.fromEntries([3442,3443,3444,3445,3446].map(id=>[id,table('CurrencyTypes').get(id)?.Name_lang])),currencyIcons:Object.fromEntries([3442,3443,3444,3445,3446].map(id=>[id,Number(table('CurrencyTypes').get(id)?.InventoryIconFileID)||null])),limitations:['Server availability conditions and boss/difficulty branches are not fully resolved','Crafted item caps, embellishment limits, PvP scaling and Ascendant Venomstone eligibility are not validated','These are candidate references, not a proven legal seasonal maximum','Base costs exclude character-specific discounts; fresh addon vendor quotes take precedence']},null,2)+'\n')
   console.log(JSON.stringify({build:version,tracks:tracks.length,rewards:unique.length,coverage:rules.candidateCoverage,absoluteMaximumVerified:false}))
 }finally{await casc.close();index.close()}

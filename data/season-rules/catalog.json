@@ -8,7 +8,10 @@
       "seasonId": "midnight-season-2",
       "builds": {
         "min": "12.1.5.70688",
-        "max": "12.1.5.70783"
+        "max": "12.1.5.70783",
+        "additional": [
+          "12.1.7.71319"
+        ]
       },
       "regions": [
         "us",
@@ -35,6 +38,21 @@
           "title": "Blizzard hotfixes · Venomstone item-level correction",
           "url": "https://news.blizzard.com/en-gb/article/24307310/hotfixes-october-27-2026",
           "checkedAt": "2026-11-10T16:12:50.000Z"
+        },
+        {
+          "title": "Installed Retail 12.1.7.71319 numeric tables · mapping definitions",
+          "url": "https://github.com/wowdev/WoWDBDefs",
+          "checkedAt": "2026-12-07T20:20:37.858Z"
+        },
+        {
+          "title": "Blizzard 12.1.7 content notes",
+          "url": "https://worldofwarcraft.blizzard.com/en-us/news/24317868/midnight-echoes-of-the-worldcore-content-update-notes",
+          "checkedAt": "2026-12-07T20:20:37.858Z"
+        },
+        {
+          "title": "Blizzard · Midnight Season 2 reward hotfix",
+          "url": "https://worldofwarcraft.blizzard.com/en-us/news/24316984/reflecting-on-midnight-season-2-rewards-and-upcoming-reward-changes",
+          "checkedAt": "2026-12-07T20:20:37.858Z"
         }
       ],
       "validationFixtures": [

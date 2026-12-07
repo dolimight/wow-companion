@@ -26,8 +26,12 @@ function parseConfig(text: string) {
   return config
 }
 
-/** Decodes a BLTE container; encrypted blocks without a key are zero-filled */
-export function decodeBlte(input: Buffer): Buffer {
+export class EncryptedGameAssetError extends Error {
+  constructor() { super('This 3D preview is unavailable because the game asset is encrypted') }
+}
+
+/** Preserve offsets in partially readable tables, but report encryption for assets that require intact bytes */
+export function decodeBlte(input: Buffer, requireReadable = false): Buffer {
   const reader = new Reader(input)
   if (reader.u32be() !== 0x424c5445) throw new Error('Game file is not BLTE encoded')
   const headerSize = reader.i32be()
@@ -46,7 +50,10 @@ export function decodeBlte(input: Buffer): Buffer {
     const body = data.subarray(1)
     if (mode === 0x4e) parts.push(body)
     else if (mode === 0x5a) parts.push(inflateSync(body))
-    else if (mode === 0x45) parts.push(Buffer.alloc(Math.max(0, block.decompressed)))
+    else if (mode === 0x45) {
+      if (requireReadable) throw new EncryptedGameAssetError()
+      parts.push(Buffer.alloc(Math.max(0, block.decompressed)))
+    }
     else throw new Error(`Unsupported BLTE block mode ${mode}`)
   }
   return parts.length === 1 ? parts[0]! : Buffer.concat(parts)
@@ -225,12 +232,12 @@ export class LocalCasc {
 
   has(fileDataId: number) { const ckey = this.contentKeyFor(fileDataId); return !!ckey && !!this.encodingKeyFor(ckey) }
 
-  async file(fileDataId: number): Promise<Buffer> {
+  async file(fileDataId: number, requireReadable = false): Promise<Buffer> {
     const ckey = this.contentKeyFor(fileDataId)
     if (!ckey) throw new Error(`Game file ${fileDataId} is not part of this build`)
     const ekey = this.encodingKeyFor(ckey)
     if (!ekey) throw new Error(`Game file ${fileDataId} has no encoding entry`)
-    return decodeBlte(await this.readEncoded(ekey))
+    return decodeBlte(await this.readEncoded(ekey), requireReadable)
   }
 
   async close() {
