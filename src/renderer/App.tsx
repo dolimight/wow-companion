@@ -500,10 +500,12 @@ function Metrics({ character, planned, activity }: { character: Character; plann
         <small>{planned == null ? "Target" : "Draft"}</small>
         <strong data-unknown={(planned ?? character.targetItemLevel) == null}>{level(planned ?? character.targetItemLevel)}</strong>
       </div>
-      <div>
-        <small>{ceiling.exact || ceiling.level == null ? "Legal max" : "Best known"}</small>
-        <strong data-unknown={ceiling.level == null}>{level(ceiling.level)}</strong>
-      </div>
+      {editionOf(character) === "retail" && (
+        <div>
+          <small>{ceiling.exact || ceiling.level == null ? "Legal max" : "Best known"}</small>
+          <strong data-unknown={ceiling.level == null}>{level(ceiling.level)}</strong>
+        </div>
+      )}
     </div>
   );
 }
@@ -1374,7 +1376,7 @@ function CharacterFrame({
           </p>
           <GearFreshness character={character} />
         </div>
-        {section !== "wardrobe" && section !== "dungeons" && section !== "raids" && <ActivityTabs value={activity} onChange={setActivity} />}
+        {section !== "wardrobe" && section !== "dungeons" && section !== "raids" && editionOf(character) === "retail" && <ActivityTabs value={activity} onChange={setActivity} />}
       </div>
       {views && "view" in destination && (
         <nav className="subnav" aria-label={`${sectionLabels[section]} views`}>
@@ -1561,7 +1563,11 @@ function OverviewPage({ character }: { character: Character }) {
     ({ id }: { id: string }) => api.refreshCharacter({ id }),
     "Character refreshed",
   );
-  const ceiling = useSeasonCeiling(character.id, activity);
+  // Forever has no seasons, ratings, or weekly plan, so its overview keeps to the character and its gear
+  const forever = editionOf(character) === "forever";
+  const gearHome = defaultDestination("gear", editionOf(character));
+  const seasonCeiling = useSeasonCeiling(character.id, activity);
+  const ceiling = forever ? { level: null, exact: true, reason: null, isError: false } : seasonCeiling;
   const action = nextAction(character, ceiling.level != null);
   const progress =
     character.itemLevel != null && ceiling.level != null
@@ -1600,7 +1606,7 @@ function OverviewPage({ character }: { character: Character }) {
                 </div>
                 <CharacterLink
                   characterId={character.id}
-                  destination={{ section: "gear", view: "progress" }}
+                  destination={gearHome}
                   className="button button-primary"
                 >
                   Review gear
@@ -1618,7 +1624,7 @@ function OverviewPage({ character }: { character: Character }) {
                   </Link>
                 </div>
               )}
-              <div className="action-row">
+              {!forever && <div className="action-row">
                 <Crown />
                 <div>
                   <h3>Compare with other {character.specName !== "Unknown" ? character.specName : ""} {character.className} players</h3>
@@ -1631,13 +1637,13 @@ function OverviewPage({ character }: { character: Character }) {
                 >
                   Open leaders
                 </CharacterLink>
-              </div>
+              </div>}
             </div>
           </Card>
           <Card as="section" className="overview-gear-gap">
             <div className="surface-heading">
               <h2>Gear gap</h2>
-              <CharacterLink characterId={character.id} destination={{ section: "gear", view: "progress" }} className="button button-quiet">
+              <CharacterLink characterId={character.id} destination={gearHome} className="button button-quiet">
                 Review gear <ArrowRight size={14} />
               </CharacterLink>
             </div>
@@ -1676,7 +1682,7 @@ function OverviewPage({ character }: { character: Character }) {
               </p>
             )}
           </Card>
-          <Card as="section" className="overview-standing">
+          {!forever && <Card as="section" className="overview-standing">
             <div className="surface-heading">
               <h2>{activityNames[activity]} standing</h2>
               <CharacterLink characterId={character.id} destination={{ section: "performance", view: "standing" }} className="button button-secondary">
@@ -1711,8 +1717,8 @@ function OverviewPage({ character }: { character: Character }) {
             <ExternalSource url={character.ratings[activity]?.sourceUrl}>
               Open source profile externally
             </ExternalSource>
-          </Card>
-          <CharacterWeek
+          </Card>}
+          {!forever && <CharacterWeek
             character={character}
             action={
               <Link className="button button-secondary week-link" to="/week">
@@ -1720,7 +1726,7 @@ function OverviewPage({ character }: { character: Character }) {
                 Open this week
               </Link>
             }
-          />
+          />}
           <StatsSurface character={character} />
         </div>
       </div>
@@ -1780,7 +1786,8 @@ function GearEditor({
   const socketRules = useQuery({ queryKey: ["socket-rules"], queryFn: () => api.socketRules(), staleTime: Infinity });
   const embellishmentRules = useQuery({ queryKey: ["embellishment-rules"], queryFn: () => api.embellishmentRules(), staleTime: Infinity });
   // Shares the Leaders page cache; variants are offered only when a top player's copy shows one
-  const topPlayers = useQuery({ queryKey: ["top-players", character.specId, "us"], queryFn: () => api.topPlayers({ specId: character.specId!, specName: character.specName, className: character.className, region: "us" }), enabled: !!character.specId && !character.demo, staleTime: 30 * 60_000, retry: false });
+  // Top players come from Raider.IO, which covers only Retail
+  const topPlayers = useQuery({ queryKey: ["top-players", character.specId, "us"], queryFn: () => api.topPlayers({ specId: character.specId!, specName: character.specName, className: character.className, region: "us" }), enabled: !!character.specId && !character.demo && editionOf(character) === "retail", staleTime: 30 * 60_000, retry: false });
   const enchantSlots = useQuery({ queryKey: ["enchant-slots"], queryFn: () => api.enchantSlots(), enabled: gameData.data?.state === "ready", staleTime: Infinity });
   const canEnchant = (gear: GearItem | undefined, slot: GearSlot) => enchantable(enchantSlots.data, slot, gear?.itemId ? itemMap.get(gear.itemId)?.inventoryType : null);
   const socketsOf = (gear: GearItem | undefined) => {
@@ -2040,15 +2047,17 @@ function GearEditor({
               embellishments={embellishmentRules.data ?? null}
               closedSlots={closedSlots}
             />
-            <PlanTalents character={character} live={live} talents={talents ?? null}
-              onChange={(next) => { setTalents(next); const planned = inspectorDirty ? updateItem(true) : items; if (planned) save.mutate({ items: planned, name, statWeights, talents: next }); }} />
+            {/* Forever uses the classic talent tabs, not Retail's trait trees, so the planner keeps to gear there */}
+            {editionOf(character) === "retail" && <PlanTalents character={character} live={live} talents={talents ?? null}
+              onChange={(next) => { setTalents(next); const planned = inspectorDirty ? updateItem(true) : items; if (planned) save.mutate({ items: planned, name, statWeights, talents: next }); }} />}
             <PlanStats character={character} items={items} disabled={inspectorDirty} otherSpec={character.specId !== live.specId ? live.specName : null} />
             <PlanSources items={items} gear={character.gear} itemMap={itemMap} slotNames={slotNames} onSelect={selectSlot} />
             <div className="roster-footnote">
               <Info />
               <p>
-                Search by item name or copy a popular choice from Top players. Drafts do not
-                validate upgrade rules or simulated damage
+                {editionOf(character) === "forever"
+                  ? "Search by item name. Drafts do not validate upgrade rules or simulated damage"
+                  : "Search by item name or copy a popular choice from Top players. Drafts do not validate upgrade rules or simulated damage"}
               </p>
             </div>
           </section>

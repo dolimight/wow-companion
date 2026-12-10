@@ -67,7 +67,8 @@ function statBlock(row: Row) {
 const bondingNames: Record<number, string> = { 1: 'Binds when picked up', 2: 'Binds when equipped', 3: 'Binds when used', 4: 'Quest item', 7: 'Binds to Warband', 8: 'Binds to Warband until equipped', 9: 'Binds to Warband until equipped' }
 /** Item enhancement subclasses by paper-doll slot, used to list enchants */
 const enchantSubclasses: Partial<Record<AppearanceSlot, number[]>> = { head: [0], neck: [1], shoulder: [2], back: [3], chest: [4], wrist: [5], hands: [6], waist: [7], legs: [8], feet: [9], finger1: [10], finger2: [10], mainHand: [11, 12], offHand: [11, 13] }
-const JUNK = `i.name != '' AND i.name NOT LIKE 'Monster -%' AND i.name NOT LIKE '%[PH]%' AND i.name NOT LIKE 'OLD%' AND i.name NOT LIKE 'Test %' AND i.name NOT LIKE '%Deprecated%' AND i.name NOT LIKE 'zz%' AND i.name NOT LIKE '%(old)%'`
+// WoW: Forever also ships tuning items such as "Tigole's Boomstick (TEST)", "2900 Test sword 80 purple", and "90 Epic Warrior Gun"
+export const JUNK = `i.name != '' AND i.name NOT LIKE 'Monster -%' AND i.name NOT LIKE '%[PH]%' AND i.name NOT LIKE 'OLD%' AND i.name NOT LIKE 'Test %' AND i.name NOT LIKE '%Deprecated%' AND i.name NOT LIKE 'zz%' AND i.name NOT LIKE '%(old)%' AND i.name NOT LIKE '%(TEST)%' AND i.name NOT GLOB '[0-9][0-9]* Test *' AND i.name NOT GLOB '[0-9][0-9] Epic *' AND i.name NOT GLOB '[0-9][0-9] Green *' AND i.name NOT GLOB '[0-9][0-9] Blue *' AND i.name NOT GLOB '[0-9][0-9] Rare *'`
 const outfitLayerOrder: AppearanceSlot[] = ['shirt', 'legs', 'chest', 'feet', 'wrist', 'hands', 'tabard', 'waist', 'back', 'head', 'shoulder', 'shoulderLeft', 'shoulderRight', 'mainHand', 'offHand']
 const EQUIPPABLE = Object.keys(inventoryTypeNames).join(',')
 /** Look filters for mounts and pets */
