@@ -21,7 +21,7 @@
   "bosses": [
     {
       "name": "Onyxia",
-      "overview": "Onyxia fights in three phases, landing at 65 percent health to take flight and returning to the ground below 40 percent",
+      "overview": "Onyxia fights in three phases: she takes flight at 65 percent health and lands again below 40 percent",
       "abilities": [
         {
           "name": "Cleave, Flame Breath, Wing Buffet, Tail Sweep",

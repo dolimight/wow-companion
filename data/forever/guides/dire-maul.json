@@ -258,6 +258,7 @@
     },
     {
       "name": "Tsu'zee",
+      "rare": true,
       "overview": "A rare boss near Kalendris at the bottom of the ramps. She deals considerable damage and can switch to a secondary threat target",
       "abilities": [
         {

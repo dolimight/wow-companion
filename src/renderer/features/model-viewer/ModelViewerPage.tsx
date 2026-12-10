@@ -36,7 +36,10 @@ const pageSize = 48
  * Items, mounts, and battle pets from the player's game files, as a grid of 3D tiles. Browse the categories the game
  * files them under or search; tiles render as they scroll into view, turn when hovered, and open a large viewer
  */
-export function ModelViewerPage({ character, selection, onSelect }: { character: Character | null; selection: ViewerSelection; onSelect: (next: ViewerSelection) => void }) {
+/** Categories WoW: Forever has no models for: warglaives, and mounts from pet battles, the shop, or the trading post */
+const foreverHidden = new Set(['warglaives', 'pet-battle', 'shop', 'trading-post'])
+
+export function ModelViewerPage({ character, selection, onSelect, forever = false }: { character: Character | null; selection: ViewerSelection; onSelect: (next: ViewerSelection) => void; forever?: boolean }) {
   const ready = useGameData().data?.state === 'ready'
   const path = trail(selection.cat)
   const node = path[path.length - 1] ?? null
@@ -70,7 +73,7 @@ export function ModelViewerPage({ character, selection, onSelect }: { character:
     queryKey: ['model-creatures', filter?.kind, filter?.kind === 'mounts' ? filter.source : filter?.kind === 'pets' ? filter.family : null, query, look, lookReady],
     queryFn: async () => filter?.kind === 'mounts'
       ? (await api.mounts(query, filter.source, look)).map(entry => ({ ...entry, note: mountSources[entry.source] ?? 'Mount', kind: 'mount' as const }))
-      : filter?.kind === 'pets' ? (await api.pets(query, filter.family, look)).map(entry => ({ ...entry, note: petFamilies[entry.family] ?? 'Battle pet', kind: 'pet' as const })) : [],
+      : filter?.kind === 'pets' ? (await api.pets(query, filter.family, look)).map(entry => ({ ...entry, note: petFamilies[entry.family] ?? (forever ? 'Pet' : 'Battle pet'), kind: 'pet' as const })) : [],
     enabled: ready && (filter?.kind === 'mounts' || filter?.kind === 'pets'),
     staleTime: 5 * 60_000,
   })
@@ -113,7 +116,7 @@ export function ModelViewerPage({ character, selection, onSelect }: { character:
       <div className="page-heading">
         <div>
           <h1>Model viewer</h1>
-          <p>Items, mounts, and battle pets from your game files in 3D · hover a tile to turn it, click to open it</p>
+          <p>Items, mounts, and {forever ? '' : 'battle '}pets from your game files in 3D · hover a tile to turn it, click to open it</p>
         </div>
       </div>
       {!ready ? <EmptyState icon={Box} title="Game data isn't ready" description="Prepare local game data in Settings to see models" /> : (
@@ -131,13 +134,14 @@ export function ModelViewerPage({ character, selection, onSelect }: { character:
               </div>
             )}
             <ul className="model-page-menu" aria-label={node ? `${node.label} categories` : 'Categories'}>
-              {(node?.children ?? (node ? [] : categories)).map(child => {
+              {(node?.children ?? (node ? [] : categories)).filter(child => !forever || !foreverHidden.has(child.id)).map(child => {
                 const Icon = child.icon
+                const label = forever && child.id === 'pets' ? 'Pets' : child.label
                 return (
                   <li key={child.id}>
                     <button type="button" className="model-page-category" onClick={() => browse([...path, child])}>
                       <span className="model-page-category-icon" aria-hidden="true"><Icon size={15} /></span>
-                      <span>{child.label}</span>
+                      <span>{label}</span>
                       {child.children && <ChevronRight size={14} aria-hidden="true" />}
                     </button>
                   </li>
@@ -146,7 +150,7 @@ export function ModelViewerPage({ character, selection, onSelect }: { character:
               {node && !node.children && <li className="muted small model-page-leaf">Showing every {node.label.toLowerCase()}</li>}
             </ul>
           </Card>
-          <ModelFilters value={filters} onChange={setFilters} items={filter?.kind !== 'mounts' && filter?.kind !== 'pets'} looks={looks.data} />
+          <ModelFilters value={filters} onChange={setFilters} items={filter?.kind !== 'mounts' && filter?.kind !== 'pets'} looks={looks.data} forever={forever} />
           </div>
           <section className="model-page-grid-wrap" aria-label="Models">
             <header className="model-page-grid-head">
@@ -161,13 +165,13 @@ export function ModelViewerPage({ character, selection, onSelect }: { character:
           </section>
         </div>
       )}
-      <ModelDialog character={character} selection={selection} onClose={() => onSelect({ cat: selection.cat })} />
+      <ModelDialog character={character} selection={selection} forever={forever} onClose={() => onSelect({ cat: selection.cat })} />
     </>
   )
 }
 
 /** The large viewer for the open item or creature, with its details */
-function ModelDialog({ character, selection, onClose }: { character: Character | null; selection: ViewerSelection; onClose: () => void }) {
+function ModelDialog({ character, selection, onClose, forever }: { character: Character | null; selection: ViewerSelection; onClose: () => void; forever: boolean }) {
   const open = selection.item != null || selection.creature != null
   const item = useQuery({ queryKey: ['item', selection.item], queryFn: () => api.getItem(selection.item!), enabled: selection.item != null })
   const shown = selection.item != null ? item.data ?? null : null
@@ -180,7 +184,7 @@ function ModelDialog({ character, selection, onClose }: { character: Character |
           <ItemIcon icon={shown?.icon ?? selection.icon ?? null} quality={shown?.quality ?? 1} size="large" />
           <div>
             <DialogTitle className={shown ? `quality-text-${shown.quality}` : undefined}>{title}</DialogTitle>
-            <DialogDescription>{shown ? [shown.slot, shown.armor ? shown.armor[0]!.toUpperCase() + shown.armor.slice(1) : null, shown.itemLevel ? `Item level ${shown.itemLevel}` : null].filter(Boolean).join(' · ') : [selection.kind === 'pet' ? 'Battle pet' : 'Mount', selection.note].filter(Boolean).join(' · ')}</DialogDescription>
+            <DialogDescription>{shown ? [shown.slot, shown.armor ? shown.armor[0]!.toUpperCase() + shown.armor.slice(1) : null, shown.itemLevel ? `Item level ${shown.itemLevel}` : null].filter(Boolean).join(' · ') : [selection.kind === 'pet' ? (forever ? 'Pet' : 'Battle pet') : 'Mount', selection.note].filter(Boolean).join(' · ')}</DialogDescription>
           </div>
           {shown && <Button className="model-dialog-link" onClick={() => external(wowheadItemUrl(shown.id, {}))}><ExternalLink size={14} aria-hidden="true" />Wowhead</Button>}
         </header>

@@ -15,6 +15,7 @@
   "bosses": [
     {
       "name": "Burning Felguard",
+      "rare": true,
       "overview": "A rare felguard that appears while Scarshield Warlocks summon minions through portals, usually replacing an imp",
       "abilities": [],
       "tank": [
@@ -29,6 +30,7 @@
     },
     {
       "name": "Spirestone Butcher",
+      "rare": true,
       "overview": "A level 57 elite rare ogre in the hallway where Highlord Omokk resides. It spawns in the pack before Omokk",
       "abilities": [],
       "everyone": [
@@ -47,6 +49,7 @@
     },
     {
       "name": "Spirestone Battle Lord",
+      "rare": true,
       "overview": "A rare ogre that replaces another melee mob in a group before Highlord Omokk's room",
       "abilities": [],
       "tank": [
@@ -62,10 +65,13 @@
     },
     {
       "name": "Spirestone Lord Magus",
+      "rare": true,
       "overview": "A rare spawn that replaces one of the typical mobs that spawn before Omokk",
       "abilities": [],
       "tank": [
-        "Maintain threat while DPS maximize output on the Magus",
+        "Maintain threat while DPS maximize output on the Magus"
+      ],
+      "healer": [
         "Paladins should be ready to dispel party members from Polymorph"
       ]
     },
@@ -190,6 +196,7 @@
     },
     {
       "name": "Bannok Grimaxe",
+      "rare": true,
       "overview": "A rare orc found among tents in the room before Mother Smolderweb's lair. It may be seated or sleeping and is hard to spot",
       "abilities": [],
       "tank": [
@@ -237,6 +244,7 @@
     },
     {
       "name": "Crystal Fang",
+      "rare": true,
       "overview": "A rare tank and spank boss found just after Mother Smolderweb, with interesting loot",
       "abilities": [
         {
@@ -341,6 +349,7 @@
     },
     {
       "name": "Ghok Bashguud",
+      "rare": true,
       "overview": "A rare orc spawning after Halycon's room, accompanied by two level 59 elite adds",
       "abilities": [],
       "tank": [
@@ -502,7 +511,7 @@
     },
     {
       "name": "General Drakkisath",
-      "overview": "The final Upper boss, accompanied by two Chromatic Elite Guard adds. Guides call it the most difficult in Upper Blackrock Spire",
+      "overview": "The final Upper boss, accompanied by two Chromatic Elite Guard adds. Often called the hardest fight in Upper Blackrock Spire",
       "abilities": [
         {
           "name": "Flame Breath",
@@ -542,6 +551,7 @@
     },
     {
       "name": "Jed Runewatcher",
+      "rare": true,
       "overview": "An optional rare boss that patrols the same room as Goraluk Anvilcrack. Some groups check for him and reset if he is not there",
       "abilities": [],
       "positioning": [
@@ -559,7 +569,7 @@
     },
     {
       "name": "Lord Valthalak",
-      "overview": "A Tier 0.5 quest boss summoned in The Beast's room with the Brazier of Beckoning. Guides call it the most difficult encounter of that questline",
+      "overview": "A Tier 0.5 quest boss summoned in The Beast's room with the Brazier of Beckoning. Often called the hardest encounter of that questline",
       "abilities": [
         {
           "name": "Shadow Bolt Volley",

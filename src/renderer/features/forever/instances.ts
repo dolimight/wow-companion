@@ -12,7 +12,8 @@ export const foreverInstance = (kind: ForeverInstance['kind'], slug: string | un
  * mark the ones that need your role: interrupts for tanks and damage, dispels for healers
  */
 export function abilityFlags(name: string, text: string): JournalFlag[] {
-  const said = `${name} ${text}`
+  // "Can't be dispelled" and "non-interruptible" say the group can't act, so they set no flag
+  const said = `${name} ${text}`.replace(/\b(?:non-?|un)(?:dispel|interrupt)\w*|\b(?:cannot|can't|can ?not|not|never)\s+(?:be\s+)?(?:dispel|interrupt)\w*/gi, '')
   const flags: JournalFlag[] = []
   if (/\binterrupt/i.test(said)) flags.push('interruptible')
   if (/\bpoison/i.test(said)) flags.push('poison')

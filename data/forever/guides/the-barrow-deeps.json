@@ -29,7 +29,7 @@
   "bosses": [
     {
       "name": "Chillhowl",
-      "overview": "A one-phase single-target fight that Method lists at 3-5 minutes with a 2 tank, 2 healer, 6 DPS setup",
+      "overview": "A one-phase single-target fight that lasts 3-5 minutes with 2 tanks, 2 healers, and 6 DPS",
       "abilities": [
         {
           "name": "Rime Slam",

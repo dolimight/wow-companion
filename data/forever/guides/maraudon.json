@@ -159,6 +159,7 @@
     },
     {
       "name": "Meshlok the Harvester",
+      "rare": true,
       "overview": "A level 48 rare elite at the top of Poison Falls that patrols a small area. It looks like nearby mobs, so it is easy to skip",
       "abilities": [
         {

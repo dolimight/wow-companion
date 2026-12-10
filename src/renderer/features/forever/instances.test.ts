@@ -40,6 +40,8 @@ describe('bundled WoW: Forever instances', () => {
     expect(abilityFlags('Shadow Word: Pain', 'Dispellable')).toEqual(['magic'])
     expect(abilityFlags('Virulent Poison', 'Needs dispelling')).toEqual(['poison'])
     expect(abilityFlags('Singularity', 'Being sucked in is instant death')).toEqual(['deadly'])
+    expect(abilityFlags('Shield Wall', 'Cannot be dispelled; wait it out')).toEqual([])
+    expect(abilityFlags('Firestorm', 'Non-interruptible, so move out')).toEqual([])
     const boss = journalBoss(foreverInstances('dungeon')[0]!.bosses[0]!)
     expect(boss.tips).toEqual([])
     expect(new Set(boss.abilities.map(ability => ability.id)).size).toBe(boss.abilities.length)

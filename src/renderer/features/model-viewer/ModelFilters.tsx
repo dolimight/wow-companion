@@ -32,7 +32,7 @@ const capital = (value: string) => value[0]!.toUpperCase() + value.slice(1)
  * The grid's filters: effects, colours, and themes for every category, which need the looks index, and quality,
  * source, expansion, item level, and season for items
  */
-export function ModelFilters({ value, onChange, items, looks }: { value: ModelFilterValues; onChange: (next: ModelFilterValues) => void; items: boolean; looks: { ready: boolean; done: number; total: number } | undefined }) {
+export function ModelFilters({ value, onChange, items, looks, forever = false }: { value: ModelFilterValues; onChange: (next: ModelFilterValues) => void; items: boolean; looks: { ready: boolean; done: number; total: number } | undefined; forever?: boolean }) {
   const set = (patch: Partial<ModelFilterValues>) => onChange({ ...value, ...patch })
   const changed = JSON.stringify(value) !== JSON.stringify(noFilters)
   const indexing = !looks?.ready
@@ -76,7 +76,7 @@ export function ModelFilters({ value, onChange, items, looks }: { value: ModelFi
         <>
           <AppSelect label="Quality" value={value.quality == null ? 'any' : String(value.quality)} options={[{ value: 'any', label: 'Any quality' }, ...qualityNames.map((name, index) => ({ value: String(index), label: name }))]} onValueChange={next => set({ quality: next === 'any' ? null : Number(next) })} />
           <AppSelect label="Source" value={value.source} options={[{ value: 'any', label: 'Any source' }, { value: 'dungeon', label: 'Dungeons' }, { value: 'raid', label: 'Raids' }, { value: 'crafted', label: 'Crafted' }]} onValueChange={next => set({ source: next as ModelFilterValues['source'] })} />
-          <AppSelect label="Expansion" value={value.expansion == null ? 'any' : String(value.expansion)} options={[{ value: 'any', label: 'Any expansion' }, ...expansionNames.map((name, index) => ({ value: String(index), label: name })).reverse()]} onValueChange={next => set({ expansion: next === 'any' ? null : Number(next) })} />
+          {!forever && <AppSelect label="Expansion" value={value.expansion == null ? 'any' : String(value.expansion)} options={[{ value: 'any', label: 'Any expansion' }, ...expansionNames.map((name, index) => ({ value: String(index), label: name })).reverse()]} onValueChange={next => set({ expansion: next === 'any' ? null : Number(next) })} />}
           <div className="model-filter">
             <span>Item level</span>
             <div className="model-range">
@@ -85,7 +85,7 @@ export function ModelFilters({ value, onChange, items, looks }: { value: ModelFi
               <Input inputMode="numeric" placeholder="To" aria-label="Highest item level" value={value.maxLevel ?? ''} onChange={event => set({ maxLevel: level(event.target.value) })} />
             </div>
           </div>
-          <Toggle variant="outline" size="sm" pressed={value.currentOnly} onPressedChange={currentOnly => set({ currentOnly })}>This season only</Toggle>
+          {!forever && <Toggle variant="outline" size="sm" pressed={value.currentOnly} onPressedChange={currentOnly => set({ currentOnly })}>This season only</Toggle>}
         </>
       )}
     </Card>

@@ -54,6 +54,8 @@ export function ItemModelViewer({ target, name, character }: { target: ModelTarg
     },
     enabled: ready,
     staleTime: Infinity,
+    // An encrypted model stays locked until Blizzard ships its key, so asking again only delays the message
+    retry: (count, error) => !/encrypt/i.test(error instanceof Error ? error.message : String(error)) && count < 3,
     gcTime: target.kind === 'outfit' ? 30_000 : undefined,
   })
   const canvas = useRef<HTMLCanvasElement>(null)

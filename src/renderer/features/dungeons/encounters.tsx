@@ -59,7 +59,7 @@ export function BossCard({ boss, index, role, plan, defaultOpen, showMythic = fa
         <StrategyView notes={plan} role={role} journalTips={tips} showMythic={showMythic} />
         {coach && <BossCoach {...coach} boss={boss} role={role} plan={plan} mythic={showMythic} />}
         <div className="boss-abilities">{boss.abilities.map(ability => <Ability key={ability.id} ability={ability} role={role} />)}</div>
-        {character && boss.loot?.length ? <div className="boss-loot"><h4><Gem size={14} aria-hidden="true" />Loot</h4><LootList items={boss.loot} character={character} {...loot} /></div> : null}
+        {character && boss.loot?.length ? <div className="boss-loot"><h4><Gem size={14} aria-hidden="true" />Loot</h4><LootList items={boss.loot} character={character} {...loot} /></div> : character && loot?.none ? <p className="muted small">{loot.none}</p> : null}
         {footer}
       </div>}
     </Card>
@@ -131,7 +131,7 @@ export function Ability({ ability, role, depth = 0 }: { ability: JournalAbility;
 }
 
 /** Where a loot table comes from: the current season's has Voidcore rolls; an older game's names its own source */
-export type LootSource = { voidcore?: boolean; note?: string }
+export type LootSource = { voidcore?: boolean; note?: string; /** Said in place of the loot list when a boss has none known */ none?: string }
 
 /** A loot table with what drops for you first, and a Voidcore roll's odds over those */
 export function LootList({ items: listed, character, voidcore = true, note }: { items: LootItem[]; character: Character } & LootSource) {
@@ -205,11 +205,11 @@ export function PlayBar({ title, detail, extra, popout, bosses, step, onStep, ro
 }
 
 /** The boss on screen: portrait, name, and where it falls in the run, with room on the right for a pace or other facts */
-export function PlayHero({ boss, step, total, children }: { boss: JournalBoss; step: number; total: number; children?: React.ReactNode }) {
+export function PlayHero({ boss, step, total, label, children }: { boss: JournalBoss; step: number; total: number; /** Replaces "Boss N of M", such as for a rare spawn outside the count */ label?: string; children?: React.ReactNode }) {
   return (
     <Card as="section" className="play-hero" aria-label={boss.name}>
       <ItemIcon icon={boss.portrait} size="large" label={boss.name} />
-      <div className="play-hero-name"><small>Boss {step + 1} of {total}</small><h2>{boss.name}</h2></div>
+      <div className="play-hero-name"><small>{label ?? `Boss ${step + 1} of ${total}`}</small><h2>{boss.name}</h2></div>
       {children}
     </Card>
   )

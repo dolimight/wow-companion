@@ -15,6 +15,7 @@
   "bosses": [
     {
       "name": "Zerillis",
+      "rare": true,
       "overview": "A rare level 46 elite that patrols the altar guarded by Shadowpriests. Its adds can be crowd controlled or killed immediately",
       "abilities": [],
       "positioning": [
@@ -65,7 +66,7 @@
       "abilities": [
         {
           "name": "Theka Transform",
-          "text": "Immunity to physical and shadow damage for 30 seconds (guides give 25% and 30% health)"
+          "text": "Immunity to physical and shadow damage for 30 seconds, cast at low health"
         },
         {
           "name": "Fevered Plague",
@@ -121,6 +122,7 @@
     },
     {
       "name": "Dustwraith",
+      "rare": true,
       "overview": "A rare elite near the pool where Gahz'rilla is summoned, accompanied by adds that can be crowd controlled",
       "abilities": [],
       "tank": [
@@ -206,7 +208,7 @@
       "abilities": [
         {
           "name": "Casts and totems",
-          "text": "Multiple casts and totems; not otherwise described"
+          "text": "Uses several casts and totems"
         }
       ],
       "positioning": [
@@ -250,6 +252,7 @@
     },
     {
       "name": "Sandarr Dunereaver",
+      "rare": true,
       "overview": "A rare on the way out after Gahz'rilla. Simple if pulled without adds",
       "abilities": [],
       "tank": [

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T14:50:58.653Z",
+ "generatedAt": "2026-12-10T15:03:28.229Z",
  "gameBuild": "1.60.1.71346",
  "instances": [
   {
@@ -78,7 +78,7 @@
       },
       {
        "name": "Immolate",
-       "text": "His primary spell",
+       "text": "Fire damage over time, his main spell",
        "icon": 135817
       }
      ],
@@ -1639,7 +1639,7 @@
     {
      "encounterId": 2747,
      "name": "Edwin VanCleef",
-     "overview": "Final boss with no abilities, accompanied by two Defias Blackguards, who summons two more at 50% health",
+     "overview": "Final boss with no special abilities, accompanied by two Defias Blackguards, who summons two more at 50% health",
      "abilities": [
       {
        "name": "Thrash",
@@ -2279,7 +2279,7 @@
     {
      "encounterId": 2912,
      "name": "Old Serra'kis",
-     "overview": "Boss that hides in the water and has no abilities, so the challenge is defeating him before you drown",
+     "overview": "Boss that hides in the water and has no notable abilities, so the challenge is defeating him before you drown",
      "abilities": [],
      "portrait": null,
      "loot": [],
@@ -6141,6 +6141,7 @@
     {
      "encounterId": 903400,
      "name": "Zerillis",
+     "rare": true,
      "overview": "A rare level 46 elite that patrols the altar guarded by Shadowpriests. Its adds can be crowd controlled or killed immediately",
      "abilities": [],
      "portrait": null,
@@ -6268,7 +6269,7 @@
      "abilities": [
       {
        "name": "Theka Transform",
-       "text": "Immunity to physical and shadow damage for 30 seconds (guides give 25% and 30% health)",
+       "text": "Immunity to physical and shadow damage for 30 seconds, cast at low health",
        "icon": 136121
       },
       {
@@ -6369,6 +6370,7 @@
     {
      "encounterId": 903404,
      "name": "Dustwraith",
+     "rare": true,
      "overview": "A rare elite near the pool where Gahz'rilla is summoned, accompanied by adds that can be crowd controlled",
      "abilities": [],
      "portrait": null,
@@ -6557,7 +6559,7 @@
      "abilities": [
       {
        "name": "Casts and totems",
-       "text": "Multiple casts and totems; not otherwise described",
+       "text": "Uses several casts and totems",
        "icon": null
       }
      ],
@@ -6708,6 +6710,7 @@
     {
      "encounterId": 903410,
      "name": "Sandarr Dunereaver",
+     "rare": true,
      "overview": "A rare on the way out after Gahz'rilla. Simple if pulled without adds",
      "abilities": [],
      "portrait": null,
@@ -7205,6 +7208,7 @@
     {
      "encounterId": 901305,
      "name": "Meshlok the Harvester",
+     "rare": true,
      "overview": "A level 48 rare elite at the top of Poison Falls that patrols a small area. It looks like nearby mobs, so it is easy to skip",
      "abilities": [
       {
@@ -8759,7 +8763,7 @@
      "abilities": [
       {
        "name": "Bloodlust",
-       "text": "Watch for it",
+       "text": "Raises his attack speed",
        "icon": 136012
       }
      ],
@@ -10217,6 +10221,7 @@
     {
      "encounterId": 900423,
      "name": "Panzor the Invincible",
+     "rare": true,
      "overview": "A rare boss that spawns from the Mold Foundry. Clear nearby adds before pulling",
      "abilities": [
       {
@@ -11496,6 +11501,7 @@
     {
      "encounterId": 2794,
      "name": "Tsu'zee",
+     "rare": true,
      "overview": "A rare boss near Kalendris at the bottom of the ramps. She deals considerable damage and can switch to a secondary threat target",
      "abilities": [
       {
@@ -13603,6 +13609,7 @@
     {
      "encounterId": 900500,
      "name": "Burning Felguard",
+     "rare": true,
      "overview": "A rare felguard that appears while Scarshield Warlocks summon minions through portals, usually replacing an imp",
      "abilities": [],
      "portrait": null,
@@ -13620,6 +13627,7 @@
     {
      "encounterId": 900501,
      "name": "Spirestone Butcher",
+     "rare": true,
      "overview": "A level 57 elite rare ogre in the hallway where Highlord Omokk resides. It spawns in the pack before Omokk",
      "abilities": [],
      "portrait": null,
@@ -13641,6 +13649,7 @@
     {
      "encounterId": 900502,
      "name": "Spirestone Battle Lord",
+     "rare": true,
      "overview": "A rare ogre that replaces another melee mob in a group before Highlord Omokk's room",
      "abilities": [],
      "portrait": null,
@@ -13659,12 +13668,15 @@
     {
      "encounterId": 900503,
      "name": "Spirestone Lord Magus",
+     "rare": true,
      "overview": "A rare spawn that replaces one of the typical mobs that spawn before Omokk",
      "abilities": [],
      "portrait": null,
      "loot": [],
      "tank": [
-      "Maintain threat while DPS maximize output on the Magus",
+      "Maintain threat while DPS maximize output on the Magus"
+     ],
+     "healer": [
       "Paladins should be ready to dispel party members from Polymorph"
      ]
     },
@@ -14073,6 +14085,7 @@
     {
      "encounterId": 900508,
      "name": "Bannok Grimaxe",
+     "rare": true,
      "overview": "A rare orc found among tents in the room before Mother Smolderweb's lair. It may be seated or sleeping and is hard to spot",
      "abilities": [],
      "portrait": null,
@@ -14180,6 +14193,7 @@
     {
      "encounterId": 900510,
      "name": "Crystal Fang",
+     "rare": true,
      "overview": "A rare tank and spank boss found just after Mother Smolderweb, with interesting loot",
      "abilities": [
       {
@@ -14550,6 +14564,7 @@
     {
      "encounterId": 900515,
      "name": "Ghok Bashguud",
+     "rare": true,
      "overview": "A rare orc spawning after Halycon's room, accompanied by two level 59 elite adds",
      "abilities": [],
      "portrait": null,
@@ -14738,7 +14753,7 @@
     {
      "encounterId": 3069,
      "name": "General Drakkisath",
-     "overview": "The final Upper boss, accompanied by two Chromatic Elite Guard adds. Guides call it the most difficult in Upper Blackrock Spire",
+     "overview": "The final Upper boss, accompanied by two Chromatic Elite Guard adds. Often called the hardest fight in Upper Blackrock Spire",
      "abilities": [
       {
        "name": "Flame Breath",
@@ -14785,6 +14800,7 @@
     {
      "encounterId": 900522,
      "name": "Jed Runewatcher",
+     "rare": true,
      "overview": "An optional rare boss that patrols the same room as Goraluk Anvilcrack. Some groups check for him and reset if he is not there",
      "abilities": [],
      "portrait": null,
@@ -14805,7 +14821,7 @@
     {
      "encounterId": 3070,
      "name": "Lord Valthalak",
-     "overview": "A Tier 0.5 quest boss summoned in The Beast's room with the Brazier of Beckoning. Guides call it the most difficult encounter of that questline",
+     "overview": "A Tier 0.5 quest boss summoned in The Beast's room with the Brazier of Beckoning. Often called the hardest encounter of that questline",
      "abilities": [
       {
        "name": "Shadow Bolt Volley",
@@ -15253,7 +15269,7 @@
     {
      "encounterId": 2807,
      "name": "Lord Alexei Barov",
-     "overview": "Found in the lower center wing of the last room. Guides call it arguably the hardest or second-hardest fight in Scholomance",
+     "overview": "Found in the lower center wing of the last room. Often called the hardest or second-hardest fight in Scholomance",
      "abilities": [
       {
        "name": "Linked adds",
@@ -15858,6 +15874,7 @@
     {
      "encounterId": 2799,
      "name": "Skul",
+     "rare": true,
      "overview": "A rare mob that spawns near the main gates. Many groups use the side entrance and never pass him",
      "abilities": [],
      "portrait": null,
@@ -15986,6 +16003,7 @@
     {
      "encounterId": 473,
      "name": "Hearthsinger Forresten",
+     "rare": true,
      "overview": "A rare mob that spawns near Fras Siabi or patrols part of Market Row",
      "abilities": [
       {
@@ -16801,6 +16819,7 @@
     {
      "encounterId": 2800,
      "name": "Stonespine",
+     "rare": true,
      "overview": "A rare spawn that patrols between Nerub'enkan and Baroness Anastari's ziggurats",
      "abilities": [
       {
@@ -18567,7 +18586,7 @@
     {
      "encounterId": 1084,
      "name": "Onyxia",
-     "overview": "Onyxia fights in three phases, landing at 65 percent health to take flight and returning to the ground below 40 percent",
+     "overview": "Onyxia fights in three phases: she takes flight at 65 percent health and lands again below 40 percent",
      "abilities": [
       {
        "name": "Cleave, Flame Breath, Wing Buffet, Tail Sweep",
@@ -18681,7 +18700,7 @@
     {
      "encounterId": 902800,
      "name": "Chillhowl",
-     "overview": "A one-phase single-target fight that Method lists at 3-5 minutes with a 2 tank, 2 healer, 6 DPS setup",
+     "overview": "A one-phase single-target fight that lasts 3-5 minutes with 2 tanks, 2 healers, and 6 DPS",
      "abilities": [
       {
        "name": "Rime Slam",

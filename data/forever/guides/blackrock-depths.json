@@ -62,7 +62,7 @@
       "abilities": [
         {
           "name": "Bloodlust",
-          "text": "Watch for it"
+          "text": "Raises his attack speed"
         }
       ],
       "positioning": [
@@ -467,6 +467,7 @@
     },
     {
       "name": "Panzor the Invincible",
+      "rare": true,
       "overview": "A rare boss that spawns from the Mold Foundry. Clear nearby adds before pulling",
       "abilities": [
         {

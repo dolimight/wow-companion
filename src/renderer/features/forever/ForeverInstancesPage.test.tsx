@@ -49,7 +49,8 @@ describe('Forever dungeons and raids page', () => {
     vi.stubGlobal('window', {})
     const html = page('dungeon', { dungeon: dungeon.slug, play: '1' })
     expect(html).toContain(`${escape(dungeon.name)} play mode`)
-    expect(html).toContain(`Boss 1 of ${dungeon.bosses.length}`)
+    // Rare spawns sit outside the count, as they do on the boss cards
+    expect(html).toContain(dungeon.bosses[0]!.rare ? 'Rare spawn' : `Boss 1 of ${dungeon.bosses.filter(boss => !boss.rare).length}`)
     vi.unstubAllGlobals()
   })
 })

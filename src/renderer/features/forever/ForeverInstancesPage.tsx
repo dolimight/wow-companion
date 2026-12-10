@@ -8,7 +8,7 @@ import { Card } from '../../components/ui/card'
 import { Badge, Button, EmptyState } from '../../components/ui/primitives'
 import { Ability, BossCard, PlayBar, PlayHero, PlaySection, RolePicker, StrategySource, StrategyView, useDungeonRole, usePlayKeys, type LootSource } from '../dungeons/encounters'
 import { BossCoach } from '../ai/BossCoach'
-import { bossNotes, foreverBundle, foreverInstance, foreverInstances, journalBoss } from './instances'
+import { abilityFlags, bossNotes, foreverBundle, foreverInstance, foreverInstances, journalBoss } from './instances'
 import '../dungeons/dungeons.css'
 import './forever.css'
 
@@ -20,7 +20,9 @@ const copy = {
 const artUrl = (instance: ForeverInstance) => instance.art ? `${import.meta.env.BASE_URL}assets/${instance.art}` : null
 /** Whether the character is within a few levels of the instance, the range the dungeon finder suggests it for */
 const fits = (character: Character, instance: ForeverInstance) => !!instance.level && character.level != null && character.level >= instance.level.min - 3 && character.level <= instance.level.max + 5
-const lootSource: LootSource = { voidcore: false, note: "Loot from Retail's Encounter Journal for this boss, kept to items in WoW: Forever's game files. Forever's own loot tables aren't published, so a drop can be missing" }
+const lootSource: LootSource = { voidcore: false, note: "Loot from Retail's Encounter Journal for this boss, kept to items in WoW: Forever's game files. Forever's own loot tables aren't published, so a drop can be missing", none: "No loot known for this boss · Retail's Encounter Journal doesn't list it and Forever's loot tables aren't published" }
+/** Bosses in the count, leaving out rare spawns */
+const counted = (instance: ForeverInstance) => instance.bosses.filter(boss => !boss.rare).length
 const sourceNames = (list: ForeverInstance[]) => [...new Set(list.map(instance => instance.source?.name).filter(Boolean))].join(' and ')
 
 /**
@@ -41,7 +43,7 @@ export function ForeverInstancesPage({ character, kind }: { character: Character
   if (selected) return <InstanceDetail key={selected.slug} character={character} instance={selected} playing={!!search.play} onPlay={play => open(selected.slug, play)} onBack={() => open(null)} />
   return (
     <div className="dungeons">
-      <p className="dungeons-intro">{list.length} {copy[kind].title.toLowerCase()} open in WoW: Forever · strategy from {sourceNames(list)}'s guides · art, ability icons, and loot from the game files{foreverBundle ? ` (${foreverBundle.gameBuild})` : ''}</p>
+      <p className="dungeons-intro">{list.length} {copy[kind].title.toLowerCase()} open in WoW: Forever · strategy from {sourceNames(list)}'s guides · art, ability icons, and encounter order from the game files · loot from Retail's journal{foreverBundle ? ` (${foreverBundle.gameBuild})` : ''}</p>
       <div className="dungeon-grid">
         {list.map(instance => (
           <Card as="article" size="sm" className="dungeon-card" key={instance.slug}>
@@ -50,7 +52,7 @@ export function ForeverInstancesPage({ character, kind }: { character: Character
               <span className="dungeon-card-body">
                 <span className="dungeon-best"><b>{foreverLevel(instance.level) ?? 'Level not listed'}</b><small>{fits(character, instance) ? 'at your level' : 'suggested level'}</small></span>
                 <span className="dungeon-chips">
-                  <Badge><Skull size={12} aria-hidden="true" />{instance.bosses.length} {instance.bosses.length === 1 ? 'boss' : 'bosses'}</Badge>
+                  <Badge><Skull size={12} aria-hidden="true" />{counted(instance)} {counted(instance) === 1 ? 'boss' : 'bosses'}</Badge>
                   {instance.players && <Badge><Users size={12} aria-hidden="true" />{instance.players} players</Badge>}
                   {fits(character, instance) && <Badge tone="green">Your level</Badge>}
                 </span>
@@ -100,7 +102,7 @@ function InstanceDetail({ character, instance, playing, onPlay, onBack }: { char
       <div className="raid-pickers"><RolePicker role={role} onChange={setRole} /></div>
 
       <div className="dungeon-stats">
-        <Card className="dungeon-stat"><small>Bosses</small><b>{instance.bosses.filter(boss => !boss.rare).length}{instance.bosses.some(boss => boss.rare) ? ` + ${instance.bosses.filter(boss => boss.rare).length} rare` : ''}</b></Card>
+        <Card className="dungeon-stat"><small>Bosses</small><b>{counted(instance)}{instance.bosses.some(boss => boss.rare) ? ` + ${instance.bosses.filter(boss => boss.rare).length} rare` : ''}</b></Card>
         <Card className="dungeon-stat"><small>Level</small><b>{instance.level ? (instance.level.min === instance.level.max ? instance.level.min : `${instance.level.min}–${instance.level.max}`) : '—'}</b></Card>
         <Card className="dungeon-stat"><small>Your level</small><b>{character.level ?? '—'}</b></Card>
       </div>
@@ -117,12 +119,19 @@ function InstanceDetail({ character, instance, playing, onPlay, onBack }: { char
       {instance.trash.length > 0 && <Card as="section" aria-labelledby="forever-trash-title">
         <div className="surface-heading"><h2 id="forever-trash-title"><Users size={16} aria-hidden="true" />Enemies</h2><p>Trash the guide says needs the group's attention</p></div>
         <div className="dungeon-enemies">
-          {instance.trash.map(enemy => (
-            <div key={enemy.name} className="dungeon-enemy forever-enemy" data-dangerous>
-              <span className="dungeon-enemy-icon"><Skull size={16} aria-hidden="true" /></span>
-              <span className="dungeon-enemy-main"><b>{enemy.name}</b><span className="dungeon-enemy-threat">{enemy.note}</span></span>
-            </div>
-          ))}
+          {instance.trash.map(enemy => {
+            const why = whyItMatters(abilityFlags(enemy.name, enemy.note), role)
+            return (
+              <div key={enemy.name} className="dungeon-enemy forever-enemy" data-emphasis={why ? 'key' : undefined} data-dangerous={why ? true : undefined}>
+                <span className="dungeon-enemy-icon"><Skull size={16} aria-hidden="true" /></span>
+                <span className="dungeon-enemy-main">
+                  <b>{enemy.name}</b>
+                  <span className="dungeon-enemy-threat">{enemy.note}</span>
+                  {why && <span className="dungeon-enemy-tags"><Badge tone={why === 'Deadly' ? 'amber' : 'blue'}>{why}</Badge></span>}
+                </span>
+              </div>
+            )
+          })}
         </div>
       </Card>}
     </div>
@@ -143,7 +152,7 @@ function ForeverPlay({ character, instance, role, onRole, onExit }: { character:
   return (
     <div className="dungeon-play" role="region" aria-label={`${instance.name} play mode`}>
       <PlayBar title={instance.name} detail={foreverLevel(instance.level) ?? undefined} popout={`#/mini/${character.id}/${copy[instance.kind].section}?${copy[instance.kind].search}=${instance.slug}&play=1`} bosses={bosses} step={step} onStep={setStep} role={role} onRole={onRole} onExit={onExit} />
-      <PlayHero boss={boss} step={step} total={bosses.length}>{source.rare && <Badge tone="amber"><Sparkles size={11} aria-hidden="true" />Rare spawn</Badge>}</PlayHero>
+      <PlayHero boss={boss} step={step} total={bosses.length} label={source.rare ? 'Rare spawn' : `Boss ${instance.bosses.slice(0, step).filter(entry => !entry.rare).length + 1} of ${counted(instance)}`}>{source.rare && <Badge tone="amber"><Sparkles size={11} aria-hidden="true" />Not every run</Badge>}</PlayHero>
       <div className="play-raid" data-split={abilities.length ? true : undefined}>
         <PlaySection icon={BookOpen} title="How to play it">
           {boss.overview && <p className="boss-overview">{boss.overview}</p>}

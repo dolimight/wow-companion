@@ -15,6 +15,7 @@
   "bosses": [
     {
       "name": "Skul",
+      "rare": true,
       "overview": "A rare mob that spawns near the main gates. Many groups use the side entrance and never pass him",
       "abilities": [],
       "tank": [
@@ -48,6 +49,7 @@
     },
     {
       "name": "Hearthsinger Forresten",
+      "rare": true,
       "overview": "A rare mob that spawns near Fras Siabi or patrols part of Market Row",
       "abilities": [
         {
@@ -267,6 +269,7 @@
     },
     {
       "name": "Stonespine",
+      "rare": true,
       "overview": "A rare spawn that patrols between Nerub'enkan and Baroness Anastari's ziggurats",
       "abilities": [
         {
