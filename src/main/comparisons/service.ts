@@ -101,7 +101,7 @@ export function createComparisonService(options:{db:Pick<DatabaseClient,'call'>;
         }
       }
     }else if(input.population==='peers'){
-      records=(await options.db.call('listCharacters',false)).filter(entry=>entry.id!==current.id&&!entry.demo&&!entry.archived).map(entry=>metric(entry,input.activity))
+      records=(await options.db.call('listCharacters',false)).filter(entry=>entry.id!==current.id&&entry.edition===current.edition&&!entry.demo&&!entry.archived).map(entry=>metric(entry,input.activity))
       population.actualFilters.population='Tracked roster only'
     }else{
       records=saved.history.filter(entry=>entry.activity===input.activity)

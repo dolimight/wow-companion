@@ -3,7 +3,7 @@ import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
 import type { DatabaseClient } from '../database'
-import type { GameDataClient } from '../gamedata/client'
+import type { GameData } from '../gamedata/editions'
 import { readInstall } from '../gamedata/install'
 import type { SecretStore } from '../secrets'
 import { addonStatus, installAddon, removeAddon, savedVariableFiles, type AddonStatus } from './addon'
@@ -27,7 +27,7 @@ const RENDER_HOSTS = new Set(['render.worldofwarcraft.com', 'render-us.worldofwa
 
 export type ConnectionsOptions = {
   db: DatabaseClient
-  gameData: GameDataClient
+  gameData: GameData
   secrets: SecretStore
   addonDir: string
   assetsDir: string
@@ -60,7 +60,7 @@ export function createConnections(options: ConnectionsOptions) {
   }
   async function install() {
     const status = gameData.currentStatus
-    return status.install ? readInstall(status.install.root) : null
+    return status.install ? readInstall(status.install.root, status.install.edition ?? 'retail') : null
   }
 
   async function status(): Promise<ConnectionsStatus> {

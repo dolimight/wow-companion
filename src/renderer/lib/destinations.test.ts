@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test'
-import { defaultDestination, destinationPath, resolveCharacterPath, safeReturn, sameDestinationFor } from './destinations'
+import { defaultDestination, destinationPath, gearViewsFor, resolveCharacterPath, safeReturn, sameDestinationFor, sectionsFor } from './destinations'
 
 describe('character destinations', () => {
   it('resolves the seven canonical destinations', () => {
@@ -48,5 +48,31 @@ describe('character destinations', () => {
     expect(safeReturn('javascript:alert(1)')).toBeNull()
     expect(safeReturn('//evil.com')).toBeNull()
     expect(safeReturn(undefined)).toBeNull()
+  })
+})
+
+describe('Forever destinations', () => {
+  it('offers Overview, Gear, and Wardrobe', () => {
+    expect(sectionsFor('forever')).toEqual(['overview', 'gear', 'wardrobe'])
+    expect(gearViewsFor('forever')).toEqual(['plan', 'owned'])
+    expect(defaultDestination('gear', 'forever')).toEqual({ section: 'gear', view: 'plan' })
+    expect(resolveCharacterPath('gear', 'owned', 'forever')).toEqual({ kind: 'ok', destination: { section: 'gear', view: 'owned' } })
+  })
+  it('redirects Retail-only pages to the nearest Forever page, without loops', () => {
+    expect(resolveCharacterPath('gear', 'simulations', 'forever')).toEqual({ kind: 'redirect', destination: { section: 'gear', view: 'plan' } })
+    expect(resolveCharacterPath('performance', 'history', 'forever')).toEqual({ kind: 'redirect', destination: { section: 'overview' } })
+    expect(resolveCharacterPath('dungeons', undefined, 'forever')).toEqual({ kind: 'redirect', destination: { section: 'overview' } })
+    expect(resolveCharacterPath('progression', undefined, 'forever')).toEqual({ kind: 'redirect', destination: { section: 'gear', view: 'plan' } })
+    for (const [section, view] of [['gear', 'best'], ['raids', undefined], ['standings', undefined], ['top', undefined]] as const) {
+      const first = resolveCharacterPath(section, view, 'forever')
+      if (first.kind !== 'redirect') throw new Error('expected a redirect')
+      const path = destinationPath('c', first.destination).split('/')
+      expect(resolveCharacterPath(path[3], path[4], 'forever').kind).toBe('ok')
+    }
+    expect(resolveCharacterPath('nonsense', undefined, 'forever').kind).toBe('unknown')
+  })
+  it('keeps the section when switching to a Forever character', () => {
+    expect(sameDestinationFor('/characters/a/wardrobe', 'forever')).toEqual({ section: 'wardrobe' })
+    expect(sameDestinationFor('/characters/a/performance/keys', 'forever')).toEqual({ section: 'overview' })
   })
 })

@@ -2,6 +2,11 @@
 .sidebar { overflow: auto; }
 .sidebar .nav-group-label { padding-top: 14px; }
 .sidebar .brand + .nav-group-label { padding-top: 0; }
+/* Retail | Forever sits under the brand and spans the sidebar, so each edition reads as a place, not a filter */
+.sidebar .edition-switcher { width: calc(100% - 20px); margin: -12px 10px 18px; -webkit-app-region: no-drag; }
+.sidebar .edition-switcher > * { flex: 1; }
+.sidebar .edition-switcher [aria-pressed="true"] { background: var(--selected); color: var(--accent); border-color: var(--accent); }
+.sidebar .edition-switcher + .nav-group-label { padding-top: 0; }
 .sidebar .switcher { margin: 2px 0 6px; }
 .sidebar .switcher .identity small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sidebar .add-cta {

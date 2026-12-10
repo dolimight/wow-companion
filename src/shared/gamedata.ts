@@ -3,7 +3,8 @@ import { appearanceSlotSchema, gearSlotSchema, specializationIdSchema, statWeigh
 
 export type GameDataStatus = {
   state: 'no-install' | 'not-indexed' | 'indexing' | 'ready' | 'error'
-  install: { root: string; version: string } | null
+  /** The edition read, and every edition the folder holds */
+  install: { root: string; version: string; edition?: 'retail' | 'forever'; editions?: Array<'retail' | 'forever'> } | null
   indexedVersion: string | null
   itemCount: number
   progress: { step: string; done: number; total: number } | null

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { createInsights } from './insights'
 import { BlizzardApi, type BlizzardRegion } from './providers/blizzard'
-import type { GameDataClient } from './gamedata/client'
+import type { GameData } from './gamedata/editions'
 import type { ItemDetail } from '../shared/gamedata'
 
 afterEach(() => vi.restoreAllMocks())
@@ -36,7 +36,7 @@ function apiFor(region: BlizzardRegion = 'us') {
 
 function fixture(blizzardApi: () => Promise<BlizzardApi | null>) {
   const call = vi.fn(async () => item as ItemDetail | null)
-  const insights = createInsights({ cacheDir: '.', blizzardApi, gameData: { call } as unknown as GameDataClient })
+  const insights = createInsights({ cacheDir: '.', blizzardApi, gameData: { call } as unknown as GameData })
   return { insights, call }
 }
 

@@ -9,6 +9,7 @@ import type { DatabaseClient } from './database'
 import { parseSnapshot } from './imports/parse-snapshot'
 import { watchRoster, type SnapshotWatch } from './imports/watch-roster'
 import { GameDataClient } from './gamedata/client'
+import { EditionGameData } from './gamedata/editions'
 import { createConnections } from './connections/service'
 import { createInsights } from './insights'
 import { createSync } from './sync'
@@ -39,13 +40,16 @@ export async function startLocalService(options:{db:DatabaseClient;origins:strin
   async function commit(snapshot:unknown){const report=await db.call('importSnapshot',snapshot);if(report.imported.length)await changed();return report}
   async function importText(text:string){return Effect.runPromise(Effect.tryPromise({try:()=>commit(parseSnapshot(text)),catch:e=>e instanceof Error?e:new Error('Import failed')}))}
   async function setWatchPath(path:string|null){watcher?.close();watcher=undefined;status={...status,path,error:null};await db.call('setSettings',{addonPath:path});if(path){watcher=watchRoster(path,commit,info=>{status={...status,lastCheckAt:info.checkedAt,error:info.error};events.emit('changed',{revision:0})})}}
-  const gameData=new GameDataClient(options.gameDataDir,()=>events.emit('changed',{revision:0}),options.gameDataWorker)
+  // One game data worker per edition; calls go to the edition the app is showing
+  const gameData=new EditionGameData(options.gameDataDir,()=>events.emit('changed',{revision:0}),(directory,onStatus)=>new GameDataClient(directory,onStatus,options.gameDataWorker))
+  gameData.select((await db.call('getSettings')).edition)
   const connections=createConnections({db,gameData,secrets:options.secrets,addonDir:options.addonDir,assetsDir:options.assetsDir,changed,setWatchPath,watchedPath:()=>status.path})
   /** Blizzard and Raider.IO refresh independently; either one succeeding is enough */
   async function refreshCharacter(id:string){
     const errors:unknown[]=[];let result:import('../shared/domain').Character|undefined
     if(await connections.blizzardConfigured()){try{result=await connections.refreshCharacter(id)}catch(error){errors.push(error)}}
-    try{result=await options.refreshCharacter(id)}catch(error){errors.push(error)}
+    const character=await db.call('getCharacter',id).catch(()=>null)
+    if(character?.edition!=='forever'){try{result=await options.refreshCharacter(id)}catch(error){errors.push(error)}}
     if(!result)throw errors[0] instanceof Error?errors[0]:new Error('Character refresh failed')
     return result
   }
@@ -54,7 +58,7 @@ export async function startLocalService(options:{db:DatabaseClient;origins:strin
   const realmState=new Map<string,Map<number,boolean>>()
   async function checkRealms(){
     if(!await connections.blizzardConfigured())return
-    const characters=await db.call('listCharacters',false)
+    const characters=(await db.call('listCharacters',false)).filter(character=>character.edition!=='forever')
     for(const region of new Set(characters.map(character=>character.region.toLowerCase()))){
       if(!(blizzardRegions as readonly string[]).includes(region))continue
       try{
@@ -78,9 +82,9 @@ export async function startLocalService(options:{db:DatabaseClient;origins:strin
   const aiDir=path.join(options.assetsDir,'ai');await mkdir(aiDir,{recursive:true})
   const ai=createAiService({providers:builtinProviders(),selected:async()=>(await db.call('getSettings')).aiProvider,character:id=>db.call('getCharacter',id),scratchDir:aiDir,talentTree:specId=>gameData.call('talentTree',specId) as Promise<import('../shared/talents').TalentTree|null>})
   // The gear optimizer runs the engine in stages and asks the AI assistant, when one is connected, which sets to test
-  const optimizer=createOptimizer({db,simulations,ai,changed,items:ids=>gameData.call('items',ids),topPlayers:async character=>{if(!character.specId||!character.specName)return null;const region=character.region==='us'||character.region==='eu'?character.region:'world';return insights.topPlayers({specId:character.specId,specName:character.specName,className:character.className,region,uncapped:true})}})
+  const optimizer=createOptimizer({db,simulations,ai,changed,items:ids=>gameData.call('items',ids),topPlayers:async character=>{if(character.edition==='forever'||!character.specId||!character.specName)return null;const region=character.region==='us'||character.region==='eu'?character.region:'world';return insights.topPlayers({specId:character.specId,specName:character.specName,className:character.className,region,uncapped:true})}})
   const sync=createSync({db,refreshCharacter,discover:()=>connections.discover(!!options.autoSync),checkAddonFile:async()=>{await watcher?.check()},addonFile:()=>status,changed:()=>changed()})
-  const router=createRouter({db,events,changed,importText,syncStatus:()=>status,refreshCharacter,gameData,connections,insights,sync,progression,session,simulations,comparisons,models,ai,optimizer,settingsChanged:settings=>options.onSettings?.(settings)})
+  const router=createRouter({db,events,changed,importText,syncStatus:()=>status,refreshCharacter,gameData,connections,insights,sync,progression,session,simulations,comparisons,models,ai,optimizer,settingsChanged:async settings=>{options.onSettings?.(settings);if(settings.edition!==gameData.active){await gameData.setEdition(settings.edition);await changed()}}})
   const server=createServer((_req,res)=>{res.writeHead(404,{'X-Content-Type-Options':'nosniff'});res.end()})
   const wss=new WebSocketServer({server,maxPayload:17*1024*1024,verifyClient:({origin},done)=>done(options.origins.includes(origin),403,'Untrusted origin')})
   const handler=applyWSSHandler({wss,router,createContext:async({info})=>({authorized:matchesToken(info.connectionParams?.token,token)}),keepAlive:{enabled:true,pingMs:30000,pongWaitMs:5000}})
