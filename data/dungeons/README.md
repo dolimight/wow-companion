@@ -21,6 +21,8 @@ Each file holds:
 
 `data/raids/history.json` and `data/raids/encounters/history.json` are made by `npm run raid-history` from Raider.IO's documented static data and a local World of Warcraft install: the raids of every ended season in the last three expansions (Midnight, The War Within, and Dragonflight), each season under its full name, a tier Raider.IO files as one raid split into its journal instances, a raid run again (such as an Awakened raid) sharing its original's journal and art, each with its bosses and loot at every difficulty, its icons, and its loading-screen art cropped to `public/assets/raids` (cropping needs ffmpeg on the PATH). The Raids page lists them under this season's raids and loads their journals the first time one is shown. Run it again when a season ends
 
+`data/forever/instances.json` is made by `npm run forever-instances` from a local WoW: Forever install: every dungeon and raid the Forever dungeon finder lists (`LFGDungeons`, matched to `Map` by name), with its level from `ContentTuning`, its raid size, its bosses in order from `DungeonEncounter`, and its loading-screen art saved to `public/assets/forever` (cropping needs ffmpeg on the PATH). Forever has no Encounter Journal, so there are no abilities or loot. Run it again when a Forever patch opens new dungeons or raids
+
 The app uses the newest bundle whose season hasn't ended, and asks Raider.IO for the live season when none applies
 Run the script again when a season starts or Keystone Guru remaps a dungeon, then commit the JSON and any new images
 Images already in `public/assets/dungeons` are kept; new ones are saved as downloaded (1800 px wide)

@@ -73,6 +73,12 @@ World of Warcraft art is © Blizzard Entertainment
 Each texture was cropped out of its gray padding and saved 1440 px wide at JPEG quality 80. Raider.IO publishes no raid banners, so these are bundled instead
 World of Warcraft art is © Blizzard Entertainment
 
+# WoW: Forever art
+
+`forever/*.jpg` are the loading-screen images of WoW: Forever's dungeons and raids (`LoadingScreens` through `Map`), read from the game files with the app's game data engine by `npm run forever-instances` on 2026-12-09
+Widescreen images are cropped like the raid art. Classic 4:3 screens, read from the shared data folder when Forever has not streamed them, are cut out of their frame and logo and saved 1440 px wide at JPEG quality 80
+World of Warcraft art is © Blizzard Entertainment
+
 # Encounter icons
 
 `icons/*.png` are the 64 px icons (and boss portraits) for the season's bosses, abilities, loot, and enemy spells, decoded from the game files by `npm run encounter-data` on 2026-11-17 and named by file data id

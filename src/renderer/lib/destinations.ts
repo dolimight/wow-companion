@@ -17,11 +17,12 @@ export const sectionLabels: Record<CharacterSection, string> = { overview: 'Over
 
 /**
  * What each edition offers. Forever has no Mythic+, Great Vault, seasons, simulations, rankings, or Encounter Journal,
- * so it keeps the pages that work from game files and the addon: Overview, Gear (Plan and Owned), and Wardrobe
+ * so it keeps the pages that work from game files and the addon: Overview, Gear (Plan and Owned), Dungeons and Raids
+ * (bosses and levels without the journal), and Wardrobe
  */
 const editionSections: Record<Edition, readonly CharacterSection[]> = {
   retail: ['overview', 'gear', 'performance', 'dungeons', 'raids', 'wardrobe'],
-  forever: ['overview', 'gear', 'wardrobe'],
+  forever: ['overview', 'gear', 'dungeons', 'raids', 'wardrobe'],
 }
 const editionGearViews: Record<Edition, readonly GearView[]> = { retail: gearViews, forever: ['plan', 'owned'] }
 const editionPerformanceViews: Record<Edition, readonly PerformanceView[]> = { retail: performanceViews, forever: [] }

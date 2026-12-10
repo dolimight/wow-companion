@@ -1476,6 +1476,11 @@ export class GameDataEngine {
   }
 
   /** Reads game tables for talents once per open session; they're large and every specialization shares them */
+  /** Whole game tables by name, for the bundling scripts that read tables the app has no query for */
+  async gameTables(names: string[]): Promise<Record<string, Row[]>> {
+    const tables = await Promise.all(names.map(name => this.traitTable(name)))
+    return Object.fromEntries(names.map((name, at) => [name, [...tables[at]!.values()]]))
+  }
   private traitTables = new Map<string, Promise<Map<number, Row>>>()
   private traitTable(name: string) {
     let pending = this.traitTables.get(name)

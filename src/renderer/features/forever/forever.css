@@ -1,0 +1,4 @@
+.forever-bosses { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.forever-boss { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+.forever-boss-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 8px; background: var(--surface2); color: var(--secondary); }
+.forever-boss b { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; }

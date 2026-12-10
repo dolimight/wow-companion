@@ -52,8 +52,8 @@ describe('character destinations', () => {
 })
 
 describe('Forever destinations', () => {
-  it('offers Overview, Gear, and Wardrobe', () => {
-    expect(sectionsFor('forever')).toEqual(['overview', 'gear', 'wardrobe'])
+  it('offers Overview, Gear, Dungeons, Raids, and Wardrobe', () => {
+    expect(sectionsFor('forever')).toEqual(['overview', 'gear', 'dungeons', 'raids', 'wardrobe'])
     expect(gearViewsFor('forever')).toEqual(['plan', 'owned'])
     expect(defaultDestination('gear', 'forever')).toEqual({ section: 'gear', view: 'plan' })
     expect(resolveCharacterPath('gear', 'owned', 'forever')).toEqual({ kind: 'ok', destination: { section: 'gear', view: 'owned' } })
@@ -61,9 +61,10 @@ describe('Forever destinations', () => {
   it('redirects Retail-only pages to the nearest Forever page, without loops', () => {
     expect(resolveCharacterPath('gear', 'simulations', 'forever')).toEqual({ kind: 'redirect', destination: { section: 'gear', view: 'plan' } })
     expect(resolveCharacterPath('performance', 'history', 'forever')).toEqual({ kind: 'redirect', destination: { section: 'overview' } })
-    expect(resolveCharacterPath('dungeons', undefined, 'forever')).toEqual({ kind: 'redirect', destination: { section: 'overview' } })
+    expect(resolveCharacterPath('dungeons', undefined, 'forever')).toEqual({ kind: 'ok', destination: { section: 'dungeons' } })
+    expect(resolveCharacterPath('raids', undefined, 'forever')).toEqual({ kind: 'ok', destination: { section: 'raids' } })
     expect(resolveCharacterPath('progression', undefined, 'forever')).toEqual({ kind: 'redirect', destination: { section: 'gear', view: 'plan' } })
-    for (const [section, view] of [['gear', 'best'], ['raids', undefined], ['standings', undefined], ['top', undefined]] as const) {
+    for (const [section, view] of [['gear', 'best'], ['gear', 'loot'], ['standings', undefined], ['top', undefined]] as const) {
       const first = resolveCharacterPath(section, view, 'forever')
       if (first.kind !== 'redirect') throw new Error('expected a redirect')
       const path = destinationPath('c', first.destination).split('/')
