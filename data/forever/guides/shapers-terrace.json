@@ -1,6 +1,7 @@
 {
   "instance": "Shaper's Terrace",
   "kind": "dungeon",
+  "loadingScreen": 7963783,
   "source": {
     "name": "Method",
     "url": "https://www.method.gg/wow-forever/dungeons/shapers-terrace",

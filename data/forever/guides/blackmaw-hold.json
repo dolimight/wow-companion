@@ -1,6 +1,7 @@
 {
   "instance": "Blackmaw Hold",
   "kind": "dungeon",
+  "loadingScreen": 7963784,
   "source": {
     "name": "Method",
     "url": "https://www.method.gg/wow-forever/dungeons/blackmaw-hold",

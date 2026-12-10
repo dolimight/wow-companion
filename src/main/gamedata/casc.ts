@@ -30,8 +30,52 @@ export class EncryptedGameAssetError extends Error {
   constructor() { super('This 3D preview is unavailable because the game asset is encrypted') }
 }
 
+/** Decryption keys by the 8-byte key name an encrypted BLTE block carries, as hex in the block's byte order */
+export type TactKeys = Map<string, Buffer>
+
+const rotl = (value: number, shift: number) => (value << shift) | (value >>> (32 - shift))
+/** Salsa20 with a 16-byte key, the cipher encrypted BLTE blocks use; encrypting and decrypting are the same XOR */
+export function salsa20(key: Buffer, nonce: Buffer, data: Buffer): Buffer {
+  const k = (at: number) => key.readUInt32LE(at % 16)
+  const state = new Uint32Array([0x61707865, k(0), k(4), k(8), k(12), 0x3120646e, nonce.readUInt32LE(0), nonce.readUInt32LE(4), 0, 0, 0x79622d36, k(16), k(20), k(24), k(28), 0x6b206574])
+  const out = Buffer.alloc(data.length)
+  const x = new Uint32Array(16)
+  const stream = Buffer.alloc(64)
+  for (let at = 0; at < data.length; at += 64) {
+    x.set(state)
+    for (let round = 0; round < 10; round++) {
+      const quarter = (a: number, b: number, c: number, d: number) => { x[b]! ^= rotl(x[a]! + x[d]!, 7); x[c]! ^= rotl(x[b]! + x[a]!, 9); x[d]! ^= rotl(x[c]! + x[b]!, 13); x[a]! ^= rotl(x[d]! + x[c]!, 18) }
+      quarter(0, 4, 8, 12); quarter(5, 9, 13, 1); quarter(10, 14, 2, 6); quarter(15, 3, 7, 11)
+      quarter(0, 1, 2, 3); quarter(5, 6, 7, 4); quarter(10, 11, 8, 9); quarter(15, 12, 13, 14)
+    }
+    for (let i = 0; i < 16; i++) stream.writeUInt32LE((x[i]! + state[i]!) >>> 0, i * 4)
+    for (let i = 0; i < 64 && at + i < data.length; i++) out[at + i] = data[at + i]! ^ stream[i]!
+    if (++state[8]! === 0) state[9]!++
+  }
+  return out
+}
+
+/** An encrypted block's contents, still in its inner mode, or null without its key */
+function decryptBlock(body: Buffer, index: number, keys: TactKeys | undefined): Buffer | null {
+  if (!keys?.size) return null
+  try { return decrypt(body, index, keys) } catch { return null }
+}
+
+function decrypt(body: Buffer, index: number, keys: TactKeys): Buffer | null {
+  const reader = new Reader(body)
+  const name = reader.hex(reader.u8())
+  const iv = Buffer.alloc(8)
+  reader.bytes(reader.u8()).copy(iv)
+  const type = String.fromCharCode(reader.u8())
+  const key = keys.get(name)
+  if (!key || type !== 'S') return null
+  // Each block's nonce is the file's IV with the block's index mixed into its first four bytes
+  for (let shift = 0; shift < 4; shift++) iv[shift]! ^= (index >>> (shift * 8)) & 0xff
+  return salsa20(key, iv, body.subarray(reader.offset))
+}
+
 /** Preserve offsets in partially readable tables, but report encryption for assets that require intact bytes */
-export function decodeBlte(input: Buffer, requireReadable = false): Buffer {
+export function decodeBlte(input: Buffer, requireReadable = false, keys?: TactKeys): Buffer {
   const reader = new Reader(input)
   if (reader.u32be() !== 0x424c5445) throw new Error('Game file is not BLTE encoded')
   const headerSize = reader.i32be()
@@ -44,8 +88,9 @@ export function decodeBlte(input: Buffer, requireReadable = false): Buffer {
     reader.seek(headerSize)
   } else blocks.push({ compressed: input.length - 8, decompressed: input.length - 9 })
   const parts: Buffer[] = []
-  for (const block of blocks) {
-    const data = reader.bytes(block.compressed)
+  for (const [index, block] of blocks.entries()) {
+    let data = reader.bytes(block.compressed)
+    if (data[0] === 0x45) data = decryptBlock(data.subarray(1), index, keys) ?? data
     const mode = data[0]
     const body = data.subarray(1)
     if (mode === 0x4e) parts.push(body)
@@ -237,6 +282,9 @@ export class LocalCasc {
    */
   fallback: LocalCasc | null = null
 
+  /** Keys for encrypted files, such as content Blizzard ships ahead of its release; without one those files read as zeros */
+  keys: TactKeys = new Map()
+
   /** The encoding key Blizzard's CDN serves this build's copy of a file by, or null when the build has no such file */
   encodingKeyOf(fileDataId: number): string | null { const ckey = this.contentKeyFor(fileDataId); return ckey ? this.encodingKeyFor(ckey) : null }
 
@@ -258,7 +306,7 @@ export class LocalCasc {
     if (!ckey) throw new Error(`Game file ${fileDataId} is not part of this build`)
     const ekey = this.encodingKeyFor(ckey)
     if (!ekey) throw new Error(`Game file ${fileDataId} has no encoding entry`)
-    return decodeBlte(await this.readEncoded(ekey), requireReadable)
+    return decodeBlte(await this.readEncoded(ekey), requireReadable, this.keys)
   }
 
   async close() {

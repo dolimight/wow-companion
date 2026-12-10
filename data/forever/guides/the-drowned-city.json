@@ -1,6 +1,7 @@
 {
   "instance": "The Drowned City",
   "kind": "dungeon",
+  "loadingScreen": 7963741,
   "source": {
     "name": "Method",
     "url": "https://www.method.gg/wow-forever/dungeons/the-drowned-city",

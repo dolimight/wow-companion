@@ -52,6 +52,11 @@ export type ForeverGuide = {
   /** The game map's name when it differs from the guide's, such as "Deadmines" for "The Deadmines" */
   map?: string
   kind: 'dungeon' | 'raid'
+  /**
+   * The loading screen's file id, for content the game files ship before its map lists one, named in the community
+   * listfile (github.com/wowdev/wow-listfile) as Interface/Glues/LoadingScreens/Expansion0/Main/LoadScreen_<place>
+   */
+  loadingScreen?: number
   source: GuideSource
   sources?: string[]
   level: { min: number; max: number } | null

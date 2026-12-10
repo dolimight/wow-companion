@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T15:03:28.229Z",
+ "generatedAt": "2026-12-10T15:17:43.896Z",
  "gameBuild": "1.60.1.71346",
  "instances": [
   {
@@ -4526,7 +4526,7 @@
      "note": "Most powerful Saltseer Pirate; focus first, with Chain Lightning interruptible and Healing Wave"
     }
    ],
-   "art": null
+   "art": "forever/the-drowned-city.jpg"
   },
   {
    "mapId": 189,
@@ -5374,7 +5374,7 @@
      "note": "Powerful physical damage with Mortal Strike, Thunderclap, and Demoralizing Shout, worse when Bloodlust is cast on them"
     }
    ],
-   "art": null
+   "art": "forever/kroldok-stronghold.jpg"
   },
   {
    "mapId": 70,
@@ -7830,7 +7830,7 @@
      "note": "Cleave hits anyone near the tank, so stay as far away as possible; also has Demoralizing Shout"
     }
    ],
-   "art": null
+   "art": "forever/alcaz-prison.jpg"
   },
   {
    "mapId": 109,
@@ -13586,7 +13586,7 @@
      "note": "Soulburst damages players within 30 yards when they die, so avoid killing many at once with AoE"
     }
    ],
-   "art": null
+   "art": "forever/blackmaw-hold.jpg"
   },
   {
    "mapId": 229,
@@ -15851,7 +15851,7 @@
      "note": "Black Sludge slows attack speed by 54 percent and movement by 30 percent for 2 minutes, so bring a class that can remove it"
     }
    ],
-   "art": null
+   "art": "forever/shapers-terrace.jpg"
   },
   {
    "mapId": 329,
@@ -17595,7 +17595,7 @@
    ],
    "bosses": [
     {
-     "encounterId": 901100,
+     "encounterId": 3337,
      "name": "Bandalar",
      "overview": "The first boss, which opens the three side wings. It needs two tanks, 4-5 healers, and magic dispels and AoE are useful",
      "abilities": [
@@ -17643,7 +17643,7 @@
      ]
     },
     {
-     "encounterId": 901101,
+     "encounterId": 3344,
      "name": "Ancient of Decay",
      "source": {
       "name": "Umbral Market",
@@ -17712,7 +17712,7 @@
      ]
     },
     {
-     "encounterId": 901102,
+     "encounterId": 3339,
      "name": "Time-Lost Battalion",
      "source": {
       "name": "Umbral Market",
@@ -17734,7 +17734,7 @@
       {
        "name": "Fel Fire",
        "text": "Patches from Chaos Brand deal 937 Fire per second",
-       "icon": null
+       "icon": 135794
       },
       {
        "name": "Fel Kindling",
@@ -17901,7 +17901,7 @@
      ]
     },
     {
-     "encounterId": 901104,
+     "encounterId": 3338,
      "name": "Old Gloomlurker",
      "overview": "A swamp lurker hidden by Unnerving Mist in The Undergrove, who must be found in the water. Two tanks and 5 healers are recommended",
      "abilities": [
@@ -17952,7 +17952,7 @@
      ]
     },
     {
-     "encounterId": 901105,
+     "encounterId": 3345,
      "name": "Gharalis the Abyssal",
      "source": {
       "name": "ForG",
@@ -18003,7 +18003,7 @@
      ]
     },
     {
-     "encounterId": 901106,
+     "encounterId": 3346,
      "name": "Kathris the Haunted",
      "source": {
       "name": "ForG",
@@ -18233,7 +18233,7 @@
      ]
     },
     {
-     "encounterId": 901109,
+     "encounterId": 3343,
      "name": "Tracker Stillwind",
      "source": {
       "name": "Umbral Market",
@@ -18250,7 +18250,7 @@
       {
        "name": "Serrated Barb",
        "text": "2,226 to 2,460 to one player then 1,066 to 1,121 every 3 seconds for 15 seconds",
-       "icon": null
+       "icon": 2058007
       },
       {
        "name": "Multi-Shot",
@@ -18316,7 +18316,7 @@
      ]
     },
     {
-     "encounterId": 901110,
+     "encounterId": 3347,
      "name": "Council of Thorns",
      "source": {
       "name": "Umbral Market",
@@ -18405,7 +18405,7 @@
      ]
     },
     {
-     "encounterId": 901111,
+     "encounterId": 3348,
      "name": "Nythus the Dreambound",
      "source": {
       "name": "Umbral Market",
@@ -18470,7 +18470,7 @@
      ]
     },
     {
-     "encounterId": 901112,
+     "encounterId": 3349,
      "name": "The Wild King",
      "source": {
       "name": "Umbral Market",
@@ -18558,7 +18558,7 @@
     }
    ],
    "trash": [],
-   "art": null
+   "art": "forever/hyjal-summit.jpg"
   },
   {
    "mapId": 249,
@@ -18698,7 +18698,7 @@
    ],
    "bosses": [
     {
-     "encounterId": 902800,
+     "encounterId": 3491,
      "name": "Chillhowl",
      "overview": "A one-phase single-target fight that lasts 3-5 minutes with 2 tanks, 2 healers, and 6 DPS",
      "abilities": [
@@ -18720,7 +18720,7 @@
       {
        "name": "Snowlder Toss",
        "text": "Targets a player with a snowball that knocks back anyone within 5 yards",
-       "icon": null
+       "icon": 132387
       },
       {
        "name": "Stalagmite Upheaval",
@@ -18757,7 +18757,7 @@
      ]
     },
     {
-     "encounterId": 902801,
+     "encounterId": 3486,
      "name": "Elder Tangleclaw",
      "source": {
       "name": "ForG",
@@ -18887,7 +18887,7 @@
       {
        "name": "Power Overwhelming",
        "text": "Applied to 3 players for big damage and haste; each stack strengthens a pulse hitting nearby allies",
-       "icon": null
+       "icon": 1394892
       },
       {
        "name": "Corrupted Tear",
@@ -18923,7 +18923,7 @@
      ]
     },
     {
-     "encounterId": 902804,
+     "encounterId": 3484,
      "name": "Amethrax",
      "source": {
       "name": "ForG",
@@ -19077,7 +19077,7 @@
      ]
     },
     {
-     "encounterId": 902807,
+     "encounterId": 3490,
      "name": "Sonya Darkhallow",
      "source": {
       "name": "Umbral Market",
@@ -19109,7 +19109,7 @@
       {
        "name": "Shadow Barrage",
        "text": "Shadow damage with a knockback that leaves a shadow pool",
-       "icon": null
+       "icon": 5852174
       },
       {
        "name": "Shadow Pool",
@@ -19129,7 +19129,7 @@
     }
    ],
    "trash": [],
-   "art": null
+   "art": "forever/the-barrow-deeps.jpg"
   }
  ]
 }

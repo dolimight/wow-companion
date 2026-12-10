@@ -1,6 +1,7 @@
 {
   "instance": "The Barrow Deeps",
   "kind": "raid",
+  "loadingScreen": 7963774,
   "source": {
     "name": "Method",
     "url": "https://www.method.gg/wow-forever/raids",

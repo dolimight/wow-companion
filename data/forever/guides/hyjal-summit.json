@@ -1,6 +1,7 @@
 {
   "instance": "Hyjal Summit",
   "kind": "raid",
+  "loadingScreen": 7963778,
   "source": {
     "name": "Warcraft Tavern",
     "url": "https://www.warcrafttavern.com/forever/guides/hyjal-summit/",
