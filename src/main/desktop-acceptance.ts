@@ -1190,7 +1190,9 @@ export async function runDesktopAcceptance({ window, db, service, outputDir }: {
       assert((await db.call('listOutfits', deletionId)).length === 0 && !after.outfits.some((outfit) => outfit.characterId === deletionId), 'Deletion left saved outfits')
       assert(after.settings.lastCharacterId === null && !(deletionId in after.settings.characterActivities), 'Deletion retained saved selection or activity')
       const { [deletionId]: _removedActivity, ...remainingActivities } = before.settings.characterActivities
-      assert(JSON.stringify(after.settings) === JSON.stringify({ ...before.settings, lastCharacterId: null, characterActivities: remainingActivities }), 'Deletion changed unrelated settings')
+      // Each edition's remembered character is cleared too, and nothing else changes
+      const lastCharacterIds = Object.fromEntries(Object.entries(before.settings.lastCharacterIds).map(([edition, value]) => [edition, value === deletionId ? null : value]))
+      assert(JSON.stringify(after.settings) === JSON.stringify({ ...before.settings, lastCharacterId: null, characterActivities: remainingActivities, lastCharacterIds }), 'Deletion changed unrelated settings')
       for (const key of ['characters', 'drafts', 'outfits'] as const) {
         const remaining = before[key].filter((entry) => ('characterId' in entry ? entry.characterId : entry.id) !== deletionId)
         assert(JSON.stringify(after[key]) === JSON.stringify(remaining), `Deletion changed another character's ${key}`)
