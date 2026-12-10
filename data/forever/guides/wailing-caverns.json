@@ -1,0 +1,216 @@
+{
+  "instance": "Wailing Caverns",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/wailing-caverns",
+    "updated": "2026-11-17"
+  },
+  "level": {
+    "min": 15,
+    "max": 24
+  },
+  "players": null,
+  "summary": "Non-linear dungeon in The Barrens with nine bosses, mostly Druids of the Fang leaders and their tamed beasts",
+  "bosses": [
+    {
+      "name": "Lady Anacondra",
+      "overview": "Typically the first boss, a Druid of the Fang with raptors and other Druids nearby",
+      "abilities": [
+        {
+          "name": "Lightning Bolt",
+          "text": "Cast on the tank"
+        },
+        {
+          "name": "Healing Touch",
+          "text": "Heals herself or her allies"
+        },
+        {
+          "name": "Sleep",
+          "text": "Incapacitates a target"
+        },
+        {
+          "name": "Thorns Aura",
+          "text": "Reflects damage to players who physically attack her"
+        }
+      ],
+      "positioning": [
+        "Pull from her patrol area so you do not pull too many mobs around her"
+      ]
+    },
+    {
+      "name": "Kresh",
+      "overview": "A simple tank and spank tortoise with high armor that takes less physical damage",
+      "abilities": [
+        {
+          "name": "Bite",
+          "text": "Powerful bite on his current target"
+        }
+      ],
+      "tank": [
+        "Simple tank and spank, with Bite as his only major ability"
+      ]
+    },
+    {
+      "name": "Lord Cobrahn",
+      "overview": "Druid of the Fang boss accompanied by Deviate Pythons that can be taken out quickly",
+      "abilities": [
+        {
+          "name": "Healing Touch",
+          "text": "Heals himself or allies"
+        },
+        {
+          "name": "Lightning Bolt",
+          "text": "Damage spell"
+        },
+        {
+          "name": "Druid's Slumber",
+          "text": "Puts a random player to sleep, and can target your healer"
+        },
+        {
+          "name": "Cobrahn Serpent Form",
+          "text": "Shifts into this form as he nears death"
+        }
+      ],
+      "damage": [
+        "Interrupt Druid's Slumber before Healing Touch, since it can target your healer"
+      ]
+    },
+    {
+      "name": "Deviate Faerie Dragon",
+      "rare": true,
+      "overview": "Rare spawn with no inherent abilities, accompanied by a couple of Druids of the Fang",
+      "abilities": [
+        {
+          "name": "Druid's Slumber",
+          "text": "Comes from the accompanying Druids of the Fang"
+        }
+      ],
+      "positioning": [
+        "Take down the adds first, then the boss"
+      ],
+      "damage": [
+        "Kill the Druid adds before the boss, watching for Druid's Slumber"
+      ]
+    },
+    {
+      "name": "Lord Pythas",
+      "overview": "Druid of the Fang boss accompanied by a Druid of the Fang and a Deviate Shambler",
+      "abilities": [
+        {
+          "name": "Healing Touch",
+          "text": "Druid of the Fang heal"
+        },
+        {
+          "name": "Lightning Bolt",
+          "text": "Druid of the Fang damage"
+        },
+        {
+          "name": "Druid's Slumber",
+          "text": "Puts a random player to sleep"
+        },
+        {
+          "name": "Thunderclap",
+          "text": "AoE damage that slows movement and attack speed"
+        }
+      ],
+      "damage": [
+        "Kill the adds first and use stuns on them to stop their abilities"
+      ]
+    },
+    {
+      "name": "Skum",
+      "overview": "Simple boss with one mechanic, moderate damage, that goes down relatively fast",
+      "abilities": [
+        {
+          "name": "Chained Bolt",
+          "text": "Moderate damage mechanic"
+        }
+      ],
+      "everyone": [
+        "Spread out to prevent avoidable damage from going out"
+      ]
+    },
+    {
+      "name": "Lord Serpentis",
+      "overview": "Final Druid of the Fang boss and leader of the cult, accompanied by two other Druids",
+      "abilities": [
+        {
+          "name": "Healing Touch",
+          "text": "Druid heal"
+        },
+        {
+          "name": "Lightning Bolt",
+          "text": "Druid damage"
+        },
+        {
+          "name": "Druid's Slumber",
+          "text": "Puts a random player to sleep"
+        }
+      ],
+      "damage": [
+        "Take down the adds, then the boss"
+      ]
+    },
+    {
+      "name": "Verdan the Everliving",
+      "overview": "Final boss of Wailing Caverns apart from Mutanus, who hits very hard",
+      "abilities": [
+        {
+          "name": "Grasping Vines",
+          "text": "Physical damage to everyone that roots players"
+        }
+      ],
+      "everyone": [
+        "Grasping Vines deals physical damage to everyone and roots players"
+      ],
+      "healer": [
+        "Heal the tank non-stop, since Verdan hits very hard"
+      ]
+    },
+    {
+      "name": "Mutanus the Devourer",
+      "overview": "Fought after escorting Disciple of Naralex, through two waves of adds before the boss",
+      "abilities": [
+        {
+          "name": "Thundercrack",
+          "text": "Stuns all nearby players for 2 seconds"
+        },
+        {
+          "name": "Terrify",
+          "text": "Fears players for 4 seconds"
+        },
+        {
+          "name": "Naralex's Nightmare",
+          "text": "Mind controls a player or puts them to sleep"
+        }
+      ],
+      "positioning": [
+        "Start the escort after defeating the four Druid of the Fang bosses",
+        "Clear the dungeon first, since that makes the escort easier"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Druid of the Fang",
+      "note": "Lightning Bolt at range, Healing Touch, Serpent Form near death, and Druid's Slumber can target your healer"
+    },
+    {
+      "name": "Deviate Viper",
+      "note": "Spits Localized Toxin on the primary threat target, which can be cleansed"
+    },
+    {
+      "name": "Deviate Shambler",
+      "note": "Heals itself or others with Wild Regeneration, which can be interrupted"
+    },
+    {
+      "name": "Deviate Dreadfang",
+      "note": "Deadly mob that casts Terrify on players, plus Bite and Lightning Breath"
+    },
+    {
+      "name": "Deviate Ravager and Deviate Guardian",
+      "note": "Raptor mobs with physical damage and no important abilities"
+    }
+  ]
+}

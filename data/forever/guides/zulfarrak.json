@@ -1,0 +1,272 @@
+{
+  "instance": "Zul'Farrak",
+  "kind": "dungeon",
+  "source": {
+    "name": "Warcraft Tavern",
+    "url": "https://www.warcrafttavern.com/forever/guides/zulfarrak/",
+    "updated": "2026-12-10"
+  },
+  "level": {
+    "min": 44,
+    "max": 54
+  },
+  "players": null,
+  "summary": "A large troll encampment in the Tanaris deserts, where you fight through bosses to reach a demigod in a pool and kill Chief Ukorz Sandscalp",
+  "bosses": [
+    {
+      "name": "Zerillis",
+      "overview": "A rare level 46 elite that patrols the altar guarded by Shadowpriests. Its adds can be crowd controlled or killed immediately",
+      "abilities": [],
+      "positioning": [
+        "Pull using line of sight to a safe spot away from others, such as the hill near the door"
+      ],
+      "tank": [
+        "Simple tank and spank; without line of sight he uses only ranged attacks"
+      ],
+      "healer": [
+        "Watch all party member health and focus healing on the tank"
+      ],
+      "damage": [
+        "Focus damage on Zerillis"
+      ]
+    },
+    {
+      "name": "Antu'sul",
+      "overview": "A basilisk in a cave who summons adds. Clear the patrolling elites in the cave first, then fight him outside it",
+      "abilities": [
+        {
+          "name": "Sul'lithuz Broodling and Servant of Antu'sul",
+          "text": "Adds summoned at the start and near the end of the fight"
+        },
+        {
+          "name": "Two healing spells",
+          "text": "Both can and should be interrupted"
+        }
+      ],
+      "positioning": [
+        "Boss pulls when a player gets too close, so let the tank be that player",
+        "Pull him out of the cave to the group outside it"
+      ],
+      "tank": [
+        "Pull him out of the cave with a ranged ability and bring him back to the group"
+      ],
+      "healer": [
+        "Intense healing for the tank and for DPS hit by totems, lightning, or basilisk adds"
+      ],
+      "damage": [
+        "Interrupt his two healing spells",
+        "AoE the adds when they spawn, then return to the boss",
+        "Melee prioritize killing totems"
+      ]
+    },
+    {
+      "name": "Theka the Martyr",
+      "overview": "A quick mini-boss that casts Theka Transform at low health, making him immune to physical and shadow damage for 30 seconds",
+      "abilities": [
+        {
+          "name": "Theka Transform",
+          "text": "Immunity to physical and shadow damage for 30 seconds (guides give 25% and 30% health)"
+        },
+        {
+          "name": "Fevered Plague",
+          "text": "Dispel if possible"
+        }
+      ],
+      "positioning": [
+        "Patrols the area around the shallow graves"
+      ],
+      "tank": [
+        "Maximize threat so DPS can go all out",
+        "Stun him at 30% to prevent Theka Transform"
+      ],
+      "healer": [
+        "Focus healing on the tank"
+      ],
+      "damage": [
+        "Burn him down quickly",
+        "Dispel Fevered Plague if possible"
+      ]
+    },
+    {
+      "name": "Witch Doctor Zum'rah",
+      "overview": "Raises zombie adds and uses totems. He appears neutral until you enter his room, and the fight is healing intensive",
+      "abilities": [
+        {
+          "name": "Zombie adds and totems",
+          "text": "Manage them without running out of healer mana"
+        },
+        {
+          "name": "Shadow Bolt",
+          "text": "Casts that should be interrupted"
+        }
+      ],
+      "positioning": [
+        "Healer stands at the top of the stairs, out of reach of newly summoned adds, with line of sight to the tank and DPS"
+      ],
+      "everyone": [
+        "Manage totems and adds without running out of healer mana"
+      ],
+      "tank": [
+        "Run into his room to engage",
+        "Generate threat on adds so they do not damage party members"
+      ],
+      "healer": [
+        "Keep healing the tank and DPS hit by adds"
+      ],
+      "damage": [
+        "Interrupt Shadow Bolt casts",
+        "Kill each totem as it spawns",
+        "Kill zombie adds first, then return to Zum'rah"
+      ]
+    },
+    {
+      "name": "Dustwraith",
+      "overview": "A rare elite near the pool where Gahz'rilla is summoned, accompanied by adds that can be crowd controlled",
+      "abilities": [],
+      "tank": [
+        "Hold threat on Dustwraith and handle or crowd control the adds"
+      ],
+      "healer": [
+        "Focus on the tank and watch other party members"
+      ],
+      "damage": [
+        "Crowd control the adds",
+        "Focus Dustwraith first"
+      ]
+    },
+    {
+      "name": "Shadowpriest Sezz'ziz",
+      "overview": "The final wave of the stair event, fought alongside Nekrum Gutchewer. Sezz'ziz heals himself and Nekrum",
+      "abilities": [
+        {
+          "name": "Psychic Scream",
+          "text": "Avoid it by staying at maximum range"
+        }
+      ],
+      "positioning": [
+        "Engage at the bottom of the stairs"
+      ],
+      "tank": [
+        "Pull Nekrum first, then swap to Sezz'ziz before Nekrum dies",
+        "Use stuns and interrupts to stop heals"
+      ],
+      "healer": [
+        "Stay at maximum range and watch non-tank party members"
+      ],
+      "damage": [
+        "Kill Nekrum first",
+        "One melee member interrupts Sezz'ziz heals on Nekrum",
+        "Then switch to Sezz'ziz"
+      ]
+    },
+    {
+      "name": "Sergeant Bly",
+      "overview": "A standard group with Bly as the tank. Weegli Blastfuse must set the door charges before you talk to Bly, or you lose access to Chief Ukorz Sandscalp",
+      "abilities": [],
+      "everyone": [
+        "Weegli Blastfuse must set the door charges before you talk to Bly"
+      ],
+      "tank": [
+        "Hold threat on all adds and save Bly for last"
+      ],
+      "healer": [
+        "Keep party topped off; damage eases once adds die"
+      ],
+      "damage": [
+        "Kill Murta Grimgut (healer), then Oro Eyegouge (caster), then Raven (melee), then Bly"
+      ]
+    },
+    {
+      "name": "Chief Ukorz Sandscalp",
+      "overview": "A level 48 elite Sandfury troll behind the door Weegli blasts open, accompanied by Ruuzlu, a level 46 elite",
+      "abilities": [
+        {
+          "name": "Cleave",
+          "text": "The key threat; tanking against a wall limits who it hits"
+        }
+      ],
+      "positioning": [
+        "Tank faces the boss toward the wall",
+        "Melee DPS stay out of the front arc",
+        "Ranged DPS stay back"
+      ],
+      "tank": [
+        "Establish threat on Ruuzlu first, then keep Ukorz's attention"
+      ],
+      "healer": [
+        "Stay out of melee range; healing demand is low"
+      ],
+      "damage": [
+        "Kill Ruuzlu first, then switch to Ukorz"
+      ]
+    },
+    {
+      "name": "Hydromancer Velratha",
+      "overview": "Found in the courtyard around a corner from the entrance, so she is easy to pull early. She uses multiple casts and totems",
+      "abilities": [
+        {
+          "name": "Casts and totems",
+          "text": "Multiple casts and totems; not otherwise described"
+        }
+      ],
+      "positioning": [
+        "Clear the area before pulling"
+      ],
+      "tank": [
+        "Clear the area first and interrupt where possible"
+      ],
+      "healer": [
+        "Focus the tank; easy if no adds are pulled"
+      ],
+      "damage": [
+        "Interrupt casts",
+        "Focus totems",
+        "Crowd control any pulled adds"
+      ]
+    },
+    {
+      "name": "Gahz'rilla",
+      "overview": "A level 46 elite hydra summoned at the gong with the Mallet of Zul'Farrak. Clear the adds on the entrance side of the pool first",
+      "abilities": [
+        {
+          "name": "Gahz'rilla Slam",
+          "text": "Knockup that deals fall damage"
+        }
+      ],
+      "positioning": [
+        "Tank in the pool so most of the group lands in water",
+        "Or wedge the group under the ruin left of the entrance so the knockup bounces off stones"
+      ],
+      "tank": [
+        "Hold threat in the chosen position"
+      ],
+      "healer": [
+        "Keep everyone topped to survive fall damage"
+      ],
+      "damage": [
+        "Stack in front of the boss and maintain steady damage",
+        "He has high health"
+      ]
+    },
+    {
+      "name": "Sandarr Dunereaver",
+      "overview": "A rare on the way out after Gahz'rilla. Simple if pulled without adds",
+      "abilities": [],
+      "tank": [
+        "Maximize threat and avoid pulling adds"
+      ],
+      "healer": [
+        "Focus the tank"
+      ],
+      "damage": [
+        "Focus him without out-threating the tank"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Zombie adds",
+      "note": "Summoned by Witch Doctor Zum'rah; manage them alongside totems without running out of healer mana"
+    }
+  ]
+}

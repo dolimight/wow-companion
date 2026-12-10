@@ -1,0 +1,310 @@
+{
+  "instance": "Shaper's Terrace",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+    "updated": "2026-11-29"
+  },
+  "level": {
+    "min": 58,
+    "max": 60
+  },
+  "players": null,
+  "summary": "A Titan facility in Un'Goro Crater with ten bosses, four of which are summoned at Titan Control Panels using Power Crystals",
+  "bosses": [
+    {
+      "name": "Snowtalon",
+      "overview": "Summoned with Blue Power Crystals, with two powerful frost abilities where the challenge is out-healing the AoE",
+      "abilities": [
+        {
+          "name": "Frost Nova",
+          "text": "Instant frost damage to all melee players, rooting them in place"
+        },
+        {
+          "name": "Howling Blast",
+          "text": "High instant frost damage to all melee players"
+        }
+      ],
+      "positioning": [
+        "Summon by depositing Blue Power Crystals in the Titan Control Panel behind the waterfall at the Tribunal of Ages"
+      ],
+      "everyone": [
+        "If the damage becomes overwhelming, melee DPS step out of range and return after being healed"
+      ],
+      "healer": [
+        "Prioritize keeping the tank alive over melee DPS"
+      ],
+      "damage": [
+        "Melee DPS move out of range when healing is overwhelmed"
+      ]
+    },
+    {
+      "name": "Cinder",
+      "overview": "Summoned with 15 Red Power Crystals, with Conflagration as the main threat that incapacitates the tank",
+      "abilities": [
+        {
+          "name": "Conflagration",
+          "text": "Incapacitates the tank and directs Cinder's focus to whoever is second on threat"
+        },
+        {
+          "name": "Roar",
+          "text": "Increases his attack speed by 50 percent"
+        },
+        {
+          "name": "Radiating Heat",
+          "text": "Deals fire damage to anyone nearby"
+        }
+      ],
+      "positioning": [
+        "Control panel is directly south of the Path of the Shaper, up a hill guarded by Fire Elementals"
+      ],
+      "tank": [
+        "A Paladin tank can use Divine Shield to remove the Conflagration debuff"
+      ],
+      "damage": [
+        "Ranged DPS stay at max range to limit attacks if they are second on threat",
+        "A Paladin can use Blessing of Protection on the second-threat target"
+      ]
+    },
+    {
+      "name": "Bolt",
+      "overview": "Summoned with 15 Yellow Power Crystals, a very simple fight that is easy to heal through",
+      "abilities": [
+        {
+          "name": "Chain Lightning",
+          "text": "AoE damage that is easy to heal through"
+        },
+        {
+          "name": "Thunderclap",
+          "text": "AoE damage that reduces attack speed"
+        }
+      ],
+      "healer": [
+        "Heal through Chain Lightning and Thunderclap"
+      ],
+      "damage": [
+        "A Paladin or Priest should dispel the Thunderclap debuff to speed up the encounter"
+      ]
+    },
+    {
+      "name": "Vitrix",
+      "overview": "Summoned with 15 Green Power Crystals at the Regrowth Vestibule panel, with two powerful abilities that target the tank",
+      "abilities": [
+        {
+          "name": "Poison Shock",
+          "text": "Massive instant damage to the tank"
+        },
+        {
+          "name": "Leech Poison",
+          "text": "Drains health from the tank and heals the boss over time"
+        }
+      ],
+      "positioning": [
+        "Control panel is within the Regrowth Vestibule"
+      ],
+      "tank": [
+        "Stay near full health so Poison Shock does not one-shot you"
+      ],
+      "healer": [
+        "Keep the tank at full health so the group does not struggle"
+      ]
+    },
+    {
+      "name": "Titanosaur",
+      "overview": "A massive beast that spawns when players approach the far west side of the Path of the Shaper, with two abilities",
+      "abilities": [
+        {
+          "name": "Terrifying Roar",
+          "text": "AoE fear, the same as the Devilsaurs and Tyrannosaurs"
+        },
+        {
+          "name": "Mighty Blow",
+          "text": "Knocks back all nearby players"
+        }
+      ],
+      "positioning": [
+        "Pull the boss in a cleared area with no trash packs nearby"
+      ],
+      "everyone": [
+        "Make sure there is no nearby trash when the fear goes off"
+      ],
+      "damage": [
+        "Place a Tremor Totem if you have a Shaman"
+      ]
+    },
+    {
+      "name": "Venomridge",
+      "overview": "A fairly simple encounter whose main mechanic is a poison applied to the whole party",
+      "abilities": [
+        {
+          "name": "Poison Bolt Volley",
+          "text": "Applies a poison to all party members"
+        },
+        {
+          "name": "Tendon Rip",
+          "text": "Slows the tank, but not too concerning"
+        }
+      ],
+      "tank": [
+        "Tendon Rip slows the tank"
+      ],
+      "damage": [
+        "Paladins, Priests, and Shamans should dispel the poison ASAP"
+      ]
+    },
+    {
+      "name": "Thunderhoof",
+      "overview": "A lightning-based boss with several abilities, though it typically casts the more dangerous ones only once",
+      "abilities": [
+        {
+          "name": "Lightning Bolt",
+          "text": "Cast on the tank, and can be cast back to back with Shock"
+        },
+        {
+          "name": "Shock",
+          "text": "Cast on the tank, and can be cast back to back with Lightning Bolt"
+        },
+        {
+          "name": "Chain Lightning",
+          "text": "Hits up to 4 targets if nearby"
+        },
+        {
+          "name": "Lightning Cloud",
+          "text": "Cast above the tank, and the boss should be moved out of it"
+        }
+      ],
+      "positioning": [
+        "Move the boss out of Lightning Cloud once it is cast"
+      ],
+      "tank": [
+        "Stay above 50 percent health to survive Lightning Bolt and Shock back to back"
+      ],
+      "damage": [
+        "Keep ranged DPS and healers out of range of the Chain Lightning connection from melee"
+      ]
+    },
+    {
+      "name": "Izha'Rel and Tor'Rel",
+      "overview": "Two bosses that patrol east of the Regrowth Vestibule and cannot be pulled separately",
+      "abilities": [
+        {
+          "name": "Frost Shock",
+          "text": "Izha'Rel's instant damage to the tank"
+        },
+        {
+          "name": "Chilled",
+          "text": "Izha'Rel's debuff applied to anyone who physically attacks the boss"
+        },
+        {
+          "name": "Fiery Talons",
+          "text": "Tor'Rel's stacking fire DoT, which grows more dangerous as it stacks"
+        }
+      ],
+      "everyone": [
+        "Do not split damage; the longer both are alive, the harder the fight gets"
+      ],
+      "tank": [
+        "Frost Shock hits the tank for instant damage"
+      ],
+      "damage": [
+        "Fully focus Tor'Rel first, then Izha'Rel",
+        "Paladins and Priests should dispel Fiery Talons",
+        "Do not try to dispel Chilled"
+      ]
+    },
+    {
+      "name": "Direhorn Matriarch",
+      "overview": "A direct callback to Horridon from Throne of Thunder, with mechanics that are a near 1:1 match",
+      "abilities": [
+        {
+          "name": "Puncture",
+          "text": "Stacking debuff on the tank that increases damage with each stack"
+        },
+        {
+          "name": "Tail Lash",
+          "text": "Damages anyone behind the boss"
+        },
+        {
+          "name": "Trihorn Charge",
+          "text": "Knocks back anyone more than 8 yards away"
+        }
+      ],
+      "positioning": [
+        "Stand within melee range to avoid Trihorn Charge",
+        "Healer and DPS stand on the sides of the boss to avoid Tail Lash"
+      ],
+      "tank": [
+        "Takes stacking Puncture, a slight DPS check"
+      ],
+      "healer": [
+        "Keep the tank up through rising Puncture damage"
+      ]
+    },
+    {
+      "name": "Nanaya",
+      "overview": "The final boss, whose abilities depend on which Power Crystals she energizes with, typically two of the four",
+      "abilities": [
+        {
+          "name": "Poison",
+          "text": "Green crystal ability that leaves a poison pool dealing damage to all in it"
+        },
+        {
+          "name": "Blast Wave",
+          "text": "Red crystal ability that deals instant fire damage to anyone in melee range"
+        },
+        {
+          "name": "Chain Lightning",
+          "text": "Yellow crystal ability that hits up to four targets"
+        },
+        {
+          "name": "Blizzard",
+          "text": "Blue crystal ability that deals frost damage to anyone underneath"
+        },
+        {
+          "name": "Sonic Screech",
+          "text": "Deals damage to everyone in front of the boss"
+        },
+        {
+          "name": "Powerful Slam",
+          "text": "Instant damage and a 2-second stun"
+        }
+      ],
+      "positioning": [
+        "Tank should face her away from the rest of the party"
+      ],
+      "tank": [
+        "Face the boss away from the party to avoid Sonic Screech"
+      ],
+      "damage": [
+        "Stay out of melee range to avoid Blast Wave"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Devilsaurs and Tyranosaurs",
+      "note": "Terrifying Roar is a 5-second AoE fear that can be deadly near other packs; a Shaman should place Tremor Totem"
+    },
+    {
+      "name": "Ravasaur Hunters and Ravasaur Matriarchs",
+      "note": "Rend can stack on players and become overwhelming; Tendon Rip is more annoying than dangerous"
+    },
+    {
+      "name": "Ravasaur Stalker",
+      "note": "Hidden in packs of 2-3, so assume a stealthed pack where areas look empty; accidental pulls can be fatal"
+    },
+    {
+      "name": "Ravasaur Juvenile",
+      "note": "Fast-moving packs of 3-4 on pathways that are not deadly alone but can join other pulls"
+    },
+    {
+      "name": "Tar Walker",
+      "note": "Burning Tar hits nearby players, Entangling Roots is risky with patrols, and Sticky Tar disarms for 5 seconds"
+    },
+    {
+      "name": "Tar Lurker",
+      "note": "Black Sludge slows attack speed by 54 percent and movement by 30 percent for 2 minutes, so bring a class that can remove it"
+    }
+  ]
+}

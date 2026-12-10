@@ -1,0 +1,214 @@
+{
+  "instance": "Hyjal Summit",
+  "kind": "raid",
+  "source": {
+    "name": "Warcraft Tavern",
+    "url": "https://www.warcrafttavern.com/forever/guides/hyjal-summit/",
+    "updated": "2026-12-10"
+  },
+  "sources": [
+    "https://www.method.gg/wow-forever/raids",
+    "https://www.warcrafttavern.com/forever/guides/hyjal-summit/",
+    "https://www.warcrafttavern.com/forever/guides/bandalar/",
+    "https://www.warcrafttavern.com/forever/guides/old-gloomlurker/",
+    "https://www.warcrafttavern.com/forever/guides/anara-chillwind/",
+    "https://foreverspec.com/raids/",
+    "https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/"
+  ],
+  "level": {
+    "min": 60,
+    "max": 60
+  },
+  "players": 20,
+  "summary": "Thirteen-boss 20-player raid on Mount Hyjal where Bandalar opens three side wings before The Rootspire ends with The Wild King",
+  "bosses": [
+    {
+      "name": "Bandalar",
+      "overview": "The first boss, which opens the three side wings. It needs two tanks, 4-5 healers, and magic dispels and AoE are useful",
+      "abilities": [
+        {
+          "name": "Wild Slash",
+          "text": "Large Nature damage in a 15 yard cone in front of the boss"
+        },
+        {
+          "name": "Entangling Roots",
+          "text": "Roots 5 players who take Nature damage until the debuff is dispelled"
+        },
+        {
+          "name": "Heaven's Wrath",
+          "text": "Places a non-dispellable debuff on 3 players that ends in a 10 yard lightning strike"
+        },
+        {
+          "name": "Force of Nature",
+          "text": "Long channel that summons seven Treants with 35.1k health each"
+        }
+      ],
+      "positioning": [
+        "Only the main tank stands in front of Bandalar because of Wild Slash",
+        "Main tank turns the boss away from the raid",
+        "Heaven's Wrath targets move away from others and from each other"
+      ],
+      "everyone": [
+        "Players with Heaven's Wrath must not stack with each other or others"
+      ],
+      "tank": [
+        "Main tank picks up the boss and turns him away from the raid",
+        "Second tank picks up the Treant adds and rounds them up"
+      ],
+      "healer": [
+        "Dispel Entangling Roots to free rooted players and stop their damage",
+        "Four to five healers are recommended for this fight"
+      ],
+      "damage": [
+        "AoE the Treant adds down before the next Force of Nature summon"
+      ]
+    },
+    {
+      "name": "Ancient of Decay",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Time-Lost Battalion",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Sylvestris Dusksong",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Old Gloomlurker",
+      "overview": "A swamp lurker hidden by Unnerving Mist in The Undergrove, who must be found in the water. Two tanks and 5 healers are recommended",
+      "abilities": [
+        {
+          "name": "Unnerving Mist",
+          "text": "Makes distant players and enemies invisible until they get close"
+        },
+        {
+          "name": "Beseech the Mists",
+          "text": "Spawns a Mist-Forgotten Horror with 75k health in a random location"
+        },
+        {
+          "name": "Writhing Agony",
+          "text": "Heavy ticking raid damage channeled by the Horror until it is killed"
+        },
+        {
+          "name": "Foglurker",
+          "text": "Add with 1.2 million health that hits hard and needs the second tank"
+        }
+      ],
+      "positioning": [
+        "Tank goes first into the water to grab aggro",
+        "Tank positions with the knockback in mind, since it can knock them out of sight"
+      ],
+      "everyone": [
+        "Stay out of the water until the group is ready to pull",
+        "Leaving the water resets the boss once the fight has started",
+        "Use pings to regroup if players get separated and cannot see each other",
+        "Locate and focus down the Mist-Forgotten Horror to stop Writhing Agony"
+      ],
+      "tank": [
+        "Boss tank grabs aggro and must watch the knockback that can send them out of sight",
+        "Second tank picks up the Foglurker add"
+      ],
+      "healer": [
+        "Five healers are recommended to handle heavy raid damage",
+        "The Foglurker add tank needs dedicated healing"
+      ],
+      "damage": [
+        "The rest of the group can ignore the Foglurker add",
+        "Find and focus the Mist-Forgotten Horror when it spawns"
+      ]
+    },
+    {
+      "name": "Gharalis the Abyssal",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Kathris the Haunted",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Anara Chillwind",
+      "overview": "Alternates Lunar and Umbral phases with tank debuff swaps, marks, and big AoE channels. Two tanks, 5 healers, and dispels are essential",
+      "abilities": [
+        {
+          "name": "Lunar Fire and Umbral Fire",
+          "text": "Ticking tank debuffs that deal damage to anyone within 20 yards when they expire or are dispelled"
+        },
+        {
+          "name": "Lunar Mark and Umbral Mark",
+          "text": "Ticking debuffs on 6 or 3 players that leave a Collapsing Star or Umbral Collapse"
+        },
+        {
+          "name": "Starfall",
+          "text": "Arcane AoE that can deal heavy damage to some players"
+        },
+        {
+          "name": "Astral Bulwark and Umbral Bulwark",
+          "text": "Absorbs damage and drains mana when hit before a phase change"
+        },
+        {
+          "name": "Lunar Cascade",
+          "text": "Long channel of AoE damage that knocks everyone back three times"
+        },
+        {
+          "name": "Singularity",
+          "text": "Black hole that pulls everyone in with ticking AoE, and being sucked in is instant death"
+        }
+      ],
+      "positioning": [
+        "Dispel the Marks in safe spots toward the outer edges of the room",
+        "Her big AoE spells happen with her in the center of the circle",
+        "Line of sight under the ramp to the building behind her can block some effects"
+      ],
+      "everyone": [
+        "Avoid both Collapsing Star and Umbral Collapse",
+        "Top off as much as possible before Starfall goes off",
+        "Stay out of Singularity and avoid the knockback from Lunar Cascade"
+      ],
+      "tank": [
+        "Second tank picks up the boss so the first tank can run away and drop the debuff",
+        "Tanks alternate debuff swaps throughout the fight"
+      ],
+      "healer": [
+        "Keep everyone's health up between AoEs",
+        "Track where players are so they can be dispelled",
+        "Dispels are essential for this fight"
+      ],
+      "damage": [
+        "Avoid hitting Anara during Bulwark, especially mana users",
+        "Keep away from Collapsing Star and Umbral Collapse while damaging her"
+      ]
+    },
+    {
+      "name": "Elder Minderel",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Tracker Stillwind",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Council of Thorns",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Nythus the Dreambound",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "The Wild King",
+      "overview": "The final boss of The Rootspire",
+      "abilities": []
+    }
+  ]
+}

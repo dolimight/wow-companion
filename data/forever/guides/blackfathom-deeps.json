@@ -1,0 +1,179 @@
+{
+  "instance": "Blackfathom Deeps",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/blackfathom-deeps",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 24,
+    "max": 32
+  },
+  "players": null,
+  "summary": "Linear dungeon in Ashenvale with six bosses and a potential additional rare spawn, with naga, beasts, satyrs, and Twilight's Hammer cultists",
+  "bosses": [
+    {
+      "name": "Ghamoo-Ra",
+      "overview": "First boss with high armor that takes reduced physical damage, while casters deal normal damage",
+      "abilities": [
+        {
+          "name": "Trample",
+          "text": "AoE damage to everyone around him"
+        }
+      ],
+      "damage": [
+        "Use armor reduction like Sunder Armor and Faerie Fire for physical damage dealers"
+      ]
+    },
+    {
+      "name": "Lady Sarevess",
+      "overview": "Naga boss accompanied by two other Naga, who leaves melee range to shoot the tank",
+      "abilities": [
+        {
+          "name": "Forked Lightning",
+          "text": "Hits everyone in front of the target"
+        },
+        {
+          "name": "Frost Nova",
+          "text": "Immobilizes anyone around her"
+        },
+        {
+          "name": "Shoot",
+          "text": "Ranged attacks after leaving melee range"
+        },
+        {
+          "name": "Slow",
+          "text": "Applied to a random target"
+        }
+      ],
+      "positioning": [
+        "Take down the adds first, or use crowd control"
+      ],
+      "tank": [
+        "Face the boss away from the raid to avoid Forked Lightning"
+      ],
+      "damage": [
+        "Use stuns on the Naga adds to kill them faster",
+        "Use crowd control like a Mage's Polymorph on adds",
+        "Burn Sarevess down after the adds"
+      ]
+    },
+    {
+      "name": "Gelihast",
+      "overview": "Murloc boss, where the main focus is pulling the Murloc NPCs before the boss",
+      "abilities": [
+        {
+          "name": "Net",
+          "text": "Immobilizes the target for 10 seconds"
+        }
+      ],
+      "positioning": [
+        "Pull the Murloc NPCs back and clear them in packs of 1-2 before pulling the boss"
+      ],
+      "damage": [
+        "Once the adds around the boss are dead, take the boss down"
+      ]
+    },
+    {
+      "name": "Old Serra'kis",
+      "overview": "Boss that hides in the water and has no abilities, so the challenge is defeating him before you drown",
+      "abilities": [],
+      "positioning": [
+        "Get in the water to engage him"
+      ],
+      "everyone": [
+        "Defeat him before running out of breath underwater"
+      ]
+    },
+    {
+      "name": "Twilight Lord Kelris",
+      "overview": "Boss protecting Aku'mai who prevents anyone from entering his quarters",
+      "abilities": [
+        {
+          "name": "Mind Blast",
+          "text": "Continuously cast on the tank"
+        },
+        {
+          "name": "Sleep",
+          "text": "Puts a random player to sleep, even the healer"
+        }
+      ],
+      "positioning": [
+        "Clear the adds around the room before pulling the boss",
+        "Use the wall by the entrance to break line of sight for casters"
+      ],
+      "tank": [
+        "Mind Blast is continuously cast on the tank"
+      ],
+      "healer": [
+        "Sleep can target the healer"
+      ]
+    },
+    {
+      "name": "Aku'mai",
+      "overview": "Hidden boss past Kelris's quarters, with poison clouds and an enrage over the fight",
+      "abilities": [
+        {
+          "name": "Poison Cloud",
+          "text": "Heavy nature damage to all players every 5 seconds for 45 seconds"
+        },
+        {
+          "name": "Frenzied Rage",
+          "text": "Enrage that increases attack speed by 75% as the fight progresses"
+        }
+      ],
+      "positioning": [
+        "Click the four braziers one at a time, since clicking all at once summons everything together",
+        "Bottom Right summons 2 Aku'mai Servants on each side",
+        "Bottom Left summons 3 Aku'mai Snapjaws on each side",
+        "Top Right summons 10 Murkshallow Softshell on each side",
+        "Top Left summons 4 Barbed Crustaceans on each side"
+      ],
+      "everyone": [
+        "Move out of the Poison Cloud"
+      ],
+      "healer": [
+        "Focus only on the tank, especially during Frenzied Rage"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Murkshallow Snapclaw",
+      "note": "Intense physical damage and can Disarm the tank"
+    },
+    {
+      "name": "Blackfathom Sea Witch",
+      "note": "Immobilizes players with Frost Nova"
+    },
+    {
+      "name": "Fallenroot Shadowstalker",
+      "note": "Stealthed until it attacks or is attacked; applies Curse of Weakness to the tank"
+    },
+    {
+      "name": "Blackfathom Myrmidon",
+      "note": "Disarms the tank for 8 seconds"
+    },
+    {
+      "name": "Fallenroot Hellcaller",
+      "note": "Mana Burn targets mana users, so interrupt or stun it; otherwise casts Shadow Bolt"
+    },
+    {
+      "name": "Twilight Acolyte",
+      "note": "Casts Heal and Renew; interrupt or stun the heal"
+    },
+    {
+      "name": "Twilight Loreseeker",
+      "note": "Slows targets and can Enlarge itself for 2 minutes"
+    },
+    {
+      "name": "Twilight Elementalist",
+      "note": "Shocks targets with Earth Shock and Flame Shock"
+    },
+    {
+      "name": "Twilight Shadowmage",
+      "note": "Focus first, since Dominate Mind can mind control players; use line of sight when pulling"
+    }
+  ]
+}

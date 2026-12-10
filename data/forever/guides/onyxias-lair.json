@@ -1,0 +1,93 @@
+{
+  "instance": "Onyxia's Lair",
+  "kind": "raid",
+  "source": {
+    "name": "Warcraft Tavern",
+    "url": "https://www.warcrafttavern.com/forever/guides/onyxias-lair/",
+    "updated": "2026-12-10"
+  },
+  "sources": [
+    "https://www.method.gg/wow-forever/raids",
+    "https://www.warcrafttavern.com/forever/guides/onyxias-lair/",
+    "https://foreverspec.com/raids/",
+    "https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/"
+  ],
+  "level": {
+    "min": 60,
+    "max": 60
+  },
+  "players": 40,
+  "summary": "Single-boss 40-player raid in Dustwallow Marsh that requires the Drakefire Amulet from attunement and has four Onyxian Warder trash mobs",
+  "bosses": [
+    {
+      "name": "Onyxia",
+      "overview": "Onyxia fights in three phases, landing at 65 percent health to take flight and returning to the ground below 40 percent",
+      "abilities": [
+        {
+          "name": "Cleave, Flame Breath, Wing Buffet, Tail Sweep",
+          "text": "Cone attacks in front of and behind her"
+        },
+        {
+          "name": "Knock Away",
+          "text": "Knockback on the tank that also reduces their threat by 25 percent"
+        },
+        {
+          "name": "Onyxian Whelps",
+          "text": "Hatch from eggs in phase 2 and keep spawning throughout the phase"
+        },
+        {
+          "name": "Fireball",
+          "text": "Hits players with splash damage and applies Engulfing Flames, wiping the target's threat"
+        },
+        {
+          "name": "Deep Breath",
+          "text": "She flies across the room leaving a fire trail that kills anyone in its path"
+        },
+        {
+          "name": "Bellowing Roar",
+          "text": "Fears the raid periodically, cast together with Eruption"
+        },
+        {
+          "name": "Eruption",
+          "text": "Lava fissures splash damage on anyone standing on top of them"
+        }
+      ],
+      "positioning": [
+        "Phase 1: tank pulls her to the back wall while the raid runs an arc and stacks at her sides",
+        "Phase 2: spread at the sides of the room near where the whelps come in",
+        "Phase 3: tank picks her up and pulls her back to the phase 1 position",
+        "Phase 3: stand between the glowing lava fissures rather than on top of them"
+      ],
+      "everyone": [
+        "Hold off attacking in phase 1 until the tank has a threat lead",
+        "Stay spread during phase 2 because Fireball and Engulfing Flames both splash",
+        "Watch Deep Breath direction; call it out in voice chat or track dragonkin on the minimap",
+        "Every Shaman places a Tremor Totem to counter Bellowing Roar",
+        "Stay topped off between Bellowing Roars in case a fear drops you into Eruption"
+      ],
+      "tank": [
+        "Tanks cannot taunt Onyxia, so build threat through other means",
+        "Main tank stays against the wall while the boss is being positioned",
+        "Other tanks round up the whelps in phase 2",
+        "Pop cooldowns when she lands in phase 3 to rebuild threat after Engulfing Flames"
+      ],
+      "healer": [
+        "A couple of healers should be dedicated to the main tank",
+        "Priests rotate Fear Ward on the main tank",
+        "Keep the raid topped off between Bellowing Roars and Eruption damage"
+      ],
+      "damage": [
+        "Ranged DPS have an advantage because she spends part of the fight airborne",
+        "AoE the whelps as they spawn in phase 2",
+        "Ranged whittle down the boss from range during phase 2",
+        "Keep threat low in phase 3, since a DPS pulling aggro can wipe the raid with cleave"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Onyxian Warder",
+      "note": "Elite Dragonkin; pull one at a time and stay at range because Fire Nova hits hard"
+    }
+  ]
+}

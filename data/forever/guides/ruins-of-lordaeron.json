@@ -1,0 +1,149 @@
+{
+  "instance": "Ruins of Lordaeron",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron",
+    "updated": "2026-11-17"
+  },
+  "level": {
+    "min": 15,
+    "max": 22
+  },
+  "players": null,
+  "summary": "Dungeon in the non-instanced Ruins of Lordaeron above the Undercity in Tirisfal Glades with 6 bosses, two of them wave-based",
+  "bosses": [
+    {
+      "name": "Witherfang",
+      "overview": "First boss most players meet; patrols up and down Kings Alley with two adds",
+      "abilities": [
+        {
+          "name": "Leech Poison",
+          "text": "Cast on the tank"
+        }
+      ],
+      "positioning": [
+        "Clear mobs on his patrol path, then pull when you have a clear spot"
+      ],
+      "everyone": [
+        "Kill the boss first, then the two adds"
+      ],
+      "tank": [
+        "Leech Poison is cast on the tank"
+      ]
+    },
+    {
+      "name": "The Baron",
+      "overview": "Typically the second boss, with hard melee swings and a very powerful Knockout",
+      "abilities": [
+        {
+          "name": "Knockout",
+          "text": "Takes out nearly half of the tank's health and then applies a stun"
+        }
+      ],
+      "tank": [
+        "Keep the tank as close to full HP as possible for Knockout"
+      ],
+      "damage": [
+        "Stun The Baron when you have stuns available"
+      ]
+    },
+    {
+      "name": "Viktor the Vile",
+      "overview": "Optional easy boss that players can skip; appears after a wave event triggered by clicking a chimney",
+      "abilities": [
+        {
+          "name": "Leech Poison",
+          "text": "Same ability Witherfang uses"
+        }
+      ],
+      "positioning": [
+        "Click the chimney in the house southwest of Lordamere Overlook to start the event"
+      ],
+      "everyone": [
+        "Five add waves come before the boss on wave 6 with little time to recover mana and health"
+      ],
+      "tank": [
+        "Get threat when Viktor spawns because he hits hard"
+      ]
+    },
+    {
+      "name": "The Abandoned",
+      "overview": "Wave fight where the boss comes out on wave 4 after three waves of adds",
+      "abilities": [
+        {
+          "name": "Frost Nova",
+          "text": "Applies a Chilled effect to melee players who hit him"
+        },
+        {
+          "name": "Life Drain",
+          "text": "Cast on the tank; a stun at the start of the cast prevents it"
+        }
+      ],
+      "positioning": [
+        "Enter Market Square from Lordamere Overlook; the statue there quakes to start the event"
+      ],
+      "tank": [
+        "Life Drain is cast on the tank"
+      ],
+      "damage": [
+        "Stun him at the start of Life Drain to prevent the cast"
+      ]
+    },
+    {
+      "name": "Bjork",
+      "overview": "Patrols the center area of the Ruins with only one short ability",
+      "abilities": [
+        {
+          "name": "Anti-Magic Shield",
+          "text": "A very short shield that lasts only 3 seconds"
+        }
+      ],
+      "positioning": [
+        "Be careful pulling him with nearby trash, as the ghouls are deadly"
+      ]
+    },
+    {
+      "name": "Rath'mael",
+      "overview": "Final boss who is not particularly challenging; defeating him completes all 6 bosses",
+      "abilities": [
+        {
+          "name": "Flamestrike",
+          "text": "Players simply need to move out of it"
+        }
+      ],
+      "everyone": [
+        "Move out of Flamestrike"
+      ],
+      "damage": [
+        "Stun him to prevent him from casting Flamestrike"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Kings Alley Spiders",
+      "note": "Broodwidows, Venom Lurkers, Spiders and Tarantulas in fast-patrolling packs; pull them back to avoid overpulls"
+    },
+    {
+      "name": "Skeletal Soldiers and Mages",
+      "note": "Packs of three guarding The Baron that deal mildly concerning physical damage to the tank"
+    },
+    {
+      "name": "Shrieking Banshees",
+      "note": "Patrol Kings Alley past Witherfang"
+    },
+    {
+      "name": "Flesh Golem",
+      "note": "Hard-hitting mob with a knockback; patrols Lordamere Overlook so avoid being knocked into other packs"
+    },
+    {
+      "name": "Living Monstrosity",
+      "note": "Hard hitting; take down ASAP and avoid pulling it with other trash"
+    },
+    {
+      "name": "Ghouls and Ragged Ghouls",
+      "note": "Intense damage in packs of 3-4 that sit close together; kill the Ragged Ghoul first"
+    }
+  ]
+}

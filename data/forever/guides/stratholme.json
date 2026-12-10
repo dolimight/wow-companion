@@ -1,0 +1,503 @@
+{
+  "instance": "Stratholme",
+  "kind": "dungeon",
+  "source": {
+    "name": "Warcraft Tavern",
+    "url": "https://www.warcrafttavern.com/forever/guides/stratholme/",
+    "updated": "2026-12-10"
+  },
+  "level": {
+    "min": 58,
+    "max": 60
+  },
+  "players": null,
+  "summary": "Stratholme is a key location for Prince Arthas's story, usually treated as a Living wing and an Undead wing",
+  "bosses": [
+    {
+      "name": "Skul",
+      "overview": "A rare mob that spawns near the main gates. Many groups use the side entrance and never pass him",
+      "abilities": [],
+      "tank": [
+        "Essentially a tank and spank",
+        "Interrupt Skul's abilities as much as possible"
+      ],
+      "healer": [
+        "Keep your tank topped off as much as possible"
+      ],
+      "damage": [
+        "Interrupt Skul's abilities as much as possible",
+        "Let the tank maintain threat while you burn Skul down"
+      ]
+    },
+    {
+      "name": "The Unforgiven",
+      "overview": "An undead spirit that spawns non-elite adds when engaged",
+      "abilities": [],
+      "tank": [
+        "Establish threat on The Unforgiven while DPS burn the adds",
+        "Once the adds are down, it is a tank and spank"
+      ],
+      "healer": [
+        "Keep everyone topped off while adds are up",
+        "Once adds are dead, only the tank should take damage"
+      ],
+      "damage": [
+        "Focus down the adds first, then the boss",
+        "Make sure the tank has threat before starting your rotation"
+      ]
+    },
+    {
+      "name": "Hearthsinger Forresten",
+      "overview": "A rare mob that spawns near Fras Siabi or patrols part of Market Row",
+      "abilities": [
+        {
+          "name": "Enchanting Lullaby",
+          "text": "Puts you to sleep, which lasts 8 seconds"
+        },
+        {
+          "name": "Multi-Shot",
+          "text": "Spread out to avoid being hit too often"
+        }
+      ],
+      "positioning": [
+        "Tank the boss where he stands, away from other patrolling mobs",
+        "Spread out to avoid Multi-Shot"
+      ],
+      "tank": [
+        "Get threat back on the boss as soon as you wake from Enchanting Lullaby"
+      ],
+      "healer": [
+        "Keep the tank topped off at all times",
+        "Be prepared for sleeping party members"
+      ]
+    },
+    {
+      "name": "Postmaster Malown",
+      "overview": "A summoned boss that spawns after opening the third Postbox. He drops unique gear",
+      "abilities": [
+        {
+          "name": "Undead Postmen",
+          "text": "Three spawn and apply stacks of Wailing Dead"
+        },
+        {
+          "name": "Fear",
+          "text": "Dispel quickly, especially on the tank"
+        }
+      ],
+      "everyone": [
+        "Only Turn Undead or Shackle Undead can CC the Postmen"
+      ],
+      "tank": [
+        "Pull the boss away from CC'd adds",
+        "Keep threat on all engaged mobs"
+      ],
+      "healer": [
+        "Expect heavy tank damage",
+        "Dispel Fear quickly, especially on the tank",
+        "Druids should decurse as needed"
+      ],
+      "damage": [
+        "CC adds where possible",
+        "Kill the un-CC'd adds first, then switch to Malown",
+        "Mages and Druids should decurse as needed"
+      ]
+    },
+    {
+      "name": "Timmy the Cruel",
+      "overview": "Runs in from the left side of the courtyard after all mobs outside the Scarlet domain are dead",
+      "abilities": [
+        {
+          "name": "Enrage",
+          "text": "Healers should prepare for it"
+        }
+      ],
+      "tank": [
+        "Tank and spank"
+      ],
+      "healer": [
+        "Keep the tank topped off, especially before and during Enrage"
+      ],
+      "damage": [
+        "Let the tank build threat, then maximize damage"
+      ]
+    },
+    {
+      "name": "Crimson Hammersmith",
+      "overview": "An unexpected add that spawns when someone clicks the ground pattern, often during regular pulls",
+      "abilities": [],
+      "everyone": [
+        "Do not click the ground pattern mid-pull"
+      ],
+      "tank": [
+        "Be ready to grab threat if he is summoned"
+      ],
+      "healer": [
+        "Call it out and heal through it"
+      ],
+      "damage": [
+        "Announce it to the group if you want to kill him"
+      ]
+    },
+    {
+      "name": "Cannon Master Willey",
+      "overview": "Engaged in the small Armory section of the Crimson Domain. He spawns adds",
+      "abilities": [
+        {
+          "name": "Cannonball",
+          "text": "Players can pick one up and fire it from a room cannon for heavy damage to adds"
+        }
+      ],
+      "positioning": [
+        "Healers stay away from the boss so adds do not run to them",
+        "Stand behind a cannon"
+      ],
+      "tank": [
+        "Pick up adds as they spawn"
+      ],
+      "healer": [
+        "Keep the tank topped off"
+      ],
+      "damage": [
+        "Focus the boss",
+        "CC adds or use cannons on them"
+      ]
+    },
+    {
+      "name": "Archivist Galford",
+      "overview": "Located in his own library across from the Crimson Domain's final chamber",
+      "abilities": [
+        {
+          "name": "Burning Winds",
+          "text": "Can hit any party member. If the tank is hit, the boss may switch targets"
+        }
+      ],
+      "positioning": [
+        "Engage in his room and have the group spread out"
+      ],
+      "tank": [
+        "Focus Galford",
+        "Regain threat quickly after Burning Winds ends"
+      ],
+      "healer": [
+        "Use self-healing or fire absorption to reduce pressure on the healer"
+      ],
+      "damage": [
+        "Spread out and rotate healing for multi-target hits",
+        "Focus the tank's target"
+      ]
+    },
+    {
+      "name": "Grand Crusader Dathrohan / Balnazzar",
+      "overview": "Starts as an all-too-easy tank and spank with Dathrohan, then transforms into the demon Balnazzar",
+      "abilities": [
+        {
+          "name": "Deep Sleep",
+          "text": "Dispellable"
+        },
+        {
+          "name": "Psychic Scream",
+          "text": "Avoid by standing at max range"
+        }
+      ],
+      "positioning": [
+        "Tank in the middle of the room so the group can spread out",
+        "Stay at max range for Psychic Scream"
+      ],
+      "tank": [
+        "Hold the boss in the room's center"
+      ],
+      "healer": [
+        "Dispel Deep Sleep",
+        "Keep everyone topped off"
+      ],
+      "damage": [
+        "Stay at max distance for Psychic Scream"
+      ]
+    },
+    {
+      "name": "Jarien and Sothos",
+      "overview": "Summoned in Balnazzar's room with the Brazier of Beckoning for the Tier 0.5 questline",
+      "abilities": [
+        {
+          "name": "Mortal Strike",
+          "text": "Healers should prepare for it"
+        }
+      ],
+      "tank": [
+        "Tank and spank"
+      ],
+      "healer": [
+        "If done correctly, only the tank should take damage",
+        "Prepare for Mortal Strike"
+      ],
+      "damage": [
+        "Tank and spank"
+      ]
+    },
+    {
+      "name": "Nerub'enkan",
+      "overview": "Stands at the top of the first small ziggurat off to the left. Clear nearby hostile mobs before engaging",
+      "abilities": [
+        {
+          "name": "Encasing Webs",
+          "text": "Escape if possible, but threat can be kept while snared"
+        },
+        {
+          "name": "Crypt Scarabs and Raise Undead Scarab",
+          "text": "Adds the boss spawns"
+        }
+      ],
+      "positioning": [
+        "Tank at the top of the ramp where the boss stands",
+        "Healer stays in line of sight but keeps distance"
+      ],
+      "everyone": [
+        "After the boss, clear the Thuzadin Acolytes inside the ziggurat"
+      ],
+      "tank": [
+        "Use AoE to establish threat on adds when they spawn"
+      ],
+      "healer": [
+        "The ramp's high ledges can make keeping distance and line of sight difficult"
+      ],
+      "damage": [
+        "AoE the scarab adds along with the boss",
+        "Focus the boss without overtaking the primary threat"
+      ]
+    },
+    {
+      "name": "Stonespine",
+      "overview": "A rare spawn that patrols between Nerub'enkan and Baroness Anastari's ziggurats",
+      "abilities": [
+        {
+          "name": "Vicious Rend",
+          "text": "Bleed effect on the tank"
+        }
+      ],
+      "positioning": [
+        "Pull it away from areas where other mobs patrol"
+      ],
+      "tank": [
+        "Use defensive cooldowns to handle the Vicious Rend bleed"
+      ],
+      "healer": [
+        "Essentially a tank and spank",
+        "Heal through the bleed effect"
+      ],
+      "damage": [
+        "Only the tank should take damage",
+        "Watch for Vicious Rend"
+      ]
+    },
+    {
+      "name": "Black Guard Swordsmith",
+      "overview": "Spawns if someone clicks the pattern on the ground, usually an unexpected add during regular pack pulls",
+      "abilities": [],
+      "everyone": [
+        "Do not click the pattern mid-pack"
+      ],
+      "healer": [
+        "Call it out and heal through it"
+      ],
+      "damage": [
+        "Announce it to the party if you want to kill it"
+      ]
+    },
+    {
+      "name": "Baroness Anastari",
+      "overview": "A banshee-type boss atop the second ziggurat. Possess, Silence and Banshee Curse make the fight a challenge",
+      "abilities": [
+        {
+          "name": "Possess",
+          "text": "Mind-controls a group member, who must be damaged to 50% then healed to full"
+        },
+        {
+          "name": "Silence",
+          "text": "Affects casters"
+        },
+        {
+          "name": "Banshee Curse",
+          "text": "Druids and Mages can decurse it"
+        }
+      ],
+      "positioning": [
+        "Boss stands atop the second ziggurat"
+      ],
+      "everyone": [
+        "Clear the Thuzadin Acolytes inside the ziggurat afterward"
+      ],
+      "tank": [
+        "Tank the boss, switch to the possessed player when needed, then regain threat"
+      ],
+      "healer": [
+        "Keep the group topped off",
+        "Heal the possessed player to 100% after they are brought to 50%"
+      ],
+      "damage": [
+        "Hold damage cooldowns until the tank has threat and avoid them during Possess",
+        "Burst the possessed player to 50%"
+      ]
+    },
+    {
+      "name": "Maleki the Pallid",
+      "overview": "Atop the third and final ziggurat. He hits hard but is considered easier than the other two bosses",
+      "abilities": [
+        {
+          "name": "Drain Life",
+          "text": "Interrupt it"
+        },
+        {
+          "name": "Frostbolt",
+          "text": "Interrupt it"
+        },
+        {
+          "name": "Ice Tomb",
+          "text": "Targets the tank for about 6 seconds, then switches to another player"
+        }
+      ],
+      "everyone": [
+        "Do not pull extra adds during the fight"
+      ],
+      "tank": [
+        "Use defensive cooldowns as needed and interrupt when possible",
+        "Taunt back as soon as you are freed from Ice Tomb"
+      ],
+      "healer": [
+        "Keep the tank topped off",
+        "Keep the new Ice Tomb target alive until the tank is free"
+      ],
+      "damage": [
+        "Let the tank establish threat first",
+        "Interrupt as much as possible",
+        "Be ready to self-heal or use defensives when targeted"
+      ]
+    },
+    {
+      "name": "Magistrate Barthilas",
+      "overview": "Located near the church at the start of the instance or before the Ramstein courtyard. He drops the Key to the City",
+      "abilities": [
+        {
+          "name": "Mighty Blow",
+          "text": "Knocks back"
+        },
+        {
+          "name": "Crowd Pummel",
+          "text": "Can damage the whole group"
+        }
+      ],
+      "positioning": [
+        "Tank faces him away from the group, toward a wall, so Mighty Blow does not knock you into mobs"
+      ],
+      "tank": [
+        "Hold the boss in that position"
+      ],
+      "healer": [
+        "Expect group-wide damage from Crowd Pummel",
+        "Mainly heal the tank"
+      ],
+      "damage": [
+        "A tank and spank fight, damage the boss while the tank holds threat"
+      ]
+    },
+    {
+      "name": "Ramstein the Gorger",
+      "overview": "Spawns in Slaughter Square after the courtyard abominations are cleared. He hits hard and has a threat drop mechanic",
+      "abilities": [
+        {
+          "name": "Knockout",
+          "text": "Switches his target to whoever is in the secondary threat position"
+        }
+      ],
+      "positioning": [
+        "Tank pulls him away from the group"
+      ],
+      "everyone": [
+        "Kill all Venom Belchers and Bile Spewers in Slaughter Square to draw him out"
+      ],
+      "tank": [
+        "Establish threat and keep a taunt ready for when he uses Knockout"
+      ],
+      "healer": [
+        "Prepare heals for the DPS he switches to",
+        "Keep everyone topped off"
+      ],
+      "damage": [
+        "Watch threat closely",
+        "A plate DPS or a ranged kiter can take the secondary position"
+      ]
+    },
+    {
+      "name": "Baron Rivendare",
+      "overview": "The final Undead boss, a death knight with skeletal companions. He is described as challenging",
+      "abilities": [
+        {
+          "name": "Mortal Strike",
+          "text": "Reduces healing on the tank"
+        },
+        {
+          "name": "Cleave",
+          "text": "Hits melee in front of him"
+        },
+        {
+          "name": "Unholy Aura",
+          "text": "Considerable damage to nearby party members, especially melee"
+        },
+        {
+          "name": "Skeleton adds",
+          "text": "Spawn during the fight"
+        }
+      ],
+      "positioning": [
+        "Tank runs in, takes the boss to the back right side and backs against a wall",
+        "Ranged and healer stack on the left at max distance",
+        "Melee stay behind the boss at all times"
+      ],
+      "tank": [
+        "Prepare defensives for Mortal Strike",
+        "Do not pick up skeletons, pulling the boss into ranged or healers is a problem"
+      ],
+      "healer": [
+        "Stay far left with ranged DPS and use healing cooldowns during Mortal Strike",
+        "Keep melee healed through Unholy Aura"
+      ],
+      "damage": [
+        "Ranged stay on the left at max range",
+        "Melee prioritize skeletons over the boss, since skeletons can be dangerous to the healer"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Undead Postman",
+      "note": "Elite ghosts spawned when opening Postboxes. Three spawn per Postbox opened"
+    },
+    {
+      "name": "Stratholme Courier",
+      "note": "Elite ghost that drops three random Postbox keys"
+    },
+    {
+      "name": "Thuzadin Acolytes",
+      "note": "Inside the ziggurats. Must be cleared after each boss"
+    },
+    {
+      "name": "Courtyard abominations",
+      "note": "Patrol the courtyard. Must all be cleared to spawn Ramstein"
+    },
+    {
+      "name": "Venom Belchers and Bile Spewers",
+      "note": "Kill them in Slaughter Square to draw out Ramstein"
+    },
+    {
+      "name": "Mindless Undead",
+      "note": "Appear after Ramstein dies. Deal with them before the Slaughterhouse doors open"
+    },
+    {
+      "name": "Black Guard Sentry",
+      "note": "Three elites emerge from the Slaughter House, leading to Rivendare"
+    },
+    {
+      "name": "Skeletons",
+      "note": "Spawn during the Rivendare fight. Melee should kill them quickly"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "instance": "Razorfen Kraul",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/razorfen-kraul",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 29,
+    "max": 38
+  },
+  "players": null,
+  "summary": "A Quillboar dungeon in the south of The Barrens led by Charlga Razorflank, with quests for both Horde and Alliance",
+  "bosses": [
+    {
+      "name": "Roogug",
+      "overview": "The first boss, who uses Lightning Bolt and summons an Earth Rumbler elemental guardian",
+      "abilities": [
+        {
+          "name": "Lightning Bolt",
+          "text": "Cast by Roogug"
+        },
+        {
+          "name": "Summon Earth Rumbler",
+          "text": "Summons an elemental guardian to assist him"
+        }
+      ],
+      "everyone": [
+        "Take out the elemental guardian first, then the boss"
+      ],
+      "damage": [
+        "Use Polymorph or quickly kill adds around him if needed"
+      ]
+    },
+    {
+      "name": "Death Speaker Jargba",
+      "overview": "A caster with adds around him who can take control of a random player with Dominate Mind",
+      "abilities": [
+        {
+          "name": "Shadow Bolt",
+          "text": "Cast on the primary threat target"
+        },
+        {
+          "name": "Dominate Mind",
+          "text": "Takes control of a random player, who then attacks allies"
+        }
+      ],
+      "everyone": [
+        "Kill the adds around him ASAP; a Razorfen Groundshaker is the top priority",
+        "Use Polymorph or stuns on mind-controlled players so they do not kill allies"
+      ],
+      "damage": [
+        "Stun Jargba as much as possible to stop his casts from going out"
+      ]
+    },
+    {
+      "name": "Aggem Thorncurse",
+      "overview": "A simple boss who summons a Boar Spirit and heals with Chain Heal, and can be fought without other mobs",
+      "abilities": [
+        {
+          "name": "Summon Boar Spirit",
+          "text": "Summons a Boar Spirit to the encounter"
+        },
+        {
+          "name": "Chain Heal",
+          "text": "Heals himself and others"
+        }
+      ],
+      "tank": [
+        "Be ready to taunt the Boar Spirit when it is summoned"
+      ]
+    },
+    {
+      "name": "Overlord Ramtusk",
+      "overview": "The fourth boss, a hard-hitting Quillboar accompanied by two Razorfen Spearhide adds",
+      "abilities": [
+        {
+          "name": "Whirling Barrage",
+          "text": "Spearhides hit players and nearby players with it"
+        },
+        {
+          "name": "Thunderclap",
+          "text": "Deals damage and slows movement and attack speed in melee range"
+        }
+      ],
+      "everyone": [
+        "Use crowd control to keep the Spearhide adds inactive",
+        "Keep adds at bay and take the boss down first"
+      ],
+      "damage": [
+        "Without crowd control, focus the adds one by one to reduce overall damage"
+      ]
+    },
+    {
+      "name": "Agathelos the Raging",
+      "overview": "A very simple boss who opens with a charge and enrages when close to death",
+      "abilities": [
+        {
+          "name": "Rushing Charge",
+          "text": "Charges the first target it sees, which should be the tank"
+        },
+        {
+          "name": "Enrage",
+          "text": "Triggers when close to death"
+        }
+      ],
+      "tank": [
+        "Expect Rushing Charge to land on the tank"
+      ],
+      "healer": [
+        "Keep active heals on the tank"
+      ]
+    },
+    {
+      "name": "Blind Hunter",
+      "rare": true,
+      "overview": "A Kraul bat-type rare spawn that silences nearby players and also stuns its target",
+      "abilities": [
+        {
+          "name": "Sonic Burst",
+          "text": "Silences nearby players"
+        },
+        {
+          "name": "Ravage",
+          "text": "Damages the primary threat target and stuns it for 2 seconds"
+        }
+      ],
+      "positioning": [
+        "Ranged should not stand close to the boss, but not so far that they cannot pull other mobs in the room"
+      ]
+    },
+    {
+      "name": "Earthcaller Halmgar",
+      "overview": "A Shaman-type boss who uses Lightning Bolt and Earthbind Totem, and summons an Earth Rumbler",
+      "abilities": [
+        {
+          "name": "Lightning Bolt",
+          "text": "Cast on the primary threat target"
+        },
+        {
+          "name": "Earthbind Totem",
+          "text": "Slows nearby players"
+        },
+        {
+          "name": "Summon Earth Rumbler",
+          "text": "Summons the Earth Rumbler to assist her"
+        }
+      ],
+      "tank": [
+        "Let the tank gain threat on the Earth Rumbler once it is summoned"
+      ],
+      "damage": [
+        "Avoid pulling threat off the Earth Rumbler while Earthbind Totem is out"
+      ]
+    },
+    {
+      "name": "Charlga Razorflank",
+      "overview": "The final boss and Quillboar leader, who must be brought down from her hut before the fight starts",
+      "abilities": [
+        {
+          "name": "Chain Bolt",
+          "text": "Spam-cast; intense damage to the target and 2 others"
+        },
+        {
+          "name": "Renew",
+          "text": "Heals herself over time"
+        },
+        {
+          "name": "Purity",
+          "text": "Makes her immune to all damage for 2 seconds while she still casts Chain Bolt"
+        }
+      ],
+      "positioning": [
+        "Have someone pull her, then use line of sight to bring her down from her hut before engaging"
+      ],
+      "everyone": [
+        "Move out of Chain Bolt chain damage when your health is getting low"
+      ],
+      "healer": [
+        "Hybrid specs that can off-heal should help with the AoE damage"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Razorfen Geomancer",
+      "note": "Casts Lightning Bolt on the primary target; kill before it summons an Earth Rumbler, or stun it"
+    },
+    {
+      "name": "Death's Head Priest",
+      "note": "Shadow Bolt on the primary target; heals allies, so interrupt and stun to prevent it"
+    },
+    {
+      "name": "Razorfen Defender",
+      "note": "Shield Bash silences nearby casters, so caster players should stay away"
+    },
+    {
+      "name": "Razorfen Groundshaker",
+      "note": "Ground Tremor stuns all players for 2 seconds; Earth Shock interrupts casts; always focus these first"
+    },
+    {
+      "name": "Kraul Bat and Greater Kraul Bat",
+      "note": "Sonic Burst silences all nearby players for 10 seconds; paladin tanks have a harder time holding threat"
+    },
+    {
+      "name": "Razorfen Beastmaster",
+      "note": "Poisoned Shot poisons a random player, removable by Shaman, Paladin, or Priest; summons a Tamed Hyena"
+    }
+  ]
+}

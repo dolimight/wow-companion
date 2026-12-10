@@ -103,6 +103,8 @@ export const itemSearchSchema = z.object({
   withEffect: z.boolean().default(false),
   /** Only items with at least one gem socket */
   withSocket: z.boolean().default(false),
+  /** Only items the game can show, so the model viewer skips items with no appearance, such as later expansions' items in WoW: Forever's tables */
+  withAppearance: z.boolean().default(false),
   /** Result order: best match, or item level high to low by the highest reachable level or the base level */
   sort: z.enum(['relevance', 'maxLevel', 'baseLevel']).default('relevance'),
   /** Best match ranks items with the same highest level by their secondary stats under these weights, equal when absent */

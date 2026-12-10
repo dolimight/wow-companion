@@ -1,0 +1,553 @@
+{
+  "instance": "Blackrock Depths",
+  "kind": "dungeon",
+  "source": {
+    "name": "Warcraft Tavern",
+    "url": "https://www.warcrafttavern.com/forever/guides/blackrock-depths/",
+    "updated": "2026-12-10"
+  },
+  "level": {
+    "min": 52,
+    "max": 60
+  },
+  "players": null,
+  "summary": "One of the largest dungeons in Azeroth, the former Dark Iron Dwarf capital that Ragnaros has since invaded, with 27 bosses",
+  "bosses": [
+    {
+      "name": "High Interrogator Gerstahn",
+      "overview": "A level 52 elite priest in the Detention Block. She drops the Prison Cell Key needed for many doors",
+      "abilities": [
+        {
+          "name": "Mana Burn",
+          "text": "Must be interrupted"
+        },
+        {
+          "name": "Psychic Scream",
+          "text": "Fears players"
+        },
+        {
+          "name": "Shadow Word: Pain",
+          "text": "Dispellable"
+        }
+      ],
+      "positioning": [
+        "Pull her from a doorway into the cleared hallway"
+      ],
+      "everyone": [
+        "Fear Ward and Tremor Totem help against Psychic Scream"
+      ],
+      "healer": [
+        "Dispel Shadow Word: Pain"
+      ],
+      "damage": [
+        "Interrupt Mana Burn"
+      ]
+    },
+    {
+      "name": "Lord Roccor",
+      "overview": "A level 51 elite elemental that patrols the northeast ring of the Detention Block. It has high armor",
+      "abilities": [
+        {
+          "name": "Ground Tremor",
+          "text": "Interrupts and silences for 2 seconds; only hits the tank"
+        }
+      ],
+      "damage": [
+        "All DPS focus it due to high armor"
+      ]
+    },
+    {
+      "name": "Houndmaster Grebmar",
+      "overview": "A level 52 elite at the lowest point of the Detention Block hallway. A tank and spank fight",
+      "abilities": [
+        {
+          "name": "Bloodlust",
+          "text": "Watch for it"
+        }
+      ],
+      "positioning": [
+        "Clear the two wolf groups first, ideally before the pull"
+      ],
+      "tank": [
+        "Tank and spank"
+      ]
+    },
+    {
+      "name": "Hedrum the Creeper",
+      "overview": "A spider boss in the Ring of Law. The tank engages as he moves onto the floor",
+      "abilities": [
+        {
+          "name": "Baneful Poison",
+          "text": "Should be cleansed"
+        },
+        {
+          "name": "Web Explosion",
+          "text": "Should be dispelled"
+        }
+      ],
+      "tank": [
+        "Engage as he moves onto the floor"
+      ],
+      "healer": [
+        "Cleanse Baneful Poison",
+        "Dispel Web Explosion"
+      ],
+      "damage": [
+        "Wait for threat before starting damage"
+      ]
+    },
+    {
+      "name": "Gorosh the Dervish",
+      "overview": "A Ring of Law boss whose Mortal Strike and Bloodlust hit hard together",
+      "abilities": [
+        {
+          "name": "Mortal Strike",
+          "text": "Reduces healing on the tank"
+        },
+        {
+          "name": "Whirlwind",
+          "text": "Hits melee players"
+        }
+      ],
+      "tank": [
+        "Use defensives because Mortal Strike reduces healing on the tank"
+      ],
+      "damage": [
+        "Ranged stay out of Whirlwind range"
+      ]
+    },
+    {
+      "name": "Anub'shiah",
+      "overview": "A level 54 elite with warlock-style abilities in the Ring of Law",
+      "abilities": [
+        {
+          "name": "Enveloping Web",
+          "text": "Can trap players"
+        },
+        {
+          "name": "Curse of Tongues",
+          "text": "Should be decursed, mainly by casters"
+        }
+      ],
+      "healer": [
+        "Keep everyone topped for Enveloping Web"
+      ],
+      "damage": [
+        "Casters decurse Curse of Tongues"
+      ]
+    },
+    {
+      "name": "Ok'thor the Breaker",
+      "overview": "An arcane mage in the Ring of Law",
+      "abilities": [
+        {
+          "name": "Arcane Explosion",
+          "text": "Hits melee and anyone close"
+        },
+        {
+          "name": "Polymorph",
+          "text": "Targets should be dispelled"
+        }
+      ],
+      "healer": [
+        "Dispel Polymorph targets"
+      ],
+      "damage": [
+        "Ranged DPS keep distance from Arcane Explosion"
+      ]
+    },
+    {
+      "name": "Grizzle",
+      "overview": "A tank and spank boss in the Ring of Law",
+      "abilities": [
+        {
+          "name": "Ground Tremor",
+          "text": "Avoided by staying at max range"
+        }
+      ],
+      "tank": [
+        "Tank and spank"
+      ],
+      "damage": [
+        "Stay at max range to avoid Ground Tremor"
+      ]
+    },
+    {
+      "name": "Eviscerator",
+      "overview": "A level 54 elite worgen in the Ring of Law",
+      "abilities": [
+        {
+          "name": "Vicious Rend",
+          "text": "Hits the tank periodically"
+        },
+        {
+          "name": "Shadow Bolt Volley",
+          "text": "Reduced by Shadow Protection (priests) and Shadow Ward (warlocks)"
+        },
+        {
+          "name": "Anti-Magic Shield",
+          "text": "Casters pause while it is up"
+        }
+      ],
+      "everyone": [
+        "Priests use Shadow Protection and warlocks use Shadow Ward against Shadow Bolt Volley"
+      ],
+      "damage": [
+        "Casters pause during Anti-Magic Shield"
+      ]
+    },
+    {
+      "name": "Theldren",
+      "overview": "Appears instead of the random Ring of Law boss if the Banner of Provocation is placed, with four random gladiators",
+      "abilities": [
+        {
+          "name": "Mortal Strike",
+          "text": "Hits the tank"
+        }
+      ],
+      "positioning": [
+        "Clear adds before Theldren"
+      ],
+      "everyone": [
+        "Mark a kill order"
+      ],
+      "tank": [
+        "Mortal Strike hits the tank"
+      ]
+    },
+    {
+      "name": "Pyromancer Loregrain",
+      "overview": "A fire-focused boss that should be tanked facing away from the group",
+      "abilities": [
+        {
+          "name": "Scorching Totem",
+          "text": "Summoned during the fight"
+        },
+        {
+          "name": "Fire Ward",
+          "text": "Makes fire spells ineffective"
+        }
+      ],
+      "positioning": [
+        "Tank him facing away from the group"
+      ],
+      "everyone": [
+        "Paladins use Fire Resistance Aura"
+      ],
+      "damage": [
+        "Scorching Totem is a DPS priority when summoned",
+        "Do not use fire spells against Fire Ward"
+      ]
+    },
+    {
+      "name": "Warder Stilgiss",
+      "overview": "Spawns with the hound Verek. Kill Stilgiss first",
+      "abilities": [
+        {
+          "name": "Frostbolt",
+          "text": "Must be interrupted"
+        },
+        {
+          "name": "Frost Ward",
+          "text": "Absorbs frost damage"
+        },
+        {
+          "name": "Frost Nova",
+          "text": "Dispel from the tank when needed"
+        }
+      ],
+      "healer": [
+        "Dispel Frost Nova from the tank when needed"
+      ],
+      "damage": [
+        "Kill Stilgiss first, interrupting Frostbolt",
+        "Do not use frost damage on him"
+      ]
+    },
+    {
+      "name": "Watchman Doomgrip",
+      "overview": "Spawns after the Relic Coffer Doors in the Black Vault are opened. Three stone adds come first",
+      "abilities": [],
+      "everyone": [
+        "Kill the three stone adds first"
+      ],
+      "tank": [
+        "Tank and spank Doomgrip once the stone adds die"
+      ],
+      "healer": [
+        "Healing is heavy during the adds"
+      ]
+    },
+    {
+      "name": "Fineous Darkvire",
+      "overview": "Patrols the winding ramp in the Hall of Crafting",
+      "abilities": [
+        {
+          "name": "Holy Light",
+          "text": "Must be interrupted"
+        }
+      ],
+      "positioning": [
+        "Clear adds first and pull down the ramps"
+      ],
+      "tank": [
+        "Tank damage is high, so use defensives"
+      ],
+      "damage": [
+        "Interrupt Holy Light"
+      ]
+    },
+    {
+      "name": "Lord Incendius",
+      "overview": "A level 55 elite fire elemental on the central bridge of Shadowforge City, surrounded by lava",
+      "abilities": [
+        {
+          "name": "Mighty Blow",
+          "text": "Can knock players off the platform with no way back up"
+        },
+        {
+          "name": "Curse of the Elemental Lord",
+          "text": "Should be decursed"
+        }
+      ],
+      "positioning": [
+        "Tank in the middle of the platform"
+      ],
+      "healer": [
+        "Decurse Curse of the Elemental Lord"
+      ]
+    },
+    {
+      "name": "Bael'gar",
+      "overview": "A large boss at the western end of the Dark Iron Highway, left of the entrance. Summoned adds must be killed",
+      "abilities": [
+        {
+          "name": "Magma Splash",
+          "text": "Hits players near the boss"
+        }
+      ],
+      "positioning": [
+        "Tank facing a wall",
+        "DPS stay behind the boss"
+      ],
+      "tank": [
+        "Taunt summoned adds if needed"
+      ],
+      "damage": [
+        "Kill summoned adds",
+        "Stay behind the boss to avoid Magma Splash"
+      ]
+    },
+    {
+      "name": "General Angerforge",
+      "overview": "Pull with a ranged ability from the top of the ramp. Adds spawn at low health",
+      "abilities": [
+        {
+          "name": "Sunder Armor",
+          "text": "Stacks on the tank"
+        },
+        {
+          "name": "Challenging Shout",
+          "text": "Can help hold threat"
+        }
+      ],
+      "positioning": [
+        "Pull with a ranged ability from the top of the ramp"
+      ],
+      "tank": [
+        "Use Challenging Shout to help hold threat"
+      ],
+      "damage": [
+        "AoE the adds when they spawn at low health"
+      ]
+    },
+    {
+      "name": "Golem Lord Argelmach",
+      "overview": "Defeat two constructs first. Healers need to conserve mana for the length of the fight",
+      "abilities": [
+        {
+          "name": "Lightning Shield",
+          "text": "Damages melee"
+        }
+      ],
+      "everyone": [
+        "Defeat the two constructs first"
+      ],
+      "healer": [
+        "Conserve mana for the length of the fight"
+      ],
+      "damage": [
+        "Melee take damage from Lightning Shield"
+      ]
+    },
+    {
+      "name": "Ribbly Screwspigot",
+      "overview": "An optional boss with three cronies. Threaten him via dialogue to start the fight",
+      "abilities": [],
+      "everyone": [
+        "Threaten him via dialogue to start"
+      ],
+      "tank": [
+        "Use AoE threat"
+      ],
+      "damage": [
+        "Focus Ribbly, then the adds"
+      ]
+    },
+    {
+      "name": "Hurley Blackbreath",
+      "overview": "An optional boss summoned by breaking Thunderbrew Lager Kegs in the bar's lower storage room",
+      "abilities": [],
+      "positioning": [
+        "Avoid neutral patrons"
+      ],
+      "damage": [
+        "Use CC on the adds, kill him, then handle adds one at a time"
+      ]
+    },
+    {
+      "name": "Plugger Spazzring",
+      "overview": "A warlock-type boss with uninterruptible abilities and stun immunity. Engaging him makes the bar hostile",
+      "abilities": [
+        {
+          "name": "Immolate",
+          "text": "Should be dispelled"
+        },
+        {
+          "name": "Curse of Tongues",
+          "text": "Should be decursed"
+        }
+      ],
+      "healer": [
+        "Dispel Immolate and decurse Curse of Tongues"
+      ],
+      "damage": [
+        "Abilities cannot be interrupted"
+      ]
+    },
+    {
+      "name": "Phalanx",
+      "overview": "Guards the bar exit. Triggered by turning in Dark Iron Ale Mugs to Private Rocknot",
+      "abilities": [
+        {
+          "name": "Mighty Blow",
+          "text": "Should target only the tank"
+        },
+        {
+          "name": "Thunderclap",
+          "text": "Hits melee"
+        },
+        {
+          "name": "Fireball Volley",
+          "text": "Hits everyone"
+        }
+      ],
+      "everyone": [
+        "Fireball Volley hits everyone"
+      ],
+      "tank": [
+        "Mighty Blow should target only the tank"
+      ],
+      "damage": [
+        "Melee avoid Thunderclap"
+      ]
+    },
+    {
+      "name": "Ambassador Flamelash",
+      "overview": "A level 57 elite naga. This is a DPS race",
+      "abilities": [
+        {
+          "name": "Corner adds",
+          "text": "Spawn at corners and buff him when reached"
+        }
+      ],
+      "damage": [
+        "Kill the corner adds first so they do not buff him"
+      ]
+    },
+    {
+      "name": "Panzor the Invincible",
+      "overview": "A rare boss that spawns from the Mold Foundry. Clear nearby adds before pulling",
+      "abilities": [
+        {
+          "name": "Spell Reflection",
+          "text": "Reflects spells"
+        }
+      ],
+      "positioning": [
+        "Clear nearby adds before pulling"
+      ],
+      "damage": [
+        "Casters avoid casting during Spell Reflection"
+      ]
+    },
+    {
+      "name": "The Seven",
+      "overview": "Seven dwarven spirits fought one after another",
+      "abilities": [
+        {
+          "name": "Doom'rel",
+          "text": "Summons demons"
+        }
+      ],
+      "everyone": [
+        "Use interrupts and stuns"
+      ],
+      "damage": [
+        "Warlocks can use Banish"
+      ]
+    },
+    {
+      "name": "Magmus",
+      "overview": "A fire giant at the end of a flame hallway after the Lyceum",
+      "abilities": [
+        {
+          "name": "War Stomp",
+          "text": "Stuns and interrupts"
+        }
+      ],
+      "positioning": [
+        "Pull him to the right and tuck the tank in a corner",
+        "Stack behind him"
+      ],
+      "tank": [
+        "Tank in a corner"
+      ],
+      "damage": [
+        "Stack behind him"
+      ]
+    },
+    {
+      "name": "Emperor Dagran Thaurissan",
+      "overview": "The final boss. Princess Moira Bronzebeard is an optional boss at his side",
+      "abilities": [],
+      "everyone": [
+        "Killing Moira first stops her attacks"
+      ],
+      "tank": [
+        "If saving Moira, a rogue or DPS warrior off-tanks and interrupts her casts"
+      ],
+      "damage": [
+        "Interrupt Moira's casts if saving her"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Arena Spectators",
+      "note": "Aggro easily and pull the group; stay close to the inner railing"
+    },
+    {
+      "name": "Shadowforge Flame Keepers",
+      "note": "In the Lyceum; only two of the four drop Shadowforge Torches"
+    },
+    {
+      "name": "Ironhand Guardians",
+      "note": "In the Iron Hall; spray fire cones toward the middle, so avoid them"
+    },
+    {
+      "name": "Summoners' Tomb and Mold Foundry mobs",
+      "note": "Must be handled before progressing"
+    }
+  ]
+}

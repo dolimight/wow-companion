@@ -2,7 +2,7 @@
 
 ![WOW Companion — Your roster, your next upgrade](docs/marketing/wow-companion-banner.png)
 
-A Windows desktop companion for Retail World of Warcraft, built for the time between runs
+A Windows desktop companion for Retail World of Warcraft and WoW: Forever, built for the time between runs
 
 Keep your characters in one roster, compare equipped gear with your next upgrade, and save plans for items, enchants, gems, and outfits. WOW Companion stores your plans and imported snapshots locally, so you can review them when you're offline
 
@@ -10,7 +10,7 @@ Keep your characters in one roster, compare equipped gear with your next upgrade
 
 ## Install on Windows
 
-You need a Windows x64 PC; an installed Retail WoW client supplies local item data and the companion addon
+You need a Windows x64 PC; an installed Retail or WoW: Forever client supplies local item data and the companion addon
 
 1. Open [GitHub Releases](https://github.com/dolimight/wow-companion/releases) and choose the newest published release
 2. Under **Assets**, download `WOW-Companion-<version>-win-x64.exe`, then run the installer and choose your installation folder
@@ -27,9 +27,9 @@ Node.js, npm, and a source checkout are only needed if you want to build the app
 
 ### Connect your game and addon
 
-WOW Companion looks for your Retail installation automatically. If it can't find it, use **Choose folder** in setup and select the folder that contains `_retail_`
+WOW Companion looks for your World of Warcraft installation automatically and finds each edition in it. If it can't find it, use **Choose folder** in setup and select the folder that contains `_retail_` or `_forever_`
 
-Choose **Install addon**, then log in to each character you want to track. Type `/reload` or log out normally so WoW writes the addon's saved data, then return to the desktop app and use **Sync**
+Choose **Install addon**, which installs it into every edition's AddOns folder, then log in to each character you want to track. Type `/reload` or log out normally so WoW writes the addon's saved data, then return to the desktop app and use **Sync**
 
 The app reads the last saved export; it can't force WoW to write data while you're still playing. Manual addon installation and slash commands are documented in the [addon guide](addon/README.md)
 
@@ -109,9 +109,17 @@ Settings → Local data → **Copy diagnostics** copies a report for a bug repor
 
 Development builds and isolated acceptance profiles don't fetch desktop updates. See [release channels and publishing](docs/releases.md) for the schedule, verification, and release process
 
+## WoW: Forever
+
+The **Retail | Forever** switch at the top of the sidebar picks the edition. Each edition keeps its own roster, game data, addon export, and last selected character, so switching never mixes them
+
+Forever characters come from the addon or from Blizzard's Forever profiles, which are realmless: add one by name, surname, and region. The Overview, Gear (plan, owned, and loot), Wardrobe, and Model viewer read Forever's own game files. Pages built on Retail-only systems stay hidden: Mythic+, the Great Vault, seasons and crests, simulations, Raider.IO, Warcraft Logs, and realm status
+
+Forever's Dungeons and Raids list every instance open in the game, including ones newer than the installed game files. Forever has no Encounter Journal, so each boss's overview, abilities, and per-role strategy are summarized from Method's and Warcraft Tavern's Forever guides, with a link to the full guide. The game files add the level, encounter order, loading-screen art, and the icon of the spell each ability is named after. Boss portraits and loot come from Retail's Encounter Journal for the classic bosses it still lists, kept to items in Forever's files, so a drop Forever added can be missing. Role picker, play mode, and the pop-out play window work as they do in Retail
+
 ## Scope and current limits
 
-WOW Companion targets **Retail WoW on Windows**. Classic clients, macOS, and Linux release packages aren't supported by the current release workflow
+WOW Companion targets **Retail WoW and WoW: Forever on Windows**. Classic clients, macOS, and Linux release packages aren't supported by the current release workflow
 
 Seasonal ceilings require a validated ruleset for the character's game build; unsupported values stay **Unknown**. Personal item-level targets are planning goals, and a popular item or an incomplete simulation isn't a guaranteed performance improvement
 

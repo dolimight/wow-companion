@@ -407,7 +407,8 @@ function MiniPlay() {
   if (!result.character) return <EmptyState icon={Archive} title="Character unavailable" description="Open play mode again from the main window" />;
   return (
     <MiniPlayContext.Provider value={true}>
-      {params.section === "raids" ? <RaidsPage character={result.character} /> : <DungeonsPage character={result.character} />}
+      {editionOf(result.character) === "forever" ? <ForeverInstancesPage character={result.character} kind={params.section === "raids" ? "raid" : "dungeon"} />
+        : params.section === "raids" ? <RaidsPage character={result.character} /> : <DungeonsPage character={result.character} />}
     </MiniPlayContext.Provider>
   );
 }

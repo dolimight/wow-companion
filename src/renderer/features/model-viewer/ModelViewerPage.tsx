@@ -60,7 +60,7 @@ export function ModelViewerPage({ character, selection, onSelect }: { character:
 
   const items = useInfiniteQuery({
     queryKey: ['model-items', filter?.kind === 'items' ? filter.search : null, query, itemFilters, lookReady],
-    queryFn: ({ pageParam }) => api.searchItemsPage({ ...(filter?.kind === 'items' ? filter.search : {}), ...itemFilters, text: query, sort: query ? 'relevance' : 'maxLevel', limit: pageSize, offset: pageParam }),
+    queryFn: ({ pageParam }) => api.searchItemsPage({ ...(filter?.kind === 'items' ? filter.search : {}), ...itemFilters, text: query, withAppearance: true, sort: query ? 'relevance' : 'maxLevel', limit: pageSize, offset: pageParam }),
     initialPageParam: 0,
     getNextPageParam: last => last.nextOffset ?? undefined,
     enabled: ready && filter?.kind === 'items',

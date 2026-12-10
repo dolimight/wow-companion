@@ -1,0 +1,186 @@
+{
+  "instance": "Alcaz Prison",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/alcaz-prison",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 48,
+    "max": 53
+  },
+  "players": null,
+  "summary": "A prison on Alcaz Island in Dustwallow Marsh with five bosses across a main pavilion and a maximum security pavilion",
+  "bosses": [
+    {
+      "name": "Tidemistress Ca'zass",
+      "overview": "The first boss, who comes with two Strashaz Enchantresses and has a similar toolkit to a Frost Mage",
+      "abilities": [
+        {
+          "name": "Frostbolt Volley",
+          "text": "High damage to all party members unless interrupted"
+        },
+        {
+          "name": "Frost Nova",
+          "text": "Can root players caught inside her Blizzard"
+        },
+        {
+          "name": "Blizzard",
+          "text": "AoE around the boss"
+        }
+      ],
+      "positioning": [
+        "Avoid melee range, since Blizzard is an AoE around the boss"
+      ],
+      "everyone": [
+        "Avoid standing inside Blizzard"
+      ],
+      "healer": [
+        "Heal rooted players inside Blizzard as a priority",
+        "Free rooted players from their root if possible"
+      ],
+      "damage": [
+        "Interrupt Frostbolt Volley and try not to overlap kicks",
+        "Let as few Frostbolt Volleys go off as possible"
+      ]
+    },
+    {
+      "name": "Overseer Wrex",
+      "overview": "The second boss, who patrols three rooms and brings all surviving enemies in when pulled, so the trash must be cleared first",
+      "abilities": [
+        {
+          "name": "Mortal Strike",
+          "text": "High damage hit on the tank that applies a healing reduction"
+        }
+      ],
+      "positioning": [
+        "Clear all three side rooms before pulling, pulling trash from another room while he is in one",
+        "Fight some distance from the central doorway, since enemies flee when low"
+      ],
+      "tank": [
+        "Use defensives for Mortal Strike"
+      ],
+      "healer": [
+        "Heal through the Mortal Strike healing reduction"
+      ]
+    },
+    {
+      "name": "The Questioner",
+      "overview": "An extremely simple boss whose main risk is the adds in his room, which can be pulled separately",
+      "abilities": [
+        {
+          "name": "Rend",
+          "text": "DoT bleed on the tank that should be healed through"
+        },
+        {
+          "name": "Drain Life",
+          "text": "Interruptible or dispellable lifesteal channel"
+        }
+      ],
+      "positioning": [
+        "Clear a few adds before pulling",
+        "Do not let him die before the last boss if you want the Man in the Iron Chains quest"
+      ],
+      "healer": [
+        "Heal through Rend on the tank"
+      ],
+      "damage": [
+        "Interrupt or dispel Drain Life"
+      ]
+    },
+    {
+      "name": "Katerina the Cleaner",
+      "overview": "The penultimate boss, who comes with two Alcaz Chaplains that can heal and must be CC'd or focused",
+      "abilities": [
+        {
+          "name": "Deadly Poison",
+          "text": "Applied to the tank, dealing heavy ticking damage"
+        },
+        {
+          "name": "Grievous Garrote",
+          "text": "Immense instant damage on a random party member plus a DoT until healed above 90 percent"
+        }
+      ],
+      "everyone": [
+        "Treat Alcaz Chaplains as priority targets to CC or focus down and interrupt"
+      ],
+      "tank": [
+        "Take Deadly Poison ticking damage"
+      ],
+      "healer": [
+        "Prioritize the Grievous Garrote target"
+      ],
+      "damage": [
+        "Dispel Deadly Poison if anyone in the party can",
+        "Interrupt Alcaz Chaplain heals"
+      ]
+    },
+    {
+      "name": "Zarla Ober / Blazeroar",
+      "overview": "The final boss, with two phases: Zarla in Human form, then Blazeroar in Dragon form, which is far more dangerous",
+      "abilities": [
+        {
+          "name": "Fireball",
+          "text": "Uninterruptible cast on the tank that does flat damage (Phase 1)"
+        },
+        {
+          "name": "Flamestrike",
+          "text": "AoE around the boss that deals damage over time to anyone inside (Phase 1)"
+        },
+        {
+          "name": "Searing Scales",
+          "text": "Ticking damage to everyone in the party while she is alive (Phase 2)"
+        },
+        {
+          "name": "Flame Breath",
+          "text": "Frontal cone dealing very high damage to the tank and anyone near them (Phase 2)"
+        },
+        {
+          "name": "Thrash",
+          "text": "Multiple auto-attacks hit the tank at once for high damage (Phase 2)"
+        },
+        {
+          "name": "Fear",
+          "text": "Fears everyone except the tank for 4 seconds (Phase 2)"
+        }
+      ],
+      "positioning": [
+        "Line-of-sight the boss on a torch-lit stone pillar to pull her out of Flamestrike",
+        "In Phase 2, tank the boss facing away from the party"
+      ],
+      "everyone": [
+        "Use cooldowns in Phase 1 to speed up Phase 2",
+        "Kill the boss ASAP in Phase 2 to reduce risk"
+      ],
+      "tank": [
+        "Tank Fireball in Phase 1",
+        "Tank Flame Breath and Thrash in Phase 2 with the boss facing away"
+      ],
+      "healer": [
+        "Heal melee players through Flamestrike damage in Phase 1"
+      ],
+      "damage": [
+        "Stay out of the Flame Breath cone in Phase 2"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Strashaz Enchantress",
+      "note": "Polymorphs random party members, so dispel or let them take damage to be freed, and interrupt Frostbolt Volley"
+    },
+    {
+      "name": "Strashaz Soldier",
+      "note": "Berserker Charge hits targets more than 8 yards away, so stand in melee when possible"
+    },
+    {
+      "name": "Alcaz Chaplain",
+      "note": "Heals themselves and nearby allies, so interrupt the heal and avoid pulling more than one"
+    },
+    {
+      "name": "Alcaz Jailer",
+      "note": "Cleave hits anyone near the tank, so stay as far away as possible; also has Demoralizing Shout"
+    }
+  ]
+}

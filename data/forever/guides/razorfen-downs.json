@@ -1,0 +1,182 @@
+{
+  "instance": "Razorfen Downs",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/razorfen-downs",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 37,
+    "max": 46
+  },
+  "players": null,
+  "summary": "A Barrens dungeon full of undead, poisons, and curses, with quests for both factions and an escort quest inside",
+  "bosses": [
+    {
+      "name": "Tuten'kash",
+      "overview": "A simple boss that only appears after gong waves in the Caller's Chamber, using poison and web abilities",
+      "abilities": [
+        {
+          "name": "Virulent Poison",
+          "text": "Poisons players, which needs to be dispelled"
+        },
+        {
+          "name": "Web Spray",
+          "text": "Roots all players in front of him for 10 seconds"
+        },
+        {
+          "name": "Curse of Tuten'kash",
+          "text": "Lasts 15 minutes; needs a decurse from a Mage or Druid"
+        }
+      ],
+      "positioning": [
+        "Interact with the gong in the Caller's Chamber; after 2 waves Tuten'kash comes out"
+      ],
+      "everyone": [
+        "Dispel Virulent Poison",
+        "Bring a Mage or Druid to remove Curse of Tuten'kash"
+      ],
+      "tank": [
+        "Face the boss away from everyone else"
+      ]
+    },
+    {
+      "name": "Mordresh Fire Eye",
+      "overview": "A Scourge lieutenant with skeleton adds; clear the adds first, after which the boss is simple",
+      "abilities": [
+        {
+          "name": "Fire Nova",
+          "text": "Instant fire damage to players in melee range"
+        },
+        {
+          "name": "Fireball",
+          "text": "Cast on the primary threat target throughout the fight"
+        }
+      ],
+      "everyone": [
+        "Clear the adds first; they have very low health"
+      ]
+    },
+    {
+      "name": "Plaguemaw the Rotting",
+      "overview": "Only spawns if you take the escort quest from Belnistrasz; it is the final wave of an easy defense",
+      "abilities": [
+        {
+          "name": "Putrid Stench",
+          "text": "A very powerful disease that must be dispelled ASAP"
+        },
+        {
+          "name": "Withered Touch",
+          "text": "Leeches mana and deals damage to players attacking the boss"
+        }
+      ],
+      "positioning": [
+        "Defend Belnistrasz through the add waves until his ritual is finished"
+      ],
+      "everyone": [
+        "Dispel Putrid Stench ASAP",
+        "Replenish health and mana between each wave"
+      ]
+    },
+    {
+      "name": "Glutton",
+      "overview": "A simple, Patchwerk-like boss with no real mechanics beyond a disease cloud",
+      "abilities": [
+        {
+          "name": "Disease Cloud",
+          "text": "Damages those within melee range of him"
+        },
+        {
+          "name": "Enrage",
+          "text": "Triggers at 30 percent HP"
+        }
+      ],
+      "everyone": [
+        "Take this boss down quickly and move on"
+      ]
+    },
+    {
+      "name": "Ragglesnout",
+      "rare": true,
+      "overview": "A rare spawn that may appear in Amnennar the Coldbringer's room, usually with a trash pack",
+      "abilities": [
+        {
+          "name": "Shadow Word: Pain",
+          "text": "Simple damage ability"
+        },
+        {
+          "name": "Shadow Bolt",
+          "text": "Simple damage ability"
+        },
+        {
+          "name": "Heal",
+          "text": "Should be interrupted"
+        },
+        {
+          "name": "Dominate Mind",
+          "text": "Takes control of a player for 10 seconds"
+        }
+      ],
+      "everyone": [
+        "Do not kill a Dominate Mind target; keep them crowd controlled"
+      ],
+      "damage": [
+        "Interrupt Heal"
+      ]
+    },
+    {
+      "name": "Amnennar the Coldbringer",
+      "overview": "A frost boss who hits the tank hard and summons Frost Spectres twice during the fight",
+      "abilities": [
+        {
+          "name": "Summon Frost Spectres",
+          "text": "Summoned twice, with 3 mobs each time"
+        },
+        {
+          "name": "Amnennar's Wrath",
+          "text": "Knockback on the primary threat target"
+        },
+        {
+          "name": "Frostbolt",
+          "text": "Cast after he moves out of range during Frost Nova"
+        },
+        {
+          "name": "Frost Nova",
+          "text": "Deals considerable damage and moves him out of tank range"
+        }
+      ],
+      "positioning": [
+        "Keep ranged players out of melee range to avoid Frost Nova damage"
+      ],
+      "everyone": [
+        "Take down spawned adds quickly, or the tank will be overwhelmed"
+      ],
+      "damage": [
+        "Dispel or remove the root from Frost Nova if possible"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Withered Spearhide",
+      "note": "Diseased Shot applies a 5 minute stat-reducing disease; cleanse ASAP"
+    },
+    {
+      "name": "Death's Head Necromancer",
+      "note": "Cripple slows attack speed and movement and reduces Strength; dispel ASAP; also summons skeletal servants"
+    },
+    {
+      "name": "Tomb Reaver",
+      "note": "Virulent Poison needs cleansing; Web roots for 10 seconds and Blessing of Freedom removes it"
+    },
+    {
+      "name": "Freezing Spirit",
+      "note": "Frost Nova roots players; the pack moves out of range of the primary target to keep casting"
+    },
+    {
+      "name": "Skeletal Summoner",
+      "note": "Important primary kill target; casts Lightning Bolt and Curse of Weakness and summons Shadowcasters"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "instance": "The Deadmines",
+  "map": "Deadmines",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/the-deadmines",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 17,
+    "max": 26
+  },
+  "players": null,
+  "summary": "Linear dungeon in Westfall with seven bosses and a potential additional rare spawn, with dense trash",
+  "bosses": [
+    {
+      "name": "Rhahk'zor",
+      "overview": "First boss, accompanied by two Defias Watchman adds",
+      "abilities": [
+        {
+          "name": "Rhahk'Zor Slam",
+          "text": "Stuns players for 3 seconds"
+        },
+        {
+          "name": "Auto attacks",
+          "text": "Moderate damage to the tank"
+        }
+      ],
+      "positioning": [
+        "Can be pulled without the adds"
+      ],
+      "tank": [
+        "Takes moderate damage from auto attacks"
+      ],
+      "damage": [
+        "If the adds are pulled, use crowd control like Polymorph on one of them"
+      ]
+    },
+    {
+      "name": "Miner Johnson",
+      "rare": true,
+      "overview": "Rare spawn that only casts Pierce Armor on the tank, surrounded by Defias Miners",
+      "abilities": [
+        {
+          "name": "Pierce Armor",
+          "text": "Hits the tank"
+        }
+      ],
+      "positioning": [
+        "Focus the boss first, before the Defias Miners around him"
+      ],
+      "tank": [
+        "Pierce Armor is the only ability and targets the tank"
+      ]
+    },
+    {
+      "name": "Sneed and Sneed's Shredder",
+      "overview": "Second boss, where Sneed is freed after the Shredder is killed and can fear players",
+      "abilities": [
+        {
+          "name": "Terrify",
+          "text": "Sneed can fear players"
+        },
+        {
+          "name": "Distracting Pain",
+          "text": "Hits a player"
+        },
+        {
+          "name": "Disarm",
+          "text": "Disarms whoever has threat after Sneed comes out"
+        }
+      ],
+      "positioning": [
+        "Clear enough of the room before pulling, because of Terrify"
+      ],
+      "tank": [
+        "Sneed disarms whoever has threat"
+      ],
+      "damage": [
+        "Kill the Shredder to make Sneed come out"
+      ]
+    },
+    {
+      "name": "Gilnid",
+      "overview": "Boss accompanied by Goblin workers, with one slowing ability",
+      "abilities": [
+        {
+          "name": "Molten Metal",
+          "text": "Damage and a 50% slow on the player"
+        }
+      ],
+      "damage": [
+        "Kill the boss first, then the adds",
+        "A Paladin's Blessing of Freedom removes the slow"
+      ]
+    },
+    {
+      "name": "Mr. Smite",
+      "overview": "Guards the hidden ship, stuns twice while swapping weapons, and is accompanied by two Defias Blackguards",
+      "abilities": [
+        {
+          "name": "Smite Stomp",
+          "text": "Stuns players twice, with weapon swaps between"
+        },
+        {
+          "name": "Thrash",
+          "text": "Used after the first weapon swap"
+        }
+      ],
+      "damage": [
+        "Kill the two Defias Blackguard adds first, since stuns with them alive can kill players"
+      ]
+    },
+    {
+      "name": "Cookie",
+      "overview": "Patrols the left side of the boat after Mr. Smite and is often done last after Van Cleef",
+      "abilities": [
+        {
+          "name": "Acid Splash",
+          "text": "Nature damage over time on the primary threat target"
+        },
+        {
+          "name": "Cookie's Cooking",
+          "text": "Heal applied to himself"
+        }
+      ],
+      "positioning": [
+        "Be careful pulling him unprepared or with too much trash"
+      ],
+      "tank": [
+        "Acid Splash damage over time hits the primary threat target"
+      ]
+    },
+    {
+      "name": "Captain Greenskin",
+      "overview": "Accompanied by a Defias Squallshaper, a Defias Pirate, and a Defias Companion",
+      "abilities": [
+        {
+          "name": "Cleave",
+          "text": "Hits multiple targets"
+        },
+        {
+          "name": "Poisoned Harpoon",
+          "text": "Cast on the tank"
+        }
+      ],
+      "tank": [
+        "Poisoned Harpoon is cast on the tank"
+      ],
+      "damage": [
+        "Kill the Defias Companion fast, then Captain Greenskin immediately",
+        "Then focus the other two adds"
+      ]
+    },
+    {
+      "name": "Edwin VanCleef",
+      "overview": "Final boss with no abilities, accompanied by two Defias Blackguards, who summons two more at 50% health",
+      "abilities": [
+        {
+          "name": "Thrash",
+          "text": "Used when attacking the tank"
+        }
+      ],
+      "everyone": [
+        "Loot An Unsent Letter to start the Stockades quest chain"
+      ],
+      "tank": [
+        "Thrash is used when attacking the tank"
+      ],
+      "damage": [
+        "Kill the first two adds ASAP, since four adds can overwhelm the tank",
+        "Stun him as he drops below 50% to prevent two more adds"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Defias Overseer",
+      "note": "Battle Command increases nearby allies' attack speed"
+    },
+    {
+      "name": "Defias Evoker",
+      "note": "Casts Flamestrike on the primary threat target's location; interrupt it or move out"
+    },
+    {
+      "name": "Defias Taskmaster",
+      "note": "Piercing Shot reduces target's armor by 580 for 15 seconds, only at range"
+    },
+    {
+      "name": "Goblin Woodcarver",
+      "note": "Axe Toss stuns for 3 seconds, and Cleave hits the target and its nearest ally"
+    },
+    {
+      "name": "Goblin Craftsman",
+      "note": "Melt Ore deals fire damage and reduces movement speed by 40%"
+    },
+    {
+      "name": "Goblin Engineer",
+      "note": "Summons a Remote-Controlled Golem into the fight"
+    },
+    {
+      "name": "Defias Squallshaper",
+      "note": "Applies Chilled and casts Fire Blast on the tank"
+    },
+    {
+      "name": "Defias Pirate",
+      "note": "Summons a non-elite Bloodsail Companion into the fight"
+    }
+  ]
+}

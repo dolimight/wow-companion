@@ -1,0 +1,248 @@
+{
+  "instance": "The Drowned City",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/the-drowned-city",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 35,
+    "max": 40
+  },
+  "players": null,
+  "summary": "Dungeon south of the Haunted Isle in Stranglethorn Vale with an underwater section, 6 bosses and 2 potential rare spawns",
+  "bosses": [
+    {
+      "name": "Zul'Alai",
+      "overview": "First boss who deals powerful physical damage and gains an attack speed buff at 30 percent health",
+      "abilities": [
+        {
+          "name": "Monstrous Slam",
+          "text": "Stuns those nearby for 3 seconds; he stays still while casting so you can move out"
+        },
+        {
+          "name": "Rotted Strike",
+          "text": "Instant attack on the tank that damages nearby players and slows movement and attack speed"
+        },
+        {
+          "name": "Undying Oath",
+          "text": "At 30 percent, increases attack speed by 30 percent and heals him over time"
+        }
+      ],
+      "everyone": [
+        "Move out before Monstrous Slam finishes casting"
+      ],
+      "tank": [
+        "Rotted Strike hits the tank hard and slows attack speed",
+        "Use defensive cooldowns for the damage after Undying Oath"
+      ],
+      "healer": [
+        "Heal through the intense damage on the tank"
+      ],
+      "damage": [
+        "Priests can dispel the slow and Paladins can use Blessing of Freedom",
+        "Healers and ranged should out-range Rotted Strike"
+      ]
+    },
+    {
+      "name": "Var'Taka",
+      "overview": "Boss with two Brinescale Priestess adds that heal themselves or the boss",
+      "abilities": [
+        {
+          "name": "Harpoon",
+          "text": "Pulls a random target to the boss with instant damage"
+        },
+        {
+          "name": "Cleave",
+          "text": "Hits everyone in front of the boss"
+        }
+      ],
+      "positioning": [
+        "Use the pillars by the staircase to break line of sight with the Priestesses",
+        "Trash packs on the left and right can be pulled by accident"
+      ],
+      "everyone": [
+        "After the encounter, click the Glowing Pearl to partially weaken the barrier to Deathless Marrow's room"
+      ],
+      "tank": [
+        "Face the boss away from the party to take Cleave"
+      ],
+      "damage": [
+        "Crowd control or focus down the two Brinescale Priestesses first"
+      ]
+    },
+    {
+      "name": "Primeval Elemental",
+      "overview": "Very easy boss under the Deep Archives that is summoned by killing all Undying Offerings",
+      "abilities": [
+        {
+          "name": "Waterbolt",
+          "text": "Cast on the primary threat target"
+        },
+        {
+          "name": "Freeze Water",
+          "text": "Deals damage to everyone and slows attack, casting and movement speed"
+        }
+      ],
+      "positioning": [
+        "Enter the water to find the room, then slay all Undying Offerings to summon the boss"
+      ],
+      "everyone": [
+        "Do not run out of breath; swim directly above you if needed, as there is an opening above the water",
+        "A Shaman or Warlock's water breathing buffs negate the breath mechanic"
+      ],
+      "tank": [
+        "Waterbolt is cast on the primary threat target"
+      ]
+    },
+    {
+      "name": "Captain Dreadrise",
+      "overview": "Boss who patrols near the crashed ship and has only two abilities",
+      "abilities": [
+        {
+          "name": "Embrine",
+          "text": "Traps a player in an Abyssal Bubble that must be killed before that player drowns"
+        },
+        {
+          "name": "Waterbolt Volley",
+          "text": "Damages all players and can be interrupted"
+        }
+      ],
+      "positioning": [
+        "Pull only once you have a secure spot away from other trash"
+      ],
+      "everyone": [
+        "After the encounter, click the Glowing Pearl to partially weaken the barrier to Deathless Marrow's room"
+      ],
+      "damage": [
+        "Interrupt Waterbolt Volley",
+        "Break players out of Abyssal Bubbles"
+      ]
+    },
+    {
+      "name": "Deathless Marrow",
+      "overview": "One of the more difficult encounters, balancing never-ending waves of adds while damaging the boss",
+      "abilities": [
+        {
+          "name": "Bloodbolt",
+          "text": "The boss's only ability"
+        },
+        {
+          "name": "Deathless Guardians and Deathless Sorcerers",
+          "text": "Summoned adds; Guardians stun players with Shield Slam"
+        }
+      ],
+      "everyone": [
+        "Use AoE fear like Intimidating Shout or Psychic Scream, or Polymorph, if the adds become overwhelming"
+      ],
+      "damage": [
+        "Take out the first wave of adds ASAP, then send all damage on the boss",
+        "Kill the Guardians first because they stun with Shield Slam"
+      ]
+    },
+    {
+      "name": "Min'loth The Serpent",
+      "overview": "Final encounter with a Troll phase and a Serpent phase",
+      "abilities": [
+        {
+          "name": "Drench",
+          "text": "Troll phase; powerful instant damage on the primary threat target"
+        },
+        {
+          "name": "Deluge",
+          "text": "Troll phase; AoE damage to all party members when channelled at low health"
+        },
+        {
+          "name": "Fear",
+          "text": "Serpent phase; picks a random target"
+        },
+        {
+          "name": "Poison Bolt Volley",
+          "text": "Serpent phase; AoE powerful ticking poison damage"
+        }
+      ],
+      "everyone": [
+        "Anyone who can dispel Poison Bolt Volley should do so ASAP over damaging the boss",
+        "Health Potions and Healthstones are helpful in Phase 1"
+      ],
+      "tank": [
+        "Drench hits the primary threat target for powerful instant damage in Phase 1"
+      ],
+      "healer": [
+        "Top the tank back to full health between Drench casts",
+        "Divvy up heals as Deluge goes out"
+      ],
+      "damage": [
+        "A Shaman's Tremor Totem negates Fear"
+      ]
+    },
+    {
+      "name": "Umbra",
+      "rare": true,
+      "overview": "Potential rare spawn in the Deep Archives area accompanied by 5-6 Saltscale Muckdwellers",
+      "abilities": [
+        {
+          "name": "Rend",
+          "text": "Applied to the primary threat target, and the adds also apply Rend"
+        }
+      ],
+      "positioning": [
+        "Make sure no additional trash packs are nearby"
+      ],
+      "everyone": [
+        "AoE down all the adds, then take down the boss"
+      ]
+    },
+    {
+      "name": "Gill",
+      "rare": true,
+      "overview": "Potential rare spawn with one mechanic that appears on the right side of the center area near the Deep Archives",
+      "abilities": [
+        {
+          "name": "Throw Dynamite",
+          "text": "Throws bombs at a location"
+        }
+      ],
+      "positioning": [
+        "Appears on the right side of the center area as players approach the Deep Archives"
+      ],
+      "everyone": [
+        "Heal through the bomb damage or move from where he throws them"
+      ],
+      "healer": [
+        "Heal through the bomb damage if you do not move"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Makrura Snapper",
+      "note": "Applies Sunder Armor; do not keep pulling other trash with high stacks of the debuff"
+    },
+    {
+      "name": "Chasm Crawlers",
+      "note": "Very powerful physical auto attacks in packs of 2-3; Muscle Tear reduces strength"
+    },
+    {
+      "name": "Risen Sentry",
+      "note": "Packs of 3-4 that Shield Charge players 8 or more yards away; stack to negate it"
+    },
+    {
+      "name": "Profane Necromancer",
+      "note": "Conjure Spirit must be interrupted and stunned; also Curse of Tongues and Shadow Bolt"
+    },
+    {
+      "name": "Brinescale Sorceress",
+      "note": "Attempts to Fear players; interrupt and stun the cast to avoid feared players pulling packs"
+    },
+    {
+      "name": "Brinescale Explorer",
+      "note": "Poisonous Stab slows attack and movement speed; dispel it ASAP"
+    },
+    {
+      "name": "Saltseer Coroner",
+      "note": "Most powerful Saltseer Pirate; focus first, with Chain Lightning interruptible and Healing Wave"
+    }
+  ]
+}

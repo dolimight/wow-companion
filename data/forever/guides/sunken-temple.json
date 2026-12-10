@@ -1,0 +1,270 @@
+{
+  "instance": "Sunken Temple",
+  "kind": "dungeon",
+  "source": {
+    "name": "Warcraft Tavern",
+    "url": "https://www.warcrafttavern.com/forever/guides/sunken-temple/",
+    "updated": "2026-12-10"
+  },
+  "level": {
+    "min": 50,
+    "max": 60
+  },
+  "players": null,
+  "summary": "The Sunken Temple, half buried in the Swamp of Sorrows lake, built by exiled Gurubashi priests to summon Hakkar",
+  "bosses": [
+    {
+      "name": "Atal'alarion",
+      "overview": "The Guardian of the Idol in the Pit of Refuse. The party clicks six shrines in the correct order to summon him, which also avoids a curse",
+      "abilities": [
+        {
+          "name": "Sweeping Slam",
+          "text": "Frontal cone that knocks players airborne"
+        }
+      ],
+      "positioning": [
+        "Pull to the center, then move the boss against a wall away from the group"
+      ],
+      "everyone": [
+        "Click the six shrines in this order: South, North, Southwest, Southeast, Northwest, Northeast"
+      ],
+      "tank": [
+        "If the healer is knocked up, kite the boss until they can heal again"
+      ],
+      "healer": [
+        "Stay at max range and use shields for expected fall damage"
+      ],
+      "damage": [
+        "Melee attack once threat is established and after each threat wipe",
+        "Ranged stay at max range so the tank can reposition"
+      ]
+    },
+    {
+      "name": "Spawn of Hakkar",
+      "overview": "A boss in the Sunken Temple that hunters value as a pet",
+      "abilities": [
+        {
+          "name": "Acid of Hakkar",
+          "text": "Damages players, who need extra healing"
+        }
+      ],
+      "tank": [
+        "Hold threat"
+      ],
+      "healer": [
+        "Keep the tank topped and heal players affected by Acid of Hakkar"
+      ],
+      "damage": [
+        "All damage dealers focus the boss"
+      ]
+    },
+    {
+      "name": "Troll Mini-Bosses",
+      "overview": "Six elites on platforms around the top ring, reached by staircases. All six must die before Jammal'an and Ogom",
+      "abilities": [
+        {
+          "name": "Loro: Shield Spike",
+          "text": "Shield ability"
+        },
+        {
+          "name": "Hukku: Shadow Bolt",
+          "text": "Warlock type that summons a Voidwalker, Imp, or Succubus"
+        },
+        {
+          "name": "Zul'lor: Frailty",
+          "text": "Lowers group stats"
+        },
+        {
+          "name": "Zolo: Chain Lightning",
+          "text": "Shaman type that raises skeleton adds from totems"
+        },
+        {
+          "name": "Mijan: Healing Ward",
+          "text": "Totem used throughout the fight"
+        },
+        {
+          "name": "Gasher: Dual Wield",
+          "text": "Fast melee attacks"
+        }
+      ],
+      "tank": [
+        "Tank and spank each one"
+      ],
+      "healer": [
+        "Hits are light, but keep everyone topped"
+      ],
+      "damage": [
+        "Stun and interrupt casts",
+        "Burn each boss without pulling aggro from the tank"
+      ]
+    },
+    {
+      "name": "Jammal'an the Prophet",
+      "overview": "A level 54 elite in the Lair of the Chosen, fought together with the level 53 elite Ogom. Clear the Pit of Sacrifice trolls and Atal'ai Deathwalkers first",
+      "abilities": [
+        {
+          "name": "Flamestrike",
+          "text": "Frontal damage"
+        },
+        {
+          "name": "Hex of Jammal'an",
+          "text": "Turns a player into a Berserker that crushes"
+        },
+        {
+          "name": "Shadow Word: Pain",
+          "text": "Dispellable"
+        },
+        {
+          "name": "Curse of Weakness",
+          "text": "Removed from physical DPS and the tank"
+        }
+      ],
+      "positioning": [
+        "Avoid stacking because of Flamestrike",
+        "Spread out for Hex"
+      ],
+      "tank": [
+        "Separate Jammal'an and hold threat",
+        "A strong DPS can off-tank Ogom"
+      ],
+      "healer": [
+        "Intense early while both are alive",
+        "Dispel Shadow Word: Pain",
+        "Remove Curse of Weakness from physical DPS and the tank"
+      ],
+      "damage": [
+        "Burn Ogom first, since he has less health",
+        "Mages and Druids decurse Curse of Weakness"
+      ]
+    },
+    {
+      "name": "Weaver & Dreamscythe",
+      "overview": "They spawn in the Pit of Sacrifice when Jammal'an dies and patrol similar paths, so pull only one at a time, ideally with a ranged pull",
+      "abilities": [
+        {
+          "name": "Frontal cone attacks",
+          "text": "Hit those in front of the boss"
+        },
+        {
+          "name": "Knockback",
+          "text": "Pushes players away from the boss"
+        }
+      ],
+      "positioning": [
+        "Pull into the hallway and tank against a wall facing away from the group"
+      ],
+      "tank": [
+        "Hold threat against the wall to limit knockback"
+      ],
+      "healer": [
+        "Stay away from the front and focus the tank"
+      ],
+      "damage": [
+        "Stay out of the front cone and maximize damage"
+      ]
+    },
+    {
+      "name": "Hazzas & Morphaz",
+      "overview": "The final two drakes. They spawn when Dreamscythe and Weaver die, use the same abilities, and cannot be pulled separately",
+      "abilities": [],
+      "positioning": [
+        "Pull into the hallway and tank against a wall facing away from the group"
+      ],
+      "tank": [
+        "Hold threat against the wall"
+      ],
+      "healer": [
+        "Stay away from the front and focus the tank"
+      ],
+      "damage": [
+        "Stay out of the front cone and maximize damage"
+      ]
+    },
+    {
+      "name": "Shade of Eranikus",
+      "overview": "A level 55 elite that needs no ritual or quest. Clear all Dragonkin first, or they join the fight",
+      "abilities": [
+        {
+          "name": "Corrosive Acid Breath",
+          "text": "Frontal breath"
+        },
+        {
+          "name": "Deep Slumber",
+          "text": "Targets the highest-threat player"
+        },
+        {
+          "name": "War Stomp",
+          "text": "Used repeatedly and prevents blocking"
+        }
+      ],
+      "positioning": [
+        "Engage in place and face the boss away from the group"
+      ],
+      "tank": [
+        "A pet can tank until the first Deep Slumber, then swap to the main tank",
+        "A second tank (Bear Form druid, Warrior, or Paladin with Righteous Fury) can hold while the main tank sleeps"
+      ],
+      "healer": [
+        "Conserve mana for a long fight",
+        "Keep the tank topped for War Stomp"
+      ],
+      "damage": [
+        "Stay at max range and out of the front to avoid War Stomp and Corrosive Acid Breath",
+        "Grounding Totem negates Deep Slumber"
+      ]
+    },
+    {
+      "name": "Avatar of Hakkar",
+      "overview": "Requires the Ancient Egg questline started in Tanaris. Kill four Hakkari Bloodkeepers, then use their Hakkari Blood to extinguish four braziers in a rectangle",
+      "abilities": [
+        {
+          "name": "Cause Insanity",
+          "text": "Mind-controls a player"
+        },
+        {
+          "name": "Shadow Word: Pain",
+          "text": "Dispellable"
+        },
+        {
+          "name": "Curse of Tongues",
+          "text": "Decursable"
+        }
+      ],
+      "positioning": [
+        "Summon room is on the west side of the Pit of Sacrifice",
+        "Stack against the wall before the last brazier to avoid proximity aggro"
+      ],
+      "tank": [
+        "Tank in the middle of the room and hold threat",
+        "Use CC on the mind-controlled player"
+      ],
+      "healer": [
+        "Keep everyone topped in case of mind control",
+        "Dispel Shadow Word: Pain and decurse Curse of Tongues"
+      ],
+      "damage": [
+        "Spread out and maximize damage",
+        "Stun or crowd control the mind-controlled player",
+        "Help dispel Shadow Word: Pain and decurse Curse of Tongues"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Atal'ai Deathwalkers",
+      "note": "Must be cleared before Jammal'an"
+    },
+    {
+      "name": "Pit of Sacrifice trolls",
+      "note": "Must be cleared before Jammal'an"
+    },
+    {
+      "name": "Dragonkin packs",
+      "note": "Must all be cleared before Shade of Eranikus or they join the fight"
+    },
+    {
+      "name": "Atal'ai Witch Doctor",
+      "note": "Drops a Greater Resistance cloak enchanting formula"
+    }
+  ]
+}

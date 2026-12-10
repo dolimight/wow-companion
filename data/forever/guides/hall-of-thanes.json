@@ -1,0 +1,126 @@
+{
+  "instance": "The Hall of Thanes",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/hall-of-thanes",
+    "updated": "2026-11-17"
+  },
+  "level": {
+    "min": 13,
+    "max": 20
+  },
+  "players": null,
+  "summary": "Linear dungeon in Old Ironforge with 4 bosses and trash including Undead, Dark Iron Dwarves and Elemental guardians",
+  "bosses": [
+    {
+      "name": "Faldrim Anvilmar",
+      "overview": "Undead Dwarf and the first boss of the Hall of Thanes who patrols his tomb surrounded by Undead Dwarves",
+      "abilities": [
+        {
+          "name": "Mind Blast",
+          "text": "Cast by the boss"
+        },
+        {
+          "name": "Anvilmar's Curse",
+          "text": "Cast by the boss"
+        }
+      ],
+      "positioning": [
+        "Clear a good spot around his tomb before pulling him"
+      ],
+      "everyone": [
+        "Avoid pulling him by accident with the trash around his area"
+      ]
+    },
+    {
+      "name": "Magmatus",
+      "overview": "Fire Elemental and second boss, accompanied by a patrolling Dark Iron Summoner and other trash",
+      "abilities": [
+        {
+          "name": "Fire Nova",
+          "text": "Instant cast that deals damage to everyone nearby"
+        },
+        {
+          "name": "Combust",
+          "text": "Cast on a random target"
+        }
+      ],
+      "positioning": [
+        "Kill the patrolling Dark Iron Summoner before pulling the boss"
+      ],
+      "everyone": [
+        "Fire Nova damage hits everyone nearby"
+      ],
+      "tank": [
+        "Drag Magmatus away from the party"
+      ],
+      "damage": [
+        "Kill the Dark Iron Summoner first while the tank drags Magmatus away"
+      ]
+    },
+    {
+      "name": "Plunder",
+      "overview": "Elemental Guardian and third boss who patrols his hallway and has only one ability",
+      "abilities": [
+        {
+          "name": "Knock Away",
+          "text": "His only ability, which knocks players back"
+        }
+      ],
+      "positioning": [
+        "After clearing enough trash, the tank pulls him into a corner away from all trash"
+      ],
+      "everyone": [
+        "Do not stand so that Knock Away sends you into other trash packs"
+      ]
+    },
+    {
+      "name": "Durgen Dirgehammer",
+      "overview": "Final boss and culprit of the Dark Iron Incursion, accompanied by two Lesser Stone Golems and surrounded by Dark Iron Looters",
+      "abilities": [
+        {
+          "name": "Fear",
+          "text": "Fears players for 8 seconds"
+        },
+        {
+          "name": "Rend",
+          "text": "Applied to the tank for 44 ticking physical damage every 3 seconds"
+        }
+      ],
+      "positioning": [
+        "He patrols left and right of his center platform"
+      ],
+      "everyone": [
+        "Clear all Dark Iron Looters before pulling the boss"
+      ],
+      "tank": [
+        "Rend deals 44 ticking physical damage every 3 seconds"
+      ],
+      "healer": [
+        "Keep up with heavy tank damage from the boss and his adds"
+      ],
+      "damage": [
+        "Kill Durgen as fast as possible, then take down the Lesser Stone Golems"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Dark Iron Engineer",
+      "note": "Throws bombs at the primary target; move out of the targeted spot before it lands"
+    },
+    {
+      "name": "Dark Iron Looter",
+      "note": "Poisoned blades deal intense damage; often accompanied by other Dark Iron Dwarves"
+    },
+    {
+      "name": "Dark Iron Summoner",
+      "note": "Powerful Fireballs and Summon Fiery Assistant; casts can be kicked and stunned; pull using line of sight"
+    },
+    {
+      "name": "Lesser Stone Golem",
+      "note": "Hits hard and fast with increased movement speed; the final pack before Durgen has one"
+    }
+  ]
+}

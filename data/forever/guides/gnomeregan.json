@@ -1,0 +1,186 @@
+{
+  "instance": "Gnomeregan",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/gnomeregan",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 29,
+    "max": 38
+  },
+  "players": null,
+  "summary": "The ruined Gnome capital in western Dun Morogh, overrun by troggs and ruled by the traitor Mekgineer Thermaplugg",
+  "bosses": [
+    {
+      "name": "Grubbis",
+      "overview": "The first boss, summoned after you help seal two trogg caves, and accompanied by Chomper, a crocolisk",
+      "abilities": [
+        {
+          "name": "Auto attacks",
+          "text": "Harsh auto attacks from Grubbis and Chomper"
+        }
+      ],
+      "positioning": [
+        "Help Blastmaster Emi Shortfuse seal two trogg caves by fighting off troggs before Grubbis appears"
+      ],
+      "everyone": [
+        "Use stuns and focus targets one at a time instead of cleaving"
+      ]
+    },
+    {
+      "name": "Viscous Fallout",
+      "overview": "The second boss, found in the Hall of Gears, where it patrols and can be pulled by accident with other mobs",
+      "abilities": [
+        {
+          "name": "Nature auto attacks",
+          "text": "Powerful nature auto attacks that cannot be blocked or reduced by armor"
+        }
+      ],
+      "positioning": [
+        "Patrols the Hall of Gears, so it may be pulled along with other mobs"
+      ],
+      "everyone": [
+        "Use stuns, plus Demoralizing Shout or Demoralizing Roar from a Warrior or Feral Druid, to reduce its damage"
+      ]
+    },
+    {
+      "name": "Electrocutioner 6000",
+      "overview": "The third boss and holder of the Workshop Key, which is needed for the back entrance",
+      "abilities": [
+        {
+          "name": "Chain Bolt",
+          "text": "Lightning damage to the target and nearby players"
+        },
+        {
+          "name": "Megavolt",
+          "text": "Frontal nature damage"
+        },
+        {
+          "name": "Shock",
+          "text": "Instant powerful damage to the tank"
+        }
+      ],
+      "everyone": [
+        "Use stuns on the boss and spread out to avoid AoE damage"
+      ],
+      "tank": [
+        "Face the boss away from the rest of the party to avoid frontal Megavolt"
+      ]
+    },
+    {
+      "name": "Crowd Pummeler 9-60",
+      "overview": "The fourth boss, which patrols the upper level of the Engineering Labs and uses knockbacks and frontal attacks",
+      "abilities": [
+        {
+          "name": "Arcing Smash",
+          "text": "Frontal damage to everyone"
+        },
+        {
+          "name": "Crowd Pummel",
+          "text": "Knocks everyone nearby back"
+        },
+        {
+          "name": "Trample",
+          "text": "Damage to everyone near the boss"
+        }
+      ],
+      "positioning": [
+        "Tank pulls the boss to a wall, preferably in hallways where no one can be knocked off a ledge"
+      ],
+      "tank": [
+        "Face the boss away from the party to avoid frontal Arcing Smash"
+      ],
+      "damage": [
+        "Ranged angle left and right of the boss to avoid being knocked off the ledge"
+      ]
+    },
+    {
+      "name": "Dark Iron Ambassador",
+      "rare": true,
+      "overview": "A rare spawn with Fireball and a burning servant, accompanied by patrolling Dark Iron mobs",
+      "abilities": [
+        {
+          "name": "Fireball",
+          "text": "Cast on the primary threat target"
+        },
+        {
+          "name": "Summon Burning Servant",
+          "text": "Summons a servant to join the encounter"
+        },
+        {
+          "name": "Fire Shield II",
+          "text": "Damages those who physically attack him"
+        }
+      ],
+      "positioning": [
+        "Only engage when it is safe and no other mobs are nearby"
+      ],
+      "everyone": [
+        "Take him down fast"
+      ]
+    },
+    {
+      "name": "Mekgineer Thermaplugg",
+      "overview": "The final boss and traitorous ruler of Gnomeregan, fought together with his mechano-suit",
+      "abilities": [
+        {
+          "name": "Walking Bombs",
+          "text": "Spawn from the room pillars throughout; pillar buttons stop them"
+        },
+        {
+          "name": "Knock Away",
+          "text": "Knocks nearby players back and greatly reduces their threat"
+        }
+      ],
+      "positioning": [
+        "Assign a ranged player, ideally a Mage or Hunter, to kill bombs and turn off pillars"
+      ],
+      "everyone": [
+        "Paladins cast Blessing of Protection on whoever gains threat after Knock Away"
+      ],
+      "tank": [
+        "Be ready to taunt back after Knock Away, since threat is usually lost"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Caverndeep Burrowers",
+      "note": "Sunder Armor reduces armor"
+    },
+    {
+      "name": "Irradiated Pillagers",
+      "note": "Radiation Bolt applies damage and a poison effect to targets"
+    },
+    {
+      "name": "Caverndeep Ambushers",
+      "note": "Non-elite patrollers that Backstab unsuspecting players for heavy physical damage"
+    },
+    {
+      "name": "Irradiated Horror",
+      "note": "Chain Burn drains mana and health; focus these down first"
+    },
+    {
+      "name": "Corrosive Lurker",
+      "note": "Corrosive Ooze applies a significant damage reduction to its target"
+    },
+    {
+      "name": "Peacekeeper Security Suit",
+      "note": "Nets players, preventing movement for 10 seconds"
+    },
+    {
+      "name": "Dark Iron Agent",
+      "note": "Very powerful auto attacks; places Dark Iron Land Mines that must be killed or moved away from"
+    },
+    {
+      "name": "Arcane Nullifier X-21",
+      "note": "Reflection Field reflects magic damage back to the player on itself and nearby allies"
+    },
+    {
+      "name": "Mobile Alert System",
+      "note": "Alerts citizens; if not killed ASAP, it summons mobs to attack the party"
+    }
+  ]
+}

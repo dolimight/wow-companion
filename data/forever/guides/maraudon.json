@@ -1,0 +1,287 @@
+{
+  "instance": "Maraudon",
+  "kind": "dungeon",
+  "source": {
+    "name": "Warcraft Tavern",
+    "url": "https://www.warcrafttavern.com/forever/guides/maraudon/",
+    "updated": "2026-12-10"
+  },
+  "level": {
+    "min": 46,
+    "max": 55
+  },
+  "players": null,
+  "summary": "A huge dungeon in Desolace, the final resting place of Zaetar, where Princess Theradras grieves deep in the cavern",
+  "bosses": [
+    {
+      "name": "Tinkerer Gizlock",
+      "overview": "A level 50 elite with an engineering-style physical DPS kit, found at the bottom of the ramp before Princess Theradras",
+      "abilities": [
+        {
+          "name": "Goblin Dragon Gun",
+          "text": "Consistent damage to the tank"
+        },
+        {
+          "name": "Bomb",
+          "text": "Damages other group members; watch for it"
+        },
+        {
+          "name": "Shoot",
+          "text": "Ranged attack the boss uses to target players who are not in melee range"
+        }
+      ],
+      "positioning": [
+        "Healers stack with ranged and melee DPS on the back of Gizlock, in melee range",
+        "DPS stack behind the boss"
+      ],
+      "tank": [
+        "Face the boss away from the group and maintain a steady lead on threat"
+      ],
+      "healer": [
+        "Stack in melee range on the back of the boss to prevent Shoot targeting"
+      ],
+      "damage": [
+        "Stay behind the boss to avoid Goblin Dragon Gun",
+        "Keep damage high without overtaking the tank"
+      ]
+    },
+    {
+      "name": "Lord Vyletongue",
+      "overview": "A level 47 demon elite with two elite adds. He prefers ranged attacks and is the first boss on the purple side",
+      "abilities": [
+        {
+          "name": "Smoke Bomb",
+          "text": "Stuns the group briefly"
+        },
+        {
+          "name": "Blink",
+          "text": "Moves him away from the group to use ranged abilities"
+        },
+        {
+          "name": "Multi-Shot",
+          "text": "Causes some raid damage"
+        }
+      ],
+      "positioning": [
+        "Stack on the tank",
+        "Re-stack on the tank after each Blink"
+      ],
+      "tank": [
+        "Hold threat on the adds while DPS burns Vyletongue, then tank the adds"
+      ],
+      "healer": [
+        "Focus the tank and watch party health for Multi-Shot and add damage"
+      ],
+      "damage": [
+        "Kill Vyletongue first, then the adds",
+        "Hunters and Warlocks use crowd control on the adds"
+      ]
+    },
+    {
+      "name": "Noxxion",
+      "overview": "A level 48 elite elemental that splits into smaller versions during the fight, and all of them must be defeated",
+      "abilities": [
+        {
+          "name": "Splitting",
+          "text": "Creates smaller versions that must each be killed"
+        }
+      ],
+      "positioning": [
+        "Pull Noxxion out of the water onto land so AoE attacks land easily"
+      ],
+      "tank": [
+        "Keep the split versions off the healer and other party members"
+      ],
+      "healer": [
+        "Heal through the splitting mechanics"
+      ],
+      "damage": [
+        "Kill each split one at a time, then return to the boss"
+      ]
+    },
+    {
+      "name": "Razorlash",
+      "overview": "A straightforward tank and spank fight on the orange side",
+      "abilities": [
+        {
+          "name": "Puncture",
+          "text": "Applies a 10-second bleed, usually to the tank"
+        },
+        {
+          "name": "Cleave",
+          "text": "Hits nearby players"
+        }
+      ],
+      "positioning": [
+        "Tank faces the boss away from the group",
+        "Melee DPS stand behind the boss",
+        "Ranged DPS and healer stand at maximum range"
+      ],
+      "tank": [
+        "Tank and spank with the boss facing away from the group"
+      ],
+      "healer": [
+        "Watch who has Puncture and prioritize them until the bleed expires"
+      ],
+      "damage": [
+        "Melee stay behind the boss to avoid Cleave",
+        "Ranged stay at maximum range"
+      ]
+    },
+    {
+      "name": "Celebras the Cursed",
+      "overview": "A level 49 elite and the last boss in the front section. It summons adds, and completing its quest unlocks the Scepter of Celebras",
+      "abilities": [
+        {
+          "name": "Entangling Roots",
+          "text": "Roots players; healers track who is affected"
+        },
+        {
+          "name": "Twisted Tranquility",
+          "text": "Requires rotating healing targets"
+        }
+      ],
+      "positioning": [
+        "Tank the boss and adds where they stand"
+      ],
+      "tank": [
+        "Keep threat on Celebras and all adds",
+        "Coordinate interrupts with DPS"
+      ],
+      "healer": [
+        "Focus the tank and maximize AoE healing",
+        "Track players affected by Entangling Roots"
+      ],
+      "damage": [
+        "Focus Celebras and interrupt him",
+        "Killing an add causes the boss to summon another"
+      ]
+    },
+    {
+      "name": "Meshlok the Harvester",
+      "overview": "A level 48 rare elite at the top of Poison Falls that patrols a small area. It looks like nearby mobs, so it is easy to skip",
+      "abilities": [
+        {
+          "name": "War Stomp",
+          "text": "Ranged DPS must spread out at maximum range to avoid it"
+        }
+      ],
+      "positioning": [
+        "Tank with the boss facing away from the group"
+      ],
+      "tank": [
+        "Tank with the boss facing away from the group"
+      ],
+      "healer": [
+        "Heal from maximum range and focus the tank"
+      ],
+      "damage": [
+        "Maximize damage",
+        "Ranged DPS spread out at maximum range to avoid War Stomp"
+      ]
+    },
+    {
+      "name": "Landslide",
+      "overview": "A level 50 elite behemoth at the top of a spiral ramp. He hits hard, has high armor, and summons Theradrim Shardlings throughout the fight",
+      "abilities": [
+        {
+          "name": "Knockback and stuns",
+          "text": "Used against the group during the fight"
+        },
+        {
+          "name": "Theradrim Shardlings",
+          "text": "Summoned throughout the fight"
+        }
+      ],
+      "positioning": [
+        "Engage with your back to a wall"
+      ],
+      "tank": [
+        "Engage where he stands",
+        "Establish threat on adds when they spawn so they stay off the healer"
+      ],
+      "healer": [
+        "Heal from maximum distance to avoid knockback",
+        "Avoid being swarmed by Shardlings"
+      ],
+      "damage": [
+        "Focus Landslide, not the adds, since they despawn when he dies",
+        "Ranged DPS stay at maximum range"
+      ]
+    },
+    {
+      "name": "Rotgrip",
+      "overview": "An albino crocolisk in the water beneath Princess Theradras's platform. Hydras in the water must be cleared first",
+      "abilities": [
+        {
+          "name": "Fatal Bite",
+          "text": "Bleed DoT paired with strong melee attacks"
+        }
+      ],
+      "positioning": [
+        "Use a ranged pull and bring him to the surface if possible"
+      ],
+      "tank": [
+        "Face the boss away from the group",
+        "Use defensive cooldowns when Fatal Bite lands or near the end of the fight"
+      ],
+      "healer": [
+        "Keep the tank topped off",
+        "Expect large bursts of damage"
+      ],
+      "damage": [
+        "Maximize damage without pulling threat from the tank",
+        "Cloth wearers are especially vulnerable",
+        "Warlocks or Shamans cast Unending Breath or Water Breathing"
+      ]
+    },
+    {
+      "name": "Princess Theradras",
+      "overview": "The final boss of Maraudon, fought on her platform",
+      "abilities": [
+        {
+          "name": "Repulsive Gaze",
+          "text": "A fear"
+        },
+        {
+          "name": "Dust Field",
+          "text": "Damaging pushback"
+        },
+        {
+          "name": "Boulder",
+          "text": "Thrown at the platform"
+        }
+      ],
+      "positioning": [
+        "Tank at the back of the platform to give the group room",
+        "Ranged DPS and healers stay at maximum range from Theradras"
+      ],
+      "tank": [
+        "Use Berserker Rage to break fear"
+      ],
+      "healer": [
+        "Heal the tank from maximum range while avoiding Dust Field",
+        "Use Fear Ward or Tremor Totem against Repulsive Gaze",
+        "Watch for Boulders"
+      ],
+      "damage": [
+        "Melee take Dust Field pushback, so use movement-increasing abilities to get back in",
+        "Fear Ward, Tremor Totem, and Berserker Rage break fear"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Lord Vyletongue's elite adds",
+      "note": "handle them after the boss"
+    },
+    {
+      "name": "Theradrim Shardlings",
+      "note": "Summoned by Landslide; keep them away from the healer"
+    },
+    {
+      "name": "Hydras",
+      "note": "Share Rotgrip's water and must be cleared before engaging him"
+    }
+  ]
+}

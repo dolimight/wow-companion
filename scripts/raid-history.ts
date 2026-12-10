@@ -91,8 +91,11 @@ export function artBand(rgb: Uint8Array, width: number): { top: number; height: 
   return top >= rows ? { top: 0, height: rows } : { top, height: bottom - top + 1 }
 }
 
-/** The loading screen cropped to its art and saved 1440 px wide as public/assets/<asset>.jpg, like the current season's; false without ffmpeg */
-export async function saveArt(asset: string, png: string, log: (line: string) => void): Promise<boolean> {
+/**
+ * The loading screen cropped to its art and saved 1440 px wide as public/assets/<asset>.jpg, like the current season's,
+ * or up to `maxWidth` without enlarging it; false without ffmpeg
+ */
+export async function saveArt(asset: string, png: string, log: (line: string) => void, maxWidth = 1440): Promise<boolean> {
   const target = resolve(root, 'public/assets', `${asset}.jpg`)
   try { await access(target); return true } catch { /* not saved yet */ }
   try {
@@ -100,7 +103,7 @@ export async function saveArt(asset: string, png: string, log: (line: string) =>
     const { stdout } = await run('ffmpeg', ['-v', 'error', '-i', png, '-vf', `scale=${width}:ih:flags=neighbor`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { encoding: 'buffer', maxBuffer: 64 * 1024 * 1024 })
     const band = artBand(new Uint8Array(stdout), width)
     await mkdir(dirname(target), { recursive: true })
-    await run('ffmpeg', ['-v', 'error', '-y', '-i', png, '-vf', `crop=iw:${band.height}:0:${band.top},scale=1440:-2`, '-q:v', '3', target])
+    await run('ffmpeg', ['-v', 'error', '-y', '-i', png, '-vf', `crop=iw:${band.height}:0:${band.top},scale=${maxWidth === 1440 ? '1440:-2' : `w=min(${maxWidth}\\,iw):h=-2`}`, '-q:v', '3', target])
     return true
   } catch (error) {
     log(`${asset}: art not saved (${(error as Error).message.split('\n')[0]})`)

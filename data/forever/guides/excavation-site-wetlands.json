@@ -1,0 +1,168 @@
+{
+  "instance": "Excavation Site: Wetlands",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/excavation-site-wetlands",
+    "updated": "2026-11-14"
+  },
+  "level": {
+    "min": 26,
+    "max": 33
+  },
+  "players": null,
+  "summary": "Single-map dungeon in the Wetlands with 4 bosses, three of which drop loot, and dangerous raptors in its trash",
+  "bosses": [
+    {
+      "name": "Saltspine",
+      "overview": "First boss who patrols the edge of the crocolisk lake area",
+      "abilities": [
+        {
+          "name": "Dust Storm",
+          "text": "Greatly reduces the tank's threat generation"
+        },
+        {
+          "name": "Fatal Bite",
+          "text": "Cast on the target"
+        },
+        {
+          "name": "Tendon Rip",
+          "text": "Cast on the target"
+        }
+      ],
+      "positioning": [
+        "Patrols the edge of the crocolisk lake area"
+      ],
+      "everyone": [
+        "Be careful pulling him with other mobs as it may overwhelm the tank and healer"
+      ],
+      "tank": [
+        "Dust Storm greatly reduces the tank's threat generation"
+      ]
+    },
+    {
+      "name": "Shadetooth",
+      "overview": "Second boss who patrols the raptor pathway and is accompanied by two Thicket Hunters",
+      "abilities": [
+        {
+          "name": "Terrifying Roar",
+          "text": "Fears players into hidden packs in the tall grass"
+        },
+        {
+          "name": "Rend",
+          "text": "Applied to the tank for 77 physical damage every 3 seconds"
+        },
+        {
+          "name": "Enrage",
+          "text": "At 20 percent, increases attack speed by 30 percent and physical damage by 15"
+        }
+      ],
+      "positioning": [
+        "Clear the trash hidden in the tall grass if you have no fear protection"
+      ],
+      "everyone": [
+        "Use a Shaman's Tremor Totem or a Priest's Fear Ward on the tank against Terrifying Roar"
+      ],
+      "tank": [
+        "Rend deals 77 physical damage every 3 seconds"
+      ]
+    },
+    {
+      "name": "Highland Horror",
+      "overview": "Alliance-only quest boss with no loot, surrounded by slimes",
+      "abilities": [
+        {
+          "name": "Entangling Roots",
+          "text": "Listed as one of his two abilities with no effect details"
+        },
+        {
+          "name": "Wild Regeneration",
+          "text": "Listed as one of his two abilities with no effect details"
+        }
+      ],
+      "positioning": [
+        "Do not accidentally pull the slimes that surround him"
+      ],
+      "everyone": [
+        "Take him down fast and collect your quest item"
+      ]
+    },
+    {
+      "name": "Relic Guardian",
+      "overview": "Final boss who must be activated from a Titan Control Panel and jumps to level 31",
+      "abilities": [
+        {
+          "name": "Thunderclap",
+          "text": "Reduces attack speed of everyone around him"
+        },
+        {
+          "name": "Arcing Smash",
+          "text": "Frontal cleave"
+        },
+        {
+          "name": "Knockaway",
+          "text": "Individual knock that reduces threat"
+        },
+        {
+          "name": "War Stomp",
+          "text": "AoE knockback and stun"
+        }
+      ],
+      "positioning": [
+        "Activate him from the Titan Control Panel located by him"
+      ],
+      "everyone": [
+        "Ranged should stay away from him to avoid War Stomp"
+      ],
+      "tank": [
+        "Face him away from the group to avoid Arcing Smash",
+        "Higher level means more misses and dodges, so threat can be slippery"
+      ],
+      "damage": [
+        "Stun or slow him, such as with Concussive Shot or Earthbind Totem, if he becomes overwhelming"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Young Riptooth",
+      "note": "Packs of three that deal Fatal Bite; focus them one by one rather than using full AoE"
+    },
+    {
+      "name": "Marsh Skulker",
+      "note": "Casts Musclet Rot, which reduces the target's Spirit and Stamina"
+    },
+    {
+      "name": "Elder Crocolisk",
+      "note": "Casts Tendon Rip, slowing the target by 71 percent"
+    },
+    {
+      "name": "Thicket Hunter",
+      "note": "Infected Wound is a disease that increases physical damage; cleanse it"
+    },
+    {
+      "name": "Thicket Matriarch",
+      "note": "Rend Flesh is a powerful physical damage over time effect"
+    },
+    {
+      "name": "Thicket Lurker and Thicket Stalker",
+      "note": "Packs of 3 hidden in tall grass until aggroed; Lurkers apply Rend Flesh"
+    },
+    {
+      "name": "Dragonmaw Saboteur",
+      "note": "Throws bombs at a target area that can be avoided once you see where it channels"
+    },
+    {
+      "name": "Dragonmaw Warder",
+      "note": "Mortal Strike cuts healing on the target by 50 percent and Net roots for 10 seconds"
+    },
+    {
+      "name": "Dragonmaw Thaumaturgist",
+      "note": "Casts Immolate and Curse of Weakness; kill the accompanying fire elemental first"
+    },
+    {
+      "name": "Highland Lurker and Highland Spider",
+      "note": "Poison and Highland Venom disease; cleanse the disease and poison ASAP"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "instance": "The Barrow Deeps",
+  "kind": "raid",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/raids",
+    "updated": "2026-12-10"
+  },
+  "sources": [
+    "https://www.method.gg/wow-forever/raids",
+    "https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl",
+    "https://www.warcrafttavern.com/forever/guides/barrow-deeps/",
+    "https://foreverspec.com/raids/",
+    "https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/"
+  ],
+  "level": {
+    "min": 60,
+    "max": 60
+  },
+  "players": 10,
+  "summary": "Eight-boss 10-player raid under Mount Hyjal where the last three bosses need the Brooch of the Wardens and Watchers reputation",
+  "bosses": [
+    {
+      "name": "Chillhowl",
+      "overview": "A one-phase single-target fight that Method lists at 3-5 minutes with a 2 tank, 2 healer, 6 DPS setup",
+      "abilities": [
+        {
+          "name": "Rime Slam",
+          "text": "Heavy tank hit that stacks Bitter Cold, raising damage taken by 2 percent per stack"
+        },
+        {
+          "name": "Furious Smash",
+          "text": "Heavy damage within 20 yards after Frigid Squall, leaving a damaging ice puddle"
+        },
+        {
+          "name": "Frigid Squall and Blizzard",
+          "text": "Pulls players in for 10 seconds with Blizzard damage over time"
+        },
+        {
+          "name": "Snowlder Toss",
+          "text": "Targets a player with a snowball that knocks back anyone within 5 yards"
+        },
+        {
+          "name": "Stalagmite Upheaval",
+          "text": "Underground stalagmites erupt under random players and hit anyone within 5 yards"
+        }
+      ],
+      "positioning": [
+        "Tank the boss on the edge of the room to keep ice puddles out of the center",
+        "Snowlder Toss target moves 5+ yards away before the snowball lands",
+        "Ranged need room to spread while staying in range of the boss"
+      ],
+      "everyone": [
+        "Spread at least 5 yards from other players at all times",
+        "Be more than 20 yards from the boss when Frigid Squall and Blizzard end",
+        "Keep DPS up during the Frigid Squall and Blizzard combo while staying out of Furious Smash"
+      ],
+      "tank": [
+        "Swap tanks so Bitter Cold stacks stay roughly even between the two tanks",
+        "Save defensives for Rime Slam once stacks are high",
+        "Taunt swap if the other tank takes dangerous Rime Slam damage"
+      ],
+      "healer": [
+        "Spot heal the Rime Slam target heavily after each hit",
+        "Use the Frigid Squall and Blizzard window for raid-wide healing and top-ups",
+        "Keep the raid topped up because low health players die easily to Stalagmite Upheaval"
+      ],
+      "damage": [
+        "Ranged can leave the Blizzard area but will be out of range, losing DPS",
+        "Melee must be 20+ yards from the boss at the end of the Frigid Squall and Blizzard combo",
+        "Kill the boss before Bitter Cold stacks or frozen puddles fill the room"
+      ]
+    },
+    {
+      "name": "Elder Tangleclaw",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Khalith the Dreadspinner",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Well of Sorrow",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Amethrax",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Del'lynar Songwood",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Ravus and Darlissa",
+      "overview": "",
+      "abilities": []
+    },
+    {
+      "name": "Sonya Darkhallow",
+      "overview": "",
+      "abilities": []
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "instance": "The Stockade",
+  "map": "Stormwind Stockade",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/the-stockade",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 24,
+    "max": 32
+  },
+  "players": null,
+  "summary": "A Stormwind City dungeon in the Mage Quarter, overrun by escaped prisoners and designed as an Alliance-only dungeon",
+  "bosses": [
+    {
+      "name": "Targorr the Dread",
+      "overview": "A stronger prisoner rather than a true boss, with few abilities to watch for",
+      "abilities": [
+        {
+          "name": "Thrash",
+          "text": "Cast by Targorr"
+        },
+        {
+          "name": "Enrage",
+          "text": "Triggers at 20 percent HP"
+        }
+      ],
+      "positioning": [
+        "Fought with 1-3 other prisoners in his chamber",
+        "He can spawn in several chambers in the first hallway, so check before pulling"
+      ]
+    },
+    {
+      "name": "Dextren Ward",
+      "overview": "Found at the end of the left hallway, where his main mechanic is an AoE fear",
+      "abilities": [
+        {
+          "name": "Intimidating Shout",
+          "text": "AoE fear; a Shaman's Tremor Totem negates this mechanic"
+        }
+      ],
+      "positioning": [
+        "Pull him where you will not be feared into hallways with prisoners"
+      ]
+    },
+    {
+      "name": "Kam Deepfury",
+      "overview": "Found in a chamber in the right hallway, and seen as a more powerful prisoner rather than a boss",
+      "abilities": [
+        {
+          "name": "Shield Slam",
+          "text": "Stuns the tank for 2 seconds"
+        },
+        {
+          "name": "Improved Blocking",
+          "text": "Raises his block chance by 75 percent for 6 seconds"
+        }
+      ],
+      "positioning": [
+        "Found in one of the chambers in the right hallway"
+      ],
+      "tank": [
+        "Expect Shield Slam to stun the tank for 2 seconds"
+      ]
+    },
+    {
+      "name": "Hamhock",
+      "overview": "A Shaman-type boss guarding the final chambers of the right hallway, who spam-casts Chain Lightning",
+      "abilities": [
+        {
+          "name": "Chain Lightning",
+          "text": "Spam-cast by Hamhock"
+        },
+        {
+          "name": "Bloodlust",
+          "text": "Raises his attack and cast speed by 30 percent, and nearby adds"
+        }
+      ],
+      "positioning": [
+        "Guards the final chambers in the right hallway"
+      ],
+      "damage": [
+        "Use stuns to negate his damage",
+        "Use attack-speed slows such as Thunderclap"
+      ]
+    },
+    {
+      "name": "Bazil Thredd",
+      "overview": "The last boss of the Stormwind Stockades, a powerful dual-wielding prisoner who attacks hard",
+      "abilities": [
+        {
+          "name": "Smoke Bomb",
+          "text": "Stuns all players around him for 4 seconds"
+        }
+      ],
+      "positioning": [
+        "Keep ranged players away from him so Smoke Bomb does not stun them"
+      ],
+      "everyone": [
+        "Be ready to move if Bazil targets you after the tank is stunned"
+      ],
+      "tank": [
+        "When the tank is stunned, Bazil targets the next non-stunned player in threat"
+      ]
+    },
+    {
+      "name": "Bruegal Ironknuckle",
+      "rare": true,
+      "overview": "A rare spawn with no special abilities, described as more of a named NPC than a boss",
+      "abilities": [],
+      "positioning": [
+        "Typically found in the left hallway toward Dextren Ward"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Defias Captive",
+      "note": "Infected Wound raises the target's physical damage taken by 21 for 5 minutes"
+    },
+    {
+      "name": "Defias Convict",
+      "note": "Backhand stuns players, which guides say lasts 2 minutes"
+    },
+    {
+      "name": "Defias Inmate",
+      "note": "Rend deals 45 physical damage every 3 seconds for 15 seconds; Rend is boosted by Infected Wound"
+    },
+    {
+      "name": "Defias Insurgent",
+      "note": "Battle Shout buffs nearby Defias; Demoralizing Shout lowers nearby players' Attack Power by 10"
+    }
+  ]
+}

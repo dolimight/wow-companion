@@ -1,0 +1,130 @@
+{
+  "instance": "Scarlet Monastery: Cathedral",
+  "map": "Scarlet Monastery",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/scarlet-monastery-cathedral",
+    "updated": "2026-11-18"
+  },
+  "level": {
+    "min": 38,
+    "max": 46
+  },
+  "players": null,
+  "summary": "Scarlet Monastery: Cathedral is a pretty short and simple dungeon that ends with a Mograine and Whitemane fight",
+  "bosses": [
+    {
+      "name": "Scarlet Commander Mograine",
+      "overview": "A paladin-style final boss who fights alone in phase one and is joined by Whitemane in phase three",
+      "abilities": [
+        {
+          "name": "Hammer of Justice",
+          "text": "Long stun on the tank that stops them from sustaining or keeping uptime"
+        },
+        {
+          "name": "Divine Shield",
+          "text": "10 seconds of immunity to damage, but reduces his outgoing damage by 50%"
+        },
+        {
+          "name": "Auto-attack buffs",
+          "text": "Passive damage to attackers and occasional short boosts to his auto-attack damage"
+        }
+      ],
+      "positioning": [
+        "Kill every trash pack in the church before pulling, since anything inside aggros regardless of distance"
+      ],
+      "tank": [
+        "Watch for Hammer of Justice on the tank"
+      ],
+      "healer": [
+        "Heal through passive damage and auto-attack buffs"
+      ],
+      "damage": [
+        "Do not damage Mograine while Divine Shield is up"
+      ]
+    },
+    {
+      "name": "High Inquisitor Whitemane",
+      "overview": "Spawns after Mograine dies and hits hard with Holy Smite, then resurrects Mograine for the third phase",
+      "abilities": [
+        {
+          "name": "Holy Smite",
+          "text": "Main ability that hurts a surprising amount"
+        },
+        {
+          "name": "Power Word: Shield",
+          "text": "Grants her an absorb shield"
+        },
+        {
+          "name": "Low health sleep",
+          "text": "At low health sleeps the whole party for 10 seconds, unbreakable, while she resurrects and fully heals Mograine"
+        }
+      ],
+      "tank": [
+        "Keep the tank up against Holy Smite"
+      ],
+      "healer": [
+        "Keep the tank up through Holy Smite"
+      ],
+      "damage": [
+        "Damage through Power Word: Shield",
+        "Focus Whitemane first in the last phase, then kill Mograine again"
+      ]
+    },
+    {
+      "name": "High Inquisitor Fairbanks",
+      "overview": "The other encounter in the Cathedral, far easier than the Mograine and Whitemane fight",
+      "abilities": [
+        {
+          "name": "Heal",
+          "text": "Interruptible heal"
+        },
+        {
+          "name": "Curse of Blood",
+          "text": "Removable by any curse dispel"
+        },
+        {
+          "name": "Power Word: Shield",
+          "text": "Absorb shield to burn through"
+        },
+        {
+          "name": "Sleep",
+          "text": "Can put party members to sleep"
+        }
+      ],
+      "everyone": [
+        "Remove Curse of Blood with any curse dispel"
+      ],
+      "tank": [
+        "Tank and damage him down"
+      ],
+      "damage": [
+        "Interrupt Heal",
+        "Burn through Power Word: Shield"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Scarlet Wizard",
+      "note": "Arcane Explosion hits the whole party hard, so kill ASAP and keep ranged far away. Fire Shield does passive damage to attackers"
+    },
+    {
+      "name": "Scarlet Abbot",
+      "note": "Heal on low health enemies, so kick it. Renew is instant, so kill them before many casts"
+    },
+    {
+      "name": "Scarlet Centurion",
+      "note": "Battle Shout buffs nearby melee attack power. Priority over basic melee, and kill healers first"
+    },
+    {
+      "name": "Scarlet Myrmidon",
+      "note": "Hits very hard and uses Enrage at about 30% health, making it dangerous for the tank. High priority"
+    },
+    {
+      "name": "Scarlet Champion",
+      "note": "Basic melee using Holy Strike for high damage. Pulling too many in one pack is dangerous for the tank"
+    }
+  ]
+}
