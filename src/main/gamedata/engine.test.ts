@@ -10,7 +10,7 @@ import type {Row} from './wdc'
 const open:GameDataEngine[]=[]
 const folders:string[]=[]
 afterEach(async()=>{for(const engine of open.splice(0))await engine.close();for(const folder of folders.splice(0))rmSync(folder,{recursive:true,force:true})})
-const install:WowInstall={root:'C:/fixture-wow',retail:'C:/fixture-wow/_retail_',build:{branch:'wow',buildKey:'fixture',cdnKey:'fixture',version:'12.1.5.70448',product:'wow',build:70448}}
+const install:WowInstall={root:'C:/fixture-wow',edition:'retail',editions:['retail'],retail:'C:/fixture-wow/_retail_',build:{branch:'wow',buildKey:'fixture',cdnKey:'fixture',version:'12.1.5.70448',product:'wow',build:70448}}
 
 function fixture(version=INDEX_VERSION) {
   const folder=mkdtempSync(path.join(tmpdir(),'wow-search-'));folders.push(folder)

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type Com
 import { transparentPortrait } from "./lib/portrait";
 import { version as appVersion } from '../../package.json';
 import { appIconChoices, appIconFiles, resolveAppIcon, type AppIconPreference } from '../shared/app-icons';
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useForm, useStore } from "@tanstack/react-form";
 import {
   createRootRoute,
@@ -68,6 +68,8 @@ import {
   WandSparkles,
   Gem,
   ClipboardCopy,
+  Swords,
+  Infinity as InfinityIcon,
 } from "lucide-react";
 import { api, type BlizzardRegion } from "./lib/client";
 import { assetUrl } from "./lib/assets";
@@ -127,10 +129,11 @@ import {
   destinationLabel,
   destinationPath,
   gearViewLabels,
-  gearViews,
+  gearViewsFor,
   performanceViewLabels,
-  performanceViews,
+  performanceViewsFor,
   resolveCharacterPath,
+  sectionsFor,
   safeReturn,
   sameDestinationFor,
   sectionLabels,
@@ -167,7 +170,10 @@ import type {
   GearSlot,
   ImportReport,
   StatWeights,
+  AppSettings,
 } from "../shared/domain";
+import { allowsWorkspace, editionLabels, editionNames, editionOf, editions, inEdition, type Edition } from "../shared/editions";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import "./style.css";
 import "./sidebar-settings.css";
 import "./navigation.css";
@@ -343,14 +349,54 @@ function DemoNotice({ character }: { character: Character }) {
     </div>
   ) : null;
 }
+/** The roster holds every edition's characters; each page sees only the edition being shown */
 function useRoster() {
+  const edition = useEdition();
+  const select = useCallback((characters: Character[]) => inEdition(characters, edition), [edition]);
   return useQuery({
     queryKey: ["characters"],
     queryFn: () => api.listCharacters(),
+    select,
   });
 }
 function useSettings() {
   return useQuery({ queryKey: ["settings"], queryFn: () => api.getSettings() });
+}
+function useEdition(): Edition {
+  return useSettings().data?.edition ?? "retail";
+}
+/** Each edition remembers its own last character; Retail also keeps the original lastCharacterId */
+function lastCharacterOf(settings: AppSettings | undefined) {
+  if (!settings) return null;
+  return settings.lastCharacterIds[settings.edition] ?? (settings.edition === "retail" ? settings.lastCharacterId : null);
+}
+function rememberCharacter(client: QueryClient, id: string) {
+  const settings = client.getQueryData<AppSettings>(["settings"]);
+  const edition = settings?.edition ?? "retail";
+  return api
+    .saveSettings({ lastCharacterIds: { ...settings?.lastCharacterIds, [edition]: id }, ...(edition === "retail" ? { lastCharacterId: id } : {}) })
+    .then((saved) => { client.setQueryData(["settings"], saved); return saved; });
+}
+/** Retail and Forever are separate games; the switcher keeps one roster, game data, and set of pages per edition */
+function EditionSwitcher({ edition, busy, onChange }: { edition: Edition; busy: boolean; onChange: (edition: Edition) => void }) {
+  return (
+    <ToggleGroup
+      variant="outline"
+      size="sm"
+      className="edition-switcher"
+      value={[edition]}
+      disabled={busy}
+      onValueChange={(values) => { const next = values[0] as Edition | undefined; if (next && next !== edition) onChange(next); }}
+      aria-label="Game edition"
+    >
+      {editions.map((entry) => (
+        <ToggleGroupItem key={entry} value={entry} title={editionNames[entry]}>
+          {entry === "retail" ? <Swords aria-hidden="true" /> : <InfinityIcon aria-hidden="true" />}
+          {editionLabels[entry]}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  );
 }
 /** Play mode in its own small window: the dungeon or raid play page alone, marked so Exit closes the window */
 function MiniPlay() {
@@ -645,15 +691,31 @@ function Shell() {
     return () => cancelAnimationFrame(frame);
   }, [currentPath]);
   const match = currentPath.match(/^\/characters\/([^/]+)/);
+  const edition = settings.data?.edition ?? "retail";
   const selectedId =
     match?.[1] ??
     new URLSearchParams(route.searchStr).get("selected") ??
-    settings.data?.lastCharacterId;
+    lastCharacterOf(settings.data);
   const active = roster.data?.filter((c) => !c.archived) ?? [];
   const character =
     active.find((c) => c.id === selectedId) ?? active.find((c) => c.isMain) ?? active[0];
   const client = useQueryClient();
-  useEffect(()=>{if(match?.[1]&&character?.id===match[1]&&settings.data&&settings.data.lastCharacterId!==character.id){void api.saveSettings({lastCharacterId:character.id}).then(()=>client.invalidateQueries({queryKey:['settings']}));}},[currentPath,character?.id,settings.data?.lastCharacterId]);
+  useEffect(()=>{if(match?.[1]&&character?.id===match[1]&&settings.data&&lastCharacterOf(settings.data)!==character.id){void rememberCharacter(client,character.id);}},[currentPath,character?.id,settings.data]);
+  const [switchingEdition, setSwitchingEdition] = useState(false);
+  async function switchEdition(next: Edition) {
+    setSwitchingEdition(true);
+    try {
+      const saved = await api.saveSettings({ edition: next });
+      client.setQueryData(["settings"], saved);
+      await navigate({ to: "/characters", search: {} });
+      // Item, model, and talent answers came from the other edition's game files, so every page asks again
+      void client.resetQueries({ predicate: (query) => query.queryKey[0] !== "settings" });
+    } catch (error) {
+      notify(errorMessage(error));
+    } finally {
+      setSwitchingEdition(false);
+    }
+  }
   const [sheet, setSheet] = useState<"add" | "sync" | "manage" | "realms" | null>(null);
   useSyncOnFocus();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -694,7 +756,7 @@ function Shell() {
     media.addEventListener("change", apply);
     return () => media.removeEventListener("change", apply);
   }, [settings.data]);
-  const destination = match ? sameDestinationFor(currentPath) : null;
+  const destination = match ? sameDestinationFor(currentPath, edition) : null;
   const [settingsOpen, setSettingsOpen] = useState(false);
   useEffect(() => {
     const open = () => setSettingsOpen(true);
@@ -706,8 +768,13 @@ function Shell() {
   const isTonight = currentPath === "/tonight";
   const isModels = currentPath === "/models";
   const isRoster = currentPath === "/" || currentPath === "/characters";
+  // Tonight and This week are Retail plans; a saved link opens Characters in Forever
+  const unavailableWorkspace = (isTonight && !allowsWorkspace(edition, "tonight")) || (isWeek && !allowsWorkspace(edition, "week"));
+  useEffect(() => {
+    if (unavailableWorkspace && settings.data) void navigate({ to: "/characters", search: {}, replace: true });
+  }, [unavailableWorkspace, settings.data, navigate]);
   const changeCharacter = (id: string) => {
-    void api.saveSettings({ lastCharacterId: id }).then(saved=>client.setQueryData(['settings'],saved));
+    void rememberCharacter(client, id);
     // Character pages keep their section and view; global pages stay where they are
     if (match && destination) void navigate({ to: destinationPath(id, destination) as never, search: {} as never });
     else if (isRoster) void navigate({ to: "/characters", search: { selected: id } });
@@ -733,6 +800,7 @@ function Shell() {
         />
         <span className="brand-name">WOW Companion</span>
       </div>
+      <EditionSwitcher edition={edition} busy={switchingEdition} onChange={(next) => void switchEdition(next)} />
       <div className="nav-group-label">Workspace</div>
       <nav className="navigation" aria-label="Workspace">
         <Link
@@ -744,17 +812,21 @@ function Shell() {
           <Users />
           <span>Characters</span>
         </Link>
-        <Link to="/tonight" className={`nav-link ${isTonight ? "active" : ""}`} aria-current={isTonight ? "page" : undefined}>
-          <Sparkles /><span>Tonight</span>
-        </Link>
-        <Link
-          to="/week"
-          className={`nav-link ${isWeek ? "active" : ""}`}
-          aria-current={isWeek ? "page" : undefined}
-        >
-          <CalendarClock />
-          <span>This week</span>
-        </Link>
+        {allowsWorkspace(edition, "tonight") && (
+          <Link to="/tonight" className={`nav-link ${isTonight ? "active" : ""}`} aria-current={isTonight ? "page" : undefined}>
+            <Sparkles /><span>Tonight</span>
+          </Link>
+        )}
+        {allowsWorkspace(edition, "week") && (
+          <Link
+            to="/week"
+            className={`nav-link ${isWeek ? "active" : ""}`}
+            aria-current={isWeek ? "page" : undefined}
+          >
+            <CalendarClock />
+            <span>This week</span>
+          </Link>
+        )}
         <Link to="/models" search={{}} className={`nav-link ${isModels ? "active" : ""}`} aria-current={isModels ? "page" : undefined}>
           <Box /><span>Model viewer</span>
         </Link>
@@ -807,11 +879,11 @@ function Shell() {
             </Button>
           </CharacterPopover>
           <nav className="navigation" aria-label="Selected character">
-            {characterSections.map(({ id, label, icon: Icon }) => (
+            {characterSections.filter(({ id }) => sectionsFor(edition).includes(id)).map(({ id, label, icon: Icon }) => (
               <CharacterLink
                 key={id}
                 characterId={character.id}
-                destination={defaultDestination(id)}
+                destination={defaultDestination(id, edition)}
                 className={`nav-link ${destination?.section === id ? "active" : ""}`}
                 aria-current={destination?.section === id ? "page" : undefined}
               >
@@ -824,7 +896,7 @@ function Shell() {
       ) : (
         <button className="add-cta" onClick={() => setSheet("add")}>
           <Plus size={15} />
-          Add a character to unlock Overview, Gear, Performance, Dungeons, and Wardrobe
+          {edition === "forever" ? "Add a WoW: Forever character to unlock Overview, Gear, and Wardrobe" : "Add a character to unlock Overview, Gear, Performance, Dungeons, and Wardrobe"}
         </button>
       )}
       <div className="sidebar-footer" role="group" aria-label="Workspace utilities">
@@ -870,7 +942,7 @@ function Shell() {
           <strong>{title}</strong>
         </div>
         <div className="toolbar-meta">
-          <RealmStatusButton characters={roster.data ?? []} onClick={() => setSheet("realms")} />
+          {edition === "retail" && <RealmStatusButton characters={roster.data ?? []} onClick={() => setSheet("realms")} />}
           <SearchButton onClick={openSearch} />
         </div>
       </header>
@@ -964,10 +1036,11 @@ function Shell() {
 function RosterPage() {
   const roster = useRoster();
   const settings = useSettings();
+  const edition = settings.data?.edition ?? "retail";
   const navigate = useNavigate();
   const location = useRouterState({ select: (s) => s.location });
   const selectedId =
-    new URLSearchParams(location.searchStr).get("selected") ?? settings.data?.lastCharacterId;
+    new URLSearchParams(location.searchStr).get("selected") ?? lastCharacterOf(settings.data);
   const [search, setSearch] = useState("");
   const [sorting, setSorting] = useState<SortingState>([{ id: "favorite", desc: true }]);
   const { activity, setActivity } = useActivity();
@@ -1069,8 +1142,9 @@ function RosterPage() {
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
   });
+  const queryClient = useQueryClient();
   function select(c: Character) {
-    void api.saveSettings({ lastCharacterId: c.id });
+    void rememberCharacter(queryClient, c.id);
     void navigate({ to: "/characters", search: { selected: c.id } });
   }
   return (
@@ -1080,8 +1154,8 @@ function RosterPage() {
           <h1>Characters</h1>
           <p>
             {active.length
-              ? `${active.length} Retail ${active.length === 1 ? "character" : "characters"} · Who needs attention, and how far each is from a maximum`
-              : "Your Retail roster, gear goals, and next steps in one place"}
+              ? `${active.length} ${editionLabels[edition]} ${active.length === 1 ? "character" : "characters"} · Who needs attention, and how far each is from a maximum`
+              : `Your ${editionLabels[edition]} roster, gear goals, and next steps in one place`}
           </p>
         </div>
         <div className="actions">
@@ -1274,9 +1348,9 @@ function CharacterFrame({
   const section = destination.section;
   const views =
     section === "gear"
-      ? gearViews.map((id) => ({ id, label: gearViewLabels[id] }))
+      ? gearViewsFor(editionOf(character)).map((id) => ({ id, label: gearViewLabels[id] }))
       : section === "performance"
-        ? performanceViews.map((id) => ({ id, label: performanceViewLabels[id] }))
+        ? performanceViewsFor(editionOf(character)).map((id) => ({ id, label: performanceViewLabels[id] }))
         : null;
   const heading = section === "overview" ? character.name : `${sectionLabels[section]} for ${character.name}`;
   return (
@@ -1330,7 +1404,8 @@ function CharacterRoute() {
   const result = useCharacter(params.characterId);
   const navigate = useNavigate();
   const searchStr = useRouterState({ select: (s) => s.location.searchStr });
-  const resolved = resolveCharacterPath(params.section, params.view);
+  const edition = useEdition();
+  const resolved = resolveCharacterPath(params.section, params.view, edition);
   const redirect = resolved.kind === "redirect" ? destinationPath(params.characterId, resolved.destination) : null;
   useEffect(() => {
     if (!redirect) return;
@@ -2101,6 +2176,7 @@ function AddCharacter({
   const [className, setClassName] = useState("Unknown");
   const [error, setError] = useState("");
   const client = useQueryClient();
+  const edition = useEdition();
   const navigate = useNavigate();
   const add = useMutation({
     mutationFn: (input: AddCharacterInput) => api.addCharacter(input),
@@ -2111,7 +2187,7 @@ function AddCharacter({
       setRealm("");
       setError("");
       notify(`${c.name} added locally`);
-      void api.saveSettings({ lastCharacterId: c.id });
+      void rememberCharacter(client, c.id);
       void navigate({ to: "/characters", search: { selected: c.id } });
     },
     onError: (e) => setError(errorMessage(e)),
@@ -2121,7 +2197,7 @@ function AddCharacter({
       open={open}
       onOpenChange={onOpenChange}
       title="Add a character"
-      description="Track a Retail character without replacing your existing roster"
+      description={`Track a ${editionNames[edition]} character without replacing your existing roster`}
     >
       <form
         className="form-stack"
@@ -2133,7 +2209,7 @@ function AddCharacter({
             realm: realm.trim(),
             region,
             className,
-            edition: "retail",
+            edition,
           });
         }}
       >
@@ -2737,7 +2813,7 @@ function TonightRoute() {
   const client=useQueryClient();
   // The session plan stays pinned to its own character, so changing the selected character never switches it
   const pinned=active.find(c=>c.id===settings.data?.tonightAnchorCharacterId)?.id??null;
-  const anchor=pinned??active.find(c=>c.id===settings.data?.lastCharacterId)?.id??active.find(c=>c.isMain)?.id??active[0]?.id??null;
+  const anchor=pinned??active.find(c=>c.id===lastCharacterOf(settings.data))?.id??active.find(c=>c.isMain)?.id??active[0]?.id??null;
   useEffect(()=>{if(settings.data&&anchor&&!pinned)void api.saveSettings({tonightAnchorCharacterId:anchor}).then(saved=>client.setQueryData(['settings'],saved))},[anchor,pinned,settings.data]);
   return <TonightPage characters={active} selectedCharacterId={anchor} onChangeAnchor={id=>void api.saveSettings({tonightAnchorCharacterId:id}).then(saved=>client.setQueryData(['settings'],saved))} onOpen={(id,section)=>{
     // Every Tonight action names its destination and carries Back to Tonight
@@ -2753,7 +2829,7 @@ function ModelsRoute() {
   const roster=useRoster();const settings=useSettings();const navigate=useNavigate();
   const selection=modelsRoute.useSearch();
   const active=(roster.data??[]).filter(c=>!c.archived);
-  const character=active.find(c=>c.id===settings.data?.lastCharacterId)??active.find(c=>c.isMain)??active[0]??null;
+  const character=active.find(c=>c.id===lastCharacterOf(settings.data))??active.find(c=>c.isMain)??active[0]??null;
   return <ModelViewerPage character={character} selection={selection} onSelect={next=>void navigate({to:'/models',search:next})}/>;
 }
 const positive=(value:unknown)=>{const number=Number(value);return Number.isInteger(number)&&number>0?number:undefined};

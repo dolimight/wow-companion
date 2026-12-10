@@ -4,7 +4,7 @@ import path from 'node:path'
 import { decodeBlp, encodePng } from './blp'
 import { EncryptedGameAssetError, LocalCasc } from './casc'
 import { Definitions } from './definitions'
-import { detectInstall, readInstall, type WowInstall } from './install'
+import { detectInstall, readInstall, type Edition, type WowInstall } from './install'
 import { readHeader, readTable, type Row } from './wdc'
 import { readM2, readM2File, readSkin } from './m2'
 import { colorName, paletteOf, tagString, themeTags, type LookColor } from '../../shared/looks'
@@ -112,9 +112,9 @@ export class GameDataEngine {
   getStatus() { return this.status }
   private publish(patch: Partial<GameDataStatus>) { this.status = { ...this.status, ...patch }; this.events.status(this.status) }
 
-  /** Uses a saved install path when it still exists, otherwise detects one */
-  async configure(preferredPath: string | null) {
-    const install = (preferredPath ? await readInstall(preferredPath) : null) ?? await detectInstall()
+  /** Uses a saved install path when it still exists, otherwise detects one; `edition` picks Retail or Forever inside it */
+  async configure(preferredPath: string | null, edition: Edition = 'retail') {
+    const install = (preferredPath ? await readInstall(preferredPath, edition) : null) ?? await detectInstall(edition)
     await this.useInstall(install)
     return install
   }
@@ -134,10 +134,10 @@ export class GameDataEngine {
       this.indexVersion = Number(version)
       const count = (db.prepare('SELECT COUNT(*) AS n FROM items').get() as { n: number }).n
       if (this.indexVersion === INDEX_VERSION) void this.catalystItems().catch(() => {})
-      this.publish({ outdated: this.indexVersion !== INDEX_VERSION, state: this.indexVersion === INDEX_VERSION ? 'ready' : 'not-indexed', install: { root: install.root, version: install.build.version }, indexedVersion: install.build.version, itemCount: count, progress: null, error: null })
+      this.publish({ outdated: this.indexVersion !== INDEX_VERSION, state: this.indexVersion === INDEX_VERSION ? 'ready' : 'not-indexed', install: { root: install.root, version: install.build.version, edition: install.edition, editions: install.editions }, indexedVersion: install.build.version, itemCount: count, progress: null, error: null })
     } catch {
       opened?.close(); this.db = null; this.indexVersion = null
-      this.publish({ state: 'not-indexed', install: { root: install.root, version: install.build.version }, indexedVersion: null, itemCount: 0, progress: null, error: null, outdated: false })
+      this.publish({ state: 'not-indexed', install: { root: install.root, version: install.build.version, edition: install.edition, editions: install.editions }, indexedVersion: null, itemCount: 0, progress: null, error: null, outdated: false })
     }
   }
 

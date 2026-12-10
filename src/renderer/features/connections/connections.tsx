@@ -9,6 +9,15 @@ import { api, type BlizzardRegion } from "../../lib/client";
 import { errorMessage, notify } from "../../lib/notify";
 import "./connections.css";
 import { Card } from "../../components/ui/card";
+import { editionNames, type Edition } from "../../../shared/editions";
+type FoundInstall = { edition?: Edition; editions?: Edition[] };
+/** The game name for the edition the app is reading, so Forever never reads as Retail */
+const gameName = (install: FoundInstall) => editionNames[install.edition ?? "retail"];
+/** Names the other edition when the same folder also holds it */
+const otherEditions = (install: FoundInstall) => {
+  const others = (install.editions ?? []).filter((entry) => entry !== (install.edition ?? "retail"));
+  return others.length ? ` · Also has ${others.map((entry) => editionNames[entry]).join(", ")}` : "";
+};
 
 export const regionOptions = [
   { value: "us", label: "Americas and Oceania" },
@@ -50,7 +59,7 @@ export function ConnectionsSection() {
   const data = status.data;
   const game = data?.gameData;
   async function chooseFolder() {
-    try { const result = await api.chooseWowFolder(); if (result) notify(result.install ? `Found World of Warcraft ${result.install.version}` : "That folder does not contain World of Warcraft"); } catch (error) { notify(errorMessage(error)); }
+    try { const result = await api.chooseWowFolder(); if (result) notify(result.install ? `Found ${gameName(result.install)} ${result.install.version}` : "That folder does not contain this edition of World of Warcraft"); } catch (error) { notify(errorMessage(error)); }
   }
   return (
     <section className="settings-section" aria-labelledby="connections-heading">
@@ -60,7 +69,7 @@ export function ConnectionsSection() {
         <div className="setting-row">
           <div>
             <h3>World of Warcraft</h3>
-            <p>{game?.install ? `Version ${game.install.version} · ${game.install.root}` : "Item search, icons, and 3D previews read the game installed on this computer"}</p>
+            <p>{game?.install ? `${gameName(game.install)} ${game.install.version} · ${game.install.root}${otherEditions(game.install)}` : "Item search, icons, and 3D previews read the game installed on this computer"}</p>
           </div>
           <div className="actions">
             {game?.install ? <Badge tone="green">Found</Badge> : null}
@@ -283,7 +292,7 @@ export function SetupPage({ onAddByName }: { onAddByName: () => void }) {
         <Button variant="quiet" onClick={() => void finish()}>Skip for now</Button>
       </div>
       <ol className="setup-steps">
-        <Step state={wowState} title={game?.install ? `World of Warcraft ${game.install.version} found` : "Find World of Warcraft"} description={game?.install ? gameDataText(game.state, game.progress, game.itemCount) : detect.isPending ? "Looking in the usual places…" : "We couldn't find it automatically. Choose the folder that contains _retail_"}>
+        <Step state={wowState} title={game?.install ? `${gameName(game.install)} ${game.install.version} found` : "Find World of Warcraft"} description={game?.install ? gameDataText(game.state, game.progress, game.itemCount) : detect.isPending ? "Looking in the usual places…" : "We couldn't find it automatically. Choose your World of Warcraft folder"}>
           {!game?.install && <Button onClick={() => detect.mutate()} disabled={detect.isPending}><FolderSearch />Look again</Button>}
           {!game?.install && window.companion && <Button onClick={() => void api.chooseWowFolder().then(() => client.invalidateQueries()).catch((e) => notify(errorMessage(e)))}>Choose folder</Button>}
         </Step>

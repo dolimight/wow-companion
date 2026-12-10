@@ -160,7 +160,7 @@ export class DatabaseRepository {
       const settings = this.getSettings()
       if (settings.lastCharacterId === id || settings.tonightAnchorCharacterId === id || id in settings.characterActivities) {
         const { [id]: _gone, ...activities } = settings.characterActivities
-        this.setSettings({ lastCharacterId: settings.lastCharacterId === id ? null : settings.lastCharacterId, tonightAnchorCharacterId: settings.tonightAnchorCharacterId === id ? null : settings.tonightAnchorCharacterId, characterActivities: activities })
+        this.setSettings({ lastCharacterId: settings.lastCharacterId === id ? null : settings.lastCharacterId, lastCharacterIds: Object.fromEntries(Object.entries(settings.lastCharacterIds).map(([edition, value]) => [edition, value === id ? null : value])), tonightAnchorCharacterId: settings.tonightAnchorCharacterId === id ? null : settings.tonightAnchorCharacterId, characterActivities: activities })
       }
       this.bump()
     })()
@@ -363,7 +363,7 @@ export class DatabaseRepository {
           const activities = {...settings.characterActivities}
           if (activities[previous.id] && !activities[twin.id]) activities[twin.id] = activities[previous.id]!
           delete activities[previous.id]
-          this.setSettings({lastCharacterId:settings.lastCharacterId===previous.id?twin.id:settings.lastCharacterId,tonightAnchorCharacterId:settings.tonightAnchorCharacterId===previous.id?twin.id:settings.tonightAnchorCharacterId,characterActivities:activities})
+          this.setSettings({lastCharacterId:settings.lastCharacterId===previous.id?twin.id:settings.lastCharacterId,lastCharacterIds:Object.fromEntries(Object.entries(settings.lastCharacterIds).map(([edition,value])=>[edition,value===previous!.id?twin.id:value])),tonightAnchorCharacterId:settings.tonightAnchorCharacterId===previous.id?twin.id:settings.tonightAnchorCharacterId,characterActivities:activities})
           this.sqlite.prepare('DELETE FROM characters WHERE id = ?').run(previous.id)
           const gear = previous.gear.length && (!twin.gear.length || (Date.parse(previous.gearObservedAt ?? '') || 0) > (Date.parse(twin.gearObservedAt ?? '') || 0)) ? previous : twin
           const collection = twin.collectionCoverage === 'unknown' ? previous : twin

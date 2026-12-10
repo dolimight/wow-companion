@@ -63,7 +63,10 @@ export const inventoryObservationSchema=z.object({
 })
 export type InventoryObservation=z.infer<typeof inventoryObservationSchema>
 export const inventoryObservationsSchema=z.array(inventoryObservationSchema).max(4).refine(entries=>new Set(entries.map(entry=>entry.location)).size===entries.length,'Duplicate inventory location')
-export const providerRefSchema = z.object({ provider: z.enum(['addon', 'blizzard', 'manual', 'demo']), edition: z.literal('retail').default('retail'), region: z.string().min(1).max(20), realmId: z.string().min(1).max(100), characterKey: z.string().min(1).max(200) })
+/** Retail is the live game; Forever is Blizzard's separate WoW: Forever client with its own characters and game data */
+export const editionSchema = z.enum(['retail', 'forever'])
+export type Edition = z.infer<typeof editionSchema>
+export const providerRefSchema = z.object({ provider: z.enum(['addon', 'blizzard', 'manual', 'demo']), edition: editionSchema.default('retail'), region: z.string().min(1).max(20), realmId: z.string().min(1).max(100), characterKey: z.string().min(1).max(200) })
 export type ProviderRef = z.infer<typeof providerRefSchema>
 export const ratingSchema = z.object({ value: z.number().nonnegative().nullable(), label: z.string().max(120), rank: z.number().int().positive().nullable().default(null), population: z.number().int().positive().nullable().default(null), seasonId: z.string().nullable().default(null), observedAt: z.string().datetime().nullable().default(null), source: z.string().max(100).nullable().default(null), sourceUrl: z.string().url().nullable().default(null), rankScope: z.string().max(100).nullable().default(null) })
 export type ActivityRating = z.infer<typeof ratingSchema>
@@ -99,7 +102,7 @@ export const shownLookSchema = z.object({
 })
 export type ShownLook = z.infer<typeof shownLookSchema>
 export const characterSchema = z.object({
-  id: z.string().min(1).max(100), edition: z.literal('retail').default('retail'), region: z.string().min(1).max(20), realm: z.string().min(1).max(100), name: z.string().min(1).max(100),
+  id: z.string().min(1).max(100), edition: editionSchema.default('retail'), region: z.string().min(1).max(20), realm: z.string().min(1).max(100), name: z.string().min(1).max(100),
   className: z.string().max(100).default('Unknown'), specName: z.string().max(100).default('Unknown'), specId: specializationIdSchema.default(null), raceName: z.string().max(100).default('Unknown'), raceId: z.number().int().nonnegative().nullable().default(null), level: z.number().int().nonnegative().nullable().default(null),
   archived: z.boolean().default(false), favorite: z.boolean().default(false), isMain: z.boolean().default(false), demo: z.boolean().default(false),
   observedAt: z.string().datetime().nullable().default(null), importedAt: z.string().datetime().nullable().default(null), sourceRefs: z.array(providerRefSchema).max(20).default([]), gear: z.array(observedGearItemSchema).max(40).default([]),
@@ -145,7 +148,10 @@ export const appSettingsSchema = z.object({ appIcon: appIconSchema.default('auto
   // The plan each character last opened per activity, as `characterId:activity`
   activePlans: z.record(z.string(), z.object({ specId: z.number().int().nullable(), plan: z.string().min(1).max(64) })).default({}),
   // The AI assistant CLI questions go to, or null while AI help is off
-  aiProvider: aiProviderIdSchema.nullable().default(null) })
+  aiProvider: aiProviderIdSchema.nullable().default(null),
+  // The game the app shows, and the character each edition last opened (Retail also keeps lastCharacterId)
+  edition: editionSchema.default('retail'),
+  lastCharacterIds: z.partialRecord(editionSchema, z.string().nullable()).default({}) })
 export type AppSettings = z.infer<typeof appSettingsSchema>
 export const appSettingsPatchSchema = z.object({
   appIcon: appSettingsSchema.shape.appIcon.removeDefault().optional(),
@@ -162,6 +168,8 @@ export const appSettingsPatchSchema = z.object({
   keepInTray: appSettingsSchema.shape.keepInTray.removeDefault().optional(),
   activePlans: appSettingsSchema.shape.activePlans.removeDefault().optional(),
   aiProvider: appSettingsSchema.shape.aiProvider.removeDefault().optional(),
+  edition: appSettingsSchema.shape.edition.removeDefault().optional(),
+  lastCharacterIds: appSettingsSchema.shape.lastCharacterIds.removeDefault().optional(),
 })
 export type ImportReport = { imported: string[]; unchanged: string[]; errors: Array<{ recordKey: string; reason: string }>; revision: number }
 export type CharacterChanged = { characterId: string; revision: number }

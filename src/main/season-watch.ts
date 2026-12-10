@@ -37,7 +37,8 @@ export function createSeasonWatch(options: { db: DatabaseClient; seenFile: strin
   }
 
   async function pass() {
-    const characters = (await options.db.call('listCharacters', false)).filter(character => !character.demo)
+    // Forever has no Great Vault, keys, or seasons, so only Retail characters raise season alerts
+    const characters = (await options.db.call('listCharacters', false)).filter(character => !character.demo && character.edition !== 'forever')
     const alerts: Alert[] = []
     for (const character of characters) {
       const before = previous?.get(character.id)

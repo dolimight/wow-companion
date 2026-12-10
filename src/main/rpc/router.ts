@@ -5,7 +5,7 @@ import { Effect } from 'effect'
 import { z } from 'zod'
 import { addCharacterSchema, appSettingsPatchSchema, characterPatchSchema, activitySchema, gearDraftSchema, outfitSchema, planIdSchema } from '../../shared/domain'
 import type { DatabaseClient } from '../database'
-import type { GameDataClient } from '../gamedata/client'
+import type { GameData } from '../gamedata/editions'
 import type { Connections } from '../connections/service'
 import type { Insights } from '../insights'
 import type { Sync } from '../sync'
@@ -35,7 +35,7 @@ export type RouterServices = {
   importText(text:string):Promise<import('../../shared/domain').ImportReport>
   syncStatus():SyncStatus
   refreshCharacter(id:string):Promise<import('../../shared/domain').Character>
-  gameData:GameDataClient
+  gameData:GameData
   connections:Connections
   insights:Insights
   sync:Sync
@@ -46,7 +46,7 @@ export type RouterServices = {
   models:ReturnType<typeof import('../models/cache').createModelCache>
   ai:import('../ai/service').AiService
   optimizer:import('../optimizer/service').Optimizer
-  settingsChanged?(settings:import('../../shared/domain').AppSettings):void
+  settingsChanged?(settings:import('../../shared/domain').AppSettings):void|Promise<void>
 }
 const t=initTRPC.context<ServiceContext>().create()
 const p=t.procedure.use(({ctx,next})=>{if(!ctx.authorized)throw new TRPCError({code:'UNAUTHORIZED',message:'The local connection was not authorized'});return next()})
@@ -68,7 +68,7 @@ export function createRouter(s:RouterServices){return t.router({
   saveOutfit:p.input(outfitSchema).mutation(async({input})=>{const outfit=await run(()=>s.db.call('saveOutfit',input));await s.changed(input.characterId);return outfit}),
   deleteOutfit:p.input(idSchema).mutation(async({input})=>{await run(()=>s.db.call('deleteOutfit',input.id));await s.changed()}),
   getSettings:p.query(()=>run(()=>s.db.call('getSettings'))),
-  saveSettings:p.input(appSettingsPatchSchema).mutation(async({input})=>{const settings=await run(()=>s.db.call('setSettings',input));s.settingsChanged?.(settings);return settings}),
+  saveSettings:p.input(appSettingsPatchSchema).mutation(async({input})=>{const settings=await run(()=>s.db.call('setSettings',input));await s.settingsChanged?.(settings);return settings}),
   getProgression:p.input(characterIdSchema.extend({activity:activitySchema})).query(({input})=>run(()=>s.progression.evaluate(input.characterId,input.activity))),
   sessionWorkspace:p.input(characterIdSchema).query(({input})=>run(()=>s.session.workspace(input.characterId))),
   saveSessionPreferences:p.input(characterIdSchema.extend({preferences:sessionPreferencesSchema})).mutation(async({input})=>{const result=await run(()=>s.session.preferences(input.characterId,input.preferences));await s.changed(input.characterId);return result}),

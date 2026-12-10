@@ -6,7 +6,7 @@ import { checkWindowPlacement } from './window-placement-acceptance'
 import { appIconChoices, appIconFiles, resolveAppIcon } from '../shared/app-icons'
 import { updatePinnedAppIcons, windowsAppId } from './windows-app-icon'
 import { createEnhancementFixture } from './gamedata/acceptance-fixture'
-import type { GameDataClient } from './gamedata/client'
+import type { GameData } from './gamedata/editions'
 import type { TopPlayers } from '../shared/top-players'
 
 type Step = { name: string; status: 'pass' | 'fail' | 'skip'; detail?: unknown }
@@ -16,7 +16,7 @@ export type DesktopAcceptanceReport = { startedAt: string; finishedAt?: string; 
 export async function runDesktopAcceptance({ window, db, service, outputDir }: {
   window: BrowserWindow
   db: DatabaseClient
-  service: { changed(characterId?: string): Promise<void>; gameData: GameDataClient }
+  service: { changed(characterId?: string): Promise<void>; gameData: GameData }
   outputDir: string
 }): Promise<DesktopAcceptanceReport> {
   await mkdir(outputDir, { recursive: true })

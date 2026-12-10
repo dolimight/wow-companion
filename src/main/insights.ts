@@ -2,7 +2,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
 import { fetchItemPreview, fetchRealmStatus, fetchTokenPrice, type BlizzardApi, type BlizzardRegion, type ItemPreview, type RealmStatus } from './providers/blizzard'
-import type { GameDataClient } from './gamedata/client'
+import type { GameData } from './gamedata/editions'
 import type { ItemDetail } from '../shared/gamedata'
 import { fetchAffixes, fetchTopPlayers, type WeeklyAffixes } from './providers/raiderio-top'
 import { weekStart } from '../shared/weekly'
@@ -39,7 +39,7 @@ async function writeAtomic(file: string, value: unknown) {
 export type ItemTooltip = { item: ItemDetail | null; preview: ItemPreview | null }
 
 /** Public, non-personal data shared by every character: top-player tallies, item tooltips, and the WoW Token price */
-export function createInsights(options: { cacheDir: string; blizzardApi: () => Promise<BlizzardApi | null>; gameData: GameDataClient }) {
+export function createInsights(options: { cacheDir: string; blizzardApi: () => Promise<BlizzardApi | null>; gameData: GameData }) {
   const previews = new Map<string, { value: ItemPreview; at: number }>()
   const previewRequests = new Map<string, Promise<ItemPreview | null>>()
   const top = new Map<string, { value: TopPlayers; at: number }>()
