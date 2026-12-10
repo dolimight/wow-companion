@@ -22,7 +22,8 @@
     "icons": "node --import tsx scripts/build-icons.ts",
     "dungeon-data": "node --import tsx scripts/dungeon-data.ts",
     "encounter-data": "node --import tsx scripts/encounter-data.ts",
-    "raid-history": "node --import tsx scripts/raid-history.ts"
+    "raid-history": "node --import tsx scripts/raid-history.ts",
+    "forever-instances": "node --import tsx scripts/forever-instances.ts"
   },
   "dependencies": {
     "@trpc/server": "11.19.0",

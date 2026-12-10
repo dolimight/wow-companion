@@ -119,6 +119,7 @@ import { WardrobePage } from "./features/outfits/WardrobePage";
 import { DungeonsPage } from "./features/dungeons/DungeonsPage";
 import { MiniPlayContext } from "./features/dungeons/encounters";
 import { RaidsPage } from "./features/raids/RaidsPage";
+import { ForeverInstancesPage } from "./features/forever/ForeverInstancesPage";
 import { UpdateSettings } from "./features/updates/UpdateSettings";
 import { UpdateButton } from "./features/updates/UpdateButton";
 import { useUpdateBlocker, useUpdateSafety } from "./lib/update-safety";
@@ -898,7 +899,7 @@ function Shell() {
       ) : (
         <button className="add-cta" onClick={() => setSheet("add")}>
           <Plus size={15} />
-          {edition === "forever" ? "Add a WoW: Forever character to unlock Overview, Gear, and Wardrobe" : "Add a character to unlock Overview, Gear, Performance, Dungeons, and Wardrobe"}
+          {edition === "forever" ? "Add a WoW: Forever character to unlock Overview, Gear, Dungeons, Raids, and Wardrobe" : "Add a character to unlock Overview, Gear, Performance, Dungeons, Raids, and Wardrobe"}
         </button>
       )}
       <div className="sidebar-footer" role="group" aria-label="Workspace utilities">
@@ -1459,9 +1460,9 @@ function CharacterRoute() {
       ) : destination.section === "wardrobe" ? (
         <WardrobePage character={character} />
       ) : destination.section === "dungeons" ? (
-        <DungeonsPage character={character} />
+        editionOf(character) === "forever" ? <ForeverInstancesPage character={character} kind="dungeon" /> : <DungeonsPage character={character} />
       ) : destination.section === "raids" ? (
-        <RaidsPage character={character} />
+        editionOf(character) === "forever" ? <ForeverInstancesPage character={character} kind="raid" /> : <RaidsPage character={character} />
       ) : view === "progress" ? (
         <CharacterProgression character={character} />
       ) : view === "plan" ? (

@@ -1,0 +1,1332 @@
+{
+ "generatedAt": "2026-12-10T02:28:18.385Z",
+ "gameBuild": "1.60.1.71346",
+ "instances": [
+  {
+   "mapId": 389,
+   "slug": "ragefire-chasm",
+   "name": "Ragefire Chasm",
+   "kind": "dungeon",
+   "level": {
+    "min": 13,
+    "max": 13
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 2732,
+     "name": "Oggleflint"
+    },
+    {
+     "encounterId": 2733,
+     "name": "Taragaman the Hungerer"
+    },
+    {
+     "encounterId": 2734,
+     "name": "Jergosh the Invoker"
+    },
+    {
+     "encounterId": 2735,
+     "name": "Bazzalan"
+    }
+   ],
+   "art": "forever/ragefire-chasm.jpg"
+  },
+  {
+   "mapId": 3065,
+   "slug": "the-hall-of-thanes",
+   "name": "The Hall of Thanes",
+   "kind": "dungeon",
+   "level": {
+    "min": 13,
+    "max": 13
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 3493,
+     "name": "Faldrim Anvilmar"
+    },
+    {
+     "encounterId": 3495,
+     "name": "Infurnus"
+    },
+    {
+     "encounterId": 3494,
+     "name": "Plunder"
+    },
+    {
+     "encounterId": 3496,
+     "name": "Durgen Dirgehammer"
+    }
+   ],
+   "art": "forever/the-hall-of-thanes.jpg"
+  },
+  {
+   "mapId": 2999,
+   "slug": "ruins-of-lordaeron",
+   "name": "Ruins of Lordaeron",
+   "kind": "dungeon",
+   "level": {
+    "min": 15,
+    "max": 15
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 3353,
+     "name": "Witherfang"
+    },
+    {
+     "encounterId": 3357,
+     "name": "The Abandoned"
+    },
+    {
+     "encounterId": 3355,
+     "name": "The Butcher"
+    },
+    {
+     "encounterId": 3408,
+     "name": "Lordaeron Captain"
+    },
+    {
+     "encounterId": 3411,
+     "name": "Viktor the Vile"
+    },
+    {
+     "encounterId": 3412,
+     "name": "Bjork"
+    },
+    {
+     "encounterId": 3354,
+     "name": "Rath'mael"
+    }
+   ],
+   "art": "forever/ruins-of-lordaeron.jpg"
+  },
+  {
+   "mapId": 36,
+   "slug": "deadmines",
+   "name": "Deadmines",
+   "kind": "dungeon",
+   "level": {
+    "min": 16,
+    "max": 16
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 2741,
+     "name": "Rhahk'Zor"
+    },
+    {
+     "encounterId": 2742,
+     "name": "Sneed"
+    },
+    {
+     "encounterId": 3676,
+     "name": "Miner Johnson"
+    },
+    {
+     "encounterId": 2743,
+     "name": "Gilnid"
+    },
+    {
+     "encounterId": 2744,
+     "name": "Captain Greenskin"
+    },
+    {
+     "encounterId": 2745,
+     "name": "Mr. Smite"
+    },
+    {
+     "encounterId": 2746,
+     "name": "Cookie"
+    },
+    {
+     "encounterId": 2747,
+     "name": "Edwin VanCleef"
+    }
+   ],
+   "art": "forever/deadmines.jpg"
+  },
+  {
+   "mapId": 43,
+   "slug": "wailing-caverns",
+   "name": "Wailing Caverns",
+   "kind": "dungeon",
+   "level": {
+    "min": 17,
+    "max": 17
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 585,
+     "name": "Lady Anacondra"
+    },
+    {
+     "encounterId": 586,
+     "name": "Lord Cobrahn"
+    },
+    {
+     "encounterId": 587,
+     "name": "Kresh"
+    },
+    {
+     "encounterId": 588,
+     "name": "Lord Pythas"
+    },
+    {
+     "encounterId": 589,
+     "name": "Skum"
+    },
+    {
+     "encounterId": 590,
+     "name": "Lord Serpentis"
+    },
+    {
+     "encounterId": 591,
+     "name": "Verdan the Everliving"
+    },
+    {
+     "encounterId": 592,
+     "name": "Mutanus the Devourer"
+    }
+   ],
+   "art": "forever/wailing-caverns.jpg"
+  },
+  {
+   "mapId": 33,
+   "slug": "shadowfang-keep",
+   "name": "Shadowfang Keep",
+   "kind": "dungeon",
+   "level": {
+    "min": 18,
+    "max": 18
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 2748,
+     "name": "Rethilgore"
+    },
+    {
+     "encounterId": 2749,
+     "name": "Razorclaw the Butcher"
+    },
+    {
+     "encounterId": 2750,
+     "name": "Baron Silverlaine"
+    },
+    {
+     "encounterId": 2751,
+     "name": "Commander Springvale"
+    },
+    {
+     "encounterId": 2752,
+     "name": "Odo the Blindwatcher"
+    },
+    {
+     "encounterId": 2753,
+     "name": "Fenrus the Devourer"
+    },
+    {
+     "encounterId": 2754,
+     "name": "Wolf Master Nandos"
+    },
+    {
+     "encounterId": 2755,
+     "name": "Archmage Arugal"
+    }
+   ],
+   "art": "forever/shadowfang-keep.jpg"
+  },
+  {
+   "mapId": 48,
+   "slug": "blackfathom-deeps",
+   "name": "Blackfathom Deeps",
+   "kind": "dungeon",
+   "level": {
+    "min": 22,
+    "max": 22
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 2916,
+     "name": "Ghamoo-ra"
+    },
+    {
+     "encounterId": 2915,
+     "name": "Lady Sarevess"
+    },
+    {
+     "encounterId": 2914,
+     "name": "Geilhast"
+    },
+    {
+     "encounterId": 2913,
+     "name": "Lorgus Jett"
+    }
+   ],
+   "art": "forever/blackfathom-deeps.jpg"
+  },
+  {
+   "mapId": 34,
+   "slug": "stormwind-stockade",
+   "name": "Stormwind Stockade",
+   "kind": "dungeon",
+   "level": {
+    "min": 23,
+    "max": 23
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 2756,
+     "name": "Targorr the Dread"
+    },
+    {
+     "encounterId": 2757,
+     "name": "Kam Deepfury"
+    },
+    {
+     "encounterId": 2758,
+     "name": "Hamhock"
+    },
+    {
+     "encounterId": 2759,
+     "name": "Dextren Ward"
+    },
+    {
+     "encounterId": 2760,
+     "name": "Bazil Thredd"
+    }
+   ],
+   "art": "forever/stormwind-stockade.jpg"
+  },
+  {
+   "mapId": 47,
+   "slug": "razorfen-kraul",
+   "name": "Razorfen Kraul",
+   "kind": "dungeon",
+   "level": {
+    "min": 24,
+    "max": 24
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 2773,
+     "name": "Roogug"
+    },
+    {
+     "encounterId": 2774,
+     "name": "Aggem Thorncurse"
+    },
+    {
+     "encounterId": 2775,
+     "name": "Death Speaker Jargba"
+    },
+    {
+     "encounterId": 2776,
+     "name": "Overlord Ramtusk"
+    },
+    {
+     "encounterId": 2777,
+     "name": "Agathelos the Raging"
+    },
+    {
+     "encounterId": 2778,
+     "name": "Charlga Razorflank"
+    }
+   ],
+   "art": "forever/razorfen-kraul.jpg"
+  },
+  {
+   "mapId": 90,
+   "slug": "gnomeregan",
+   "name": "Gnomeregan",
+   "kind": "dungeon",
+   "level": {
+    "min": 25,
+    "max": 25
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 2769,
+     "name": "Viscous Fallout"
+    },
+    {
+     "encounterId": 2770,
+     "name": "Electrocutioner 6000"
+    },
+    {
+     "encounterId": 2771,
+     "name": "Crowd Pummeler 9-60"
+    },
+    {
+     "encounterId": 2772,
+     "name": "Mekgineer Thermaplugg"
+    }
+   ],
+   "art": "forever/gnomeregan.jpg"
+  },
+  {
+   "mapId": 2998,
+   "slug": "excavation-site-wetlands",
+   "name": "Excavation Site: Wetlands",
+   "kind": "dungeon",
+   "level": {
+    "min": 26,
+    "max": 26
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 3480,
+     "name": "Saltspine"
+    },
+    {
+     "encounterId": 3481,
+     "name": "Shadetooth"
+    },
+    {
+     "encounterId": 3644,
+     "name": "Highland Horror"
+    },
+    {
+     "encounterId": 3482,
+     "name": "Relic Guardian"
+    }
+   ],
+   "art": "forever/excavation-site-wetlands.jpg"
+  },
+  {
+   "mapId": 2959,
+   "slug": "city-of-dalaran",
+   "name": "City of Dalaran",
+   "kind": "dungeon",
+   "level": {
+    "min": 28,
+    "max": 28
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 3298,
+     "name": "Arcane Anomaly"
+    },
+    {
+     "encounterId": 3299,
+     "name": "Fel Ancient"
+    },
+    {
+     "encounterId": 3300,
+     "name": "Mana Devourer"
+    },
+    {
+     "encounterId": 3301,
+     "name": "Mana Elemental"
+    },
+    {
+     "encounterId": 3302,
+     "name": "Unstable Sentinel"
+    },
+    {
+     "encounterId": 3310,
+     "name": "Lyn the Ignored"
+    },
+    {
+     "encounterId": 3311,
+     "name": "Atrexis the Grave Knight"
+    },
+    {
+     "encounterId": 3312,
+     "name": "Mana Wraith"
+    },
+    {
+     "encounterId": 3303,
+     "name": "Shade of the Archmage"
+    }
+   ],
+   "art": "forever/city-of-dalaran.jpg"
+  },
+  {
+   "mapId": 189,
+   "slug": "scarlet-monastery",
+   "name": "Scarlet Monastery",
+   "kind": "dungeon",
+   "level": {
+    "min": 30,
+    "max": 30
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 444,
+     "name": "Interrogator Vishas"
+    },
+    {
+     "encounterId": 2779,
+     "name": "Bloodmage Thalnos"
+    },
+    {
+     "encounterId": 446,
+     "name": "Houndmaster Loksey"
+    },
+    {
+     "encounterId": 447,
+     "name": "Arcanist Doan"
+    },
+    {
+     "encounterId": 448,
+     "name": "Herod"
+    },
+    {
+     "encounterId": 449,
+     "name": "High Inquisitor Fairbanks"
+    },
+    {
+     "encounterId": 450,
+     "name": "High Inquisitor Whitemane"
+    }
+   ],
+   "art": "forever/scarlet-monastery.jpg"
+  },
+  {
+   "mapId": 129,
+   "slug": "razorfen-downs",
+   "name": "Razorfen Downs",
+   "kind": "dungeon",
+   "level": {
+    "min": 34,
+    "max": 34
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 2780,
+     "name": "Tuten'kash"
+    },
+    {
+     "encounterId": 2781,
+     "name": "Plaguemaw the Rotting"
+    },
+    {
+     "encounterId": 2782,
+     "name": "Mordresh Fire Eye"
+    },
+    {
+     "encounterId": 2783,
+     "name": "Ragglesnout"
+    },
+    {
+     "encounterId": 2784,
+     "name": "Glutton"
+    },
+    {
+     "encounterId": 2785,
+     "name": "Amnennar the Coldbringer"
+    }
+   ],
+   "art": "forever/razorfen-downs.jpg"
+  },
+  {
+   "mapId": 70,
+   "slug": "uldaman",
+   "name": "Uldaman",
+   "kind": "dungeon",
+   "level": {
+    "min": 35,
+    "max": 35
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 547,
+     "name": "Revelosh"
+    },
+    {
+     "encounterId": 548,
+     "name": "The Lost Dwarves"
+    },
+    {
+     "encounterId": 549,
+     "name": "Ironaya"
+    },
+    {
+     "encounterId": 1887,
+     "name": "Obsidian Sentinel"
+    },
+    {
+     "encounterId": 551,
+     "name": "Ancient Stone Keeper"
+    },
+    {
+     "encounterId": 552,
+     "name": "Galgann Firehammer"
+    },
+    {
+     "encounterId": 553,
+     "name": "Grimlok"
+    },
+    {
+     "encounterId": 554,
+     "name": "Archaedas"
+    }
+   ],
+   "art": "forever/uldaman.jpg"
+  },
+  {
+   "mapId": 349,
+   "slug": "maraudon",
+   "name": "Maraudon",
+   "kind": "dungeon",
+   "level": {
+    "min": 42,
+    "max": 42
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 422,
+     "name": "Noxxion"
+    },
+    {
+     "encounterId": 423,
+     "name": "Razorlash"
+    },
+    {
+     "encounterId": 427,
+     "name": "Tinkerer Gizlock"
+    },
+    {
+     "encounterId": 424,
+     "name": "Lord Vyletongue"
+    },
+    {
+     "encounterId": 425,
+     "name": "Celebras the Cursed"
+    },
+    {
+     "encounterId": 426,
+     "name": "Landslide"
+    },
+    {
+     "encounterId": 428,
+     "name": "Rotgrip"
+    },
+    {
+     "encounterId": 429,
+     "name": "Princess Theradras"
+    }
+   ],
+   "art": "forever/maraudon.jpg"
+  },
+  {
+   "mapId": 209,
+   "slug": "zulfarrak",
+   "name": "Zul'Farrak",
+   "kind": "dungeon",
+   "level": {
+    "min": 42,
+    "max": 42
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 593,
+     "name": "Hydromancer Velratha"
+    },
+    {
+     "encounterId": 594,
+     "name": "Gahz'rilla"
+    },
+    {
+     "encounterId": 595,
+     "name": "Antu'sul"
+    },
+    {
+     "encounterId": 596,
+     "name": "Theka the Martyr"
+    },
+    {
+     "encounterId": 597,
+     "name": "Witch Doctor Zum'rah"
+    },
+    {
+     "encounterId": 598,
+     "name": "Nekrum Gutchewer"
+    },
+    {
+     "encounterId": 599,
+     "name": "Shadowpriest Sezz'ziz"
+    },
+    {
+     "encounterId": 600,
+     "name": "Chief Ukorz Sandscalp"
+    }
+   ],
+   "art": "forever/zulfarrak.jpg"
+  },
+  {
+   "mapId": 109,
+   "slug": "sunken-temple",
+   "name": "Sunken Temple",
+   "kind": "dungeon",
+   "level": {
+    "min": 45,
+    "max": 45
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 3582,
+     "name": "Atal'alarion"
+    },
+    {
+     "encounterId": 3583,
+     "name": "Avatar of Hakkar"
+    },
+    {
+     "encounterId": 3584,
+     "name": "Shade of Eranikus"
+    },
+    {
+     "encounterId": 3585,
+     "name": "Hazzas"
+    },
+    {
+     "encounterId": 3586,
+     "name": "Morphaz"
+    },
+    {
+     "encounterId": 3587,
+     "name": "Weaver"
+    },
+    {
+     "encounterId": 3588,
+     "name": "Dreamscythe"
+    },
+    {
+     "encounterId": 3589,
+     "name": "Jammal'an the Prophet"
+    }
+   ],
+   "art": "forever/sunken-temple.jpg"
+  },
+  {
+   "mapId": 230,
+   "slug": "blackrock-depths",
+   "name": "Blackrock Depths",
+   "kind": "dungeon",
+   "level": {
+    "min": 48,
+    "max": 48
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 227,
+     "name": "High Interrogator Gerstahn"
+    },
+    {
+     "encounterId": 228,
+     "name": "Lord Roccor"
+    },
+    {
+     "encounterId": 229,
+     "name": "Houndmaster Grebmar"
+    },
+    {
+     "encounterId": 230,
+     "name": "Ring of Law"
+    },
+    {
+     "encounterId": 3758,
+     "name": "Theldren"
+    },
+    {
+     "encounterId": 231,
+     "name": "Pyromancer Loregrain"
+    },
+    {
+     "encounterId": 232,
+     "name": "Lord Incendius"
+    },
+    {
+     "encounterId": 233,
+     "name": "Warder Stilgiss"
+    },
+    {
+     "encounterId": 234,
+     "name": "Fineous Darkvire"
+    },
+    {
+     "encounterId": 235,
+     "name": "Bael'Gar"
+    },
+    {
+     "encounterId": 236,
+     "name": "General Angerforge"
+    },
+    {
+     "encounterId": 237,
+     "name": "Golem Lord Argelmach"
+    },
+    {
+     "encounterId": 238,
+     "name": "Hurley Blackbreath"
+    },
+    {
+     "encounterId": 239,
+     "name": "Phalanx"
+    },
+    {
+     "encounterId": 240,
+     "name": "Ribbly Screwspigot"
+    },
+    {
+     "encounterId": 241,
+     "name": "Plugger Spazzring"
+    },
+    {
+     "encounterId": 2791,
+     "name": "The Vault"
+    },
+    {
+     "encounterId": 242,
+     "name": "Ambassador Flamelash"
+    },
+    {
+     "encounterId": 243,
+     "name": "The Seven"
+    },
+    {
+     "encounterId": 244,
+     "name": "Magmus"
+    },
+    {
+     "encounterId": 2789,
+     "name": "Princess Moira Bronzebeard"
+    },
+    {
+     "encounterId": 2790,
+     "name": "Emperor Dagran Thaurissan"
+    }
+   ],
+   "art": "forever/blackrock-depths.jpg"
+  },
+  {
+   "mapId": 229,
+   "slug": "blackrock-spire",
+   "name": "Blackrock Spire",
+   "kind": "dungeon",
+   "level": {
+    "min": 53,
+    "max": 53
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 267,
+     "name": "Highlord Omokk"
+    },
+    {
+     "encounterId": 268,
+     "name": "Shadow Hunter Vosh'gajin"
+    },
+    {
+     "encounterId": 269,
+     "name": "War Master Voone"
+    },
+    {
+     "encounterId": 270,
+     "name": "Mother Smolderweb"
+    },
+    {
+     "encounterId": 271,
+     "name": "Urok Doomhowl"
+    },
+    {
+     "encounterId": 272,
+     "name": "Quartermaster Zigris"
+    },
+    {
+     "encounterId": 274,
+     "name": "Halycon"
+    },
+    {
+     "encounterId": 273,
+     "name": "Gizrul the Slavener"
+    },
+    {
+     "encounterId": 275,
+     "name": "Overlord Wyrmthalak"
+    },
+    {
+     "encounterId": 3062,
+     "name": "Pyroguard Emberseer"
+    },
+    {
+     "encounterId": 3063,
+     "name": "Warchief Rend Blackhand"
+    },
+    {
+     "encounterId": 3068,
+     "name": "The Beast"
+    },
+    {
+     "encounterId": 3069,
+     "name": "General Drakkisath"
+    },
+    {
+     "encounterId": 3070,
+     "name": "Lord Valthalak"
+    },
+    {
+     "encounterId": 3761,
+     "name": "Mor Grayhoof"
+    }
+   ],
+   "art": "forever/blackrock-spire.jpg"
+  },
+  {
+   "mapId": 429,
+   "slug": "dire-maul",
+   "name": "Dire Maul",
+   "kind": "dungeon",
+   "level": {
+    "min": 54,
+    "max": 54
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 343,
+     "name": "Zevrim Thornhoof"
+    },
+    {
+     "encounterId": 344,
+     "name": "Hydrospawn"
+    },
+    {
+     "encounterId": 345,
+     "name": "Lethtendris"
+    },
+    {
+     "encounterId": 2792,
+     "name": "Pusillin"
+    },
+    {
+     "encounterId": 346,
+     "name": "Alzzin the Wildshaper"
+    },
+    {
+     "encounterId": 3759,
+     "name": "Isalien"
+    },
+    {
+     "encounterId": 350,
+     "name": "Tendris Warpwood"
+    },
+    {
+     "encounterId": 347,
+     "name": "Illyanna Ravenoak"
+    },
+    {
+     "encounterId": 348,
+     "name": "Magister Kalendris"
+    },
+    {
+     "encounterId": 349,
+     "name": "Immol'thar"
+    },
+    {
+     "encounterId": 361,
+     "name": "Prince Tortheldrin"
+    },
+    {
+     "encounterId": 362,
+     "name": "Guard Mol'dar"
+    },
+    {
+     "encounterId": 363,
+     "name": "Stomper Kreeg"
+    },
+    {
+     "encounterId": 364,
+     "name": "Guard Fengus"
+    },
+    {
+     "encounterId": 365,
+     "name": "Guard Slip'kik"
+    },
+    {
+     "encounterId": 366,
+     "name": "Captain Kromcrush"
+    },
+    {
+     "encounterId": 367,
+     "name": "Cho'Rush the Observer"
+    },
+    {
+     "encounterId": 368,
+     "name": "King Gordok"
+    },
+    {
+     "encounterId": 2793,
+     "name": "Lord Hel'nurath"
+    },
+    {
+     "encounterId": 2794,
+     "name": "Tsu'zee"
+    }
+   ],
+   "art": "forever/dire-maul.jpg"
+  },
+  {
+   "mapId": 329,
+   "slug": "stratholme",
+   "name": "Stratholme",
+   "kind": "dungeon",
+   "level": {
+    "min": 55,
+    "max": 55
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 473,
+     "name": "Hearthsinger Forresten"
+    },
+    {
+     "encounterId": 474,
+     "name": "Timmy the Cruel"
+    },
+    {
+     "encounterId": 476,
+     "name": "Malor the Zealous"
+    },
+    {
+     "encounterId": 475,
+     "name": "Cannon Master Willey"
+    },
+    {
+     "encounterId": 477,
+     "name": "Archivist Galford"
+    },
+    {
+     "encounterId": 478,
+     "name": "Balnazzar"
+    },
+    {
+     "encounterId": 472,
+     "name": "The Unforgiven"
+    },
+    {
+     "encounterId": 479,
+     "name": "Baroness Anastari"
+    },
+    {
+     "encounterId": 480,
+     "name": "Nerub'enkan"
+    },
+    {
+     "encounterId": 481,
+     "name": "Maleki the Pallid"
+    },
+    {
+     "encounterId": 482,
+     "name": "Magistrate Barthilas"
+    },
+    {
+     "encounterId": 483,
+     "name": "Ramstein the Gorger"
+    },
+    {
+     "encounterId": 484,
+     "name": "Baron Rivendare"
+    },
+    {
+     "encounterId": 2795,
+     "name": "Black Guard Swordsmith"
+    },
+    {
+     "encounterId": 2796,
+     "name": "Crimson Hammersmith"
+    },
+    {
+     "encounterId": 2797,
+     "name": "Ezra Grimm"
+    },
+    {
+     "encounterId": 2798,
+     "name": "Postmaster Malown"
+    },
+    {
+     "encounterId": 2799,
+     "name": "Skul"
+    },
+    {
+     "encounterId": 2800,
+     "name": "Stonespine"
+    },
+    {
+     "encounterId": 3760,
+     "name": "Jarien and Sothos"
+    }
+   ],
+   "art": "forever/stratholme.jpg"
+  },
+  {
+   "mapId": 289,
+   "slug": "scholomance",
+   "name": "Scholomance",
+   "kind": "dungeon",
+   "level": {
+    "min": 57,
+    "max": 57
+   },
+   "players": null,
+   "bosses": [
+    {
+     "encounterId": 2805,
+     "name": "Kirtonos"
+    },
+    {
+     "encounterId": 2804,
+     "name": "Jandice Barov"
+    },
+    {
+     "encounterId": 2811,
+     "name": "Rattlegore"
+    },
+    {
+     "encounterId": 2809,
+     "name": "Marduk Blackpool"
+    },
+    {
+     "encounterId": 2813,
+     "name": "Vectus"
+    },
+    {
+     "encounterId": 3055,
+     "name": "Kormok"
+    },
+    {
+     "encounterId": 2810,
+     "name": "Ras Frostwhisperer"
+    },
+    {
+     "encounterId": 2803,
+     "name": "Instructor Malicia"
+    },
+    {
+     "encounterId": 2802,
+     "name": "Doctor Theolen Krastinov"
+    },
+    {
+     "encounterId": 2808,
+     "name": "Lorekeeper Polkelt"
+    },
+    {
+     "encounterId": 2812,
+     "name": "The Ravenian"
+    },
+    {
+     "encounterId": 2807,
+     "name": "Lord Alexei Barov"
+    },
+    {
+     "encounterId": 2806,
+     "name": "Lady Illucia Barov"
+    },
+    {
+     "encounterId": 2801,
+     "name": "Darkmaster Gandling"
+    }
+   ],
+   "art": "forever/scholomance.jpg"
+  },
+  {
+   "mapId": 469,
+   "slug": "blackwing-lair",
+   "name": "Blackwing Lair",
+   "kind": "raid",
+   "level": {
+    "min": 60,
+    "max": 60
+   },
+   "players": 40,
+   "bosses": [
+    {
+     "encounterId": 610,
+     "name": "Razorgore the Untamed"
+    },
+    {
+     "encounterId": 611,
+     "name": "Vaelastrasz the Corrupt"
+    },
+    {
+     "encounterId": 612,
+     "name": "Broodlord Lashlayer"
+    },
+    {
+     "encounterId": 613,
+     "name": "Firemaw"
+    },
+    {
+     "encounterId": 614,
+     "name": "Ebonroc"
+    },
+    {
+     "encounterId": 615,
+     "name": "Flamegor"
+    },
+    {
+     "encounterId": 616,
+     "name": "Chromaggus"
+    },
+    {
+     "encounterId": 617,
+     "name": "Nefarian"
+    }
+   ],
+   "art": "forever/blackwing-lair.jpg"
+  },
+  {
+   "mapId": 409,
+   "slug": "molten-core",
+   "name": "Molten Core",
+   "kind": "raid",
+   "level": {
+    "min": 60,
+    "max": 60
+   },
+   "players": 40,
+   "bosses": [
+    {
+     "encounterId": 663,
+     "name": "Lucifron"
+    },
+    {
+     "encounterId": 664,
+     "name": "Magmadar"
+    },
+    {
+     "encounterId": 665,
+     "name": "Gehennas"
+    },
+    {
+     "encounterId": 666,
+     "name": "Garr"
+    },
+    {
+     "encounterId": 667,
+     "name": "Shazzrah"
+    },
+    {
+     "encounterId": 668,
+     "name": "Baron Geddon"
+    },
+    {
+     "encounterId": 669,
+     "name": "Sulfuron Harbinger"
+    },
+    {
+     "encounterId": 670,
+     "name": "Golemagg the Incinerator"
+    },
+    {
+     "encounterId": 671,
+     "name": "Majordomo Executus"
+    },
+    {
+     "encounterId": 672,
+     "name": "Ragnaros"
+    },
+    {
+     "encounterId": 3018,
+     "name": "The Molten Core"
+    }
+   ],
+   "art": "forever/molten-core.jpg"
+  },
+  {
+   "mapId": 249,
+   "slug": "onyxias-lair",
+   "name": "Onyxia's Lair",
+   "kind": "raid",
+   "level": {
+    "min": 60,
+    "max": 60
+   },
+   "players": 40,
+   "bosses": [
+    {
+     "encounterId": 1084,
+     "name": "Onyxia"
+    }
+   ],
+   "art": "forever/onyxias-lair.jpg"
+  },
+  {
+   "mapId": 309,
+   "slug": "zulgurub",
+   "name": "Zul'Gurub",
+   "kind": "raid",
+   "level": {
+    "min": 60,
+    "max": 60
+   },
+   "players": 20,
+   "bosses": [
+    {
+     "encounterId": 785,
+     "name": "High Priestess Jeklik"
+    },
+    {
+     "encounterId": 784,
+     "name": "High Priest Venoxis"
+    },
+    {
+     "encounterId": 786,
+     "name": "High Priestess Mar'li"
+    },
+    {
+     "encounterId": 787,
+     "name": "Bloodlord Mandokir"
+    },
+    {
+     "encounterId": 788,
+     "name": "Edge of Madness"
+    },
+    {
+     "encounterId": 789,
+     "name": "High Priest Thekal"
+    },
+    {
+     "encounterId": 790,
+     "name": "Gahz'ranka"
+    },
+    {
+     "encounterId": 791,
+     "name": "High Priestess Arlokk"
+    },
+    {
+     "encounterId": 792,
+     "name": "Jin'do the Hexxer"
+    },
+    {
+     "encounterId": 793,
+     "name": "Hakkar"
+    }
+   ],
+   "art": "forever/zulgurub.jpg"
+  }
+ ]
+}

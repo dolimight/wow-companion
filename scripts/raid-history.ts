@@ -91,9 +91,9 @@ export function artBand(rgb: Uint8Array, width: number): { top: number; height: 
   return top >= rows ? { top: 0, height: rows } : { top, height: bottom - top + 1 }
 }
 
-/** The loading screen cropped to its art and saved 1440 px wide, like the current season's; false without ffmpeg */
-async function saveArt(slug: string, png: string, log: (line: string) => void): Promise<boolean> {
-  const target = resolve(root, 'public/assets/raids', `${slug}.jpg`)
+/** The loading screen cropped to its art and saved 1440 px wide as public/assets/<asset>.jpg, like the current season's; false without ffmpeg */
+export async function saveArt(asset: string, png: string, log: (line: string) => void): Promise<boolean> {
+  const target = resolve(root, 'public/assets', `${asset}.jpg`)
   try { await access(target); return true } catch { /* not saved yet */ }
   try {
     const width = 64
@@ -103,7 +103,7 @@ async function saveArt(slug: string, png: string, log: (line: string) => void): 
     await run('ffmpeg', ['-v', 'error', '-y', '-i', png, '-vf', `crop=iw:${band.height}:0:${band.top},scale=1440:-2`, '-q:v', '3', target])
     return true
   } catch (error) {
-    log(`${slug}: art not saved (${(error as Error).message.split('\n')[0]})`)
+    log(`${asset}: art not saved (${(error as Error).message.split('\n')[0]})`)
     return false
   }
 }
@@ -153,7 +153,7 @@ async function main() {
       for (const raid of season.raids) {
         const file = built.art[raid.slug]
         if (!file) continue
-        const path = saved.get(file) ?? (await saveArt(raid.slug, await engine.icon(file), log) ? `raids/${raid.slug}.jpg` : null)
+        const path = saved.get(file) ?? (await saveArt(`raids/${raid.slug}`, await engine.icon(file), log) ? `raids/${raid.slug}.jpg` : null)
         if (path) { saved.set(file, path); raid.art = path }
       }
     }
