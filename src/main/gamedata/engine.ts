@@ -6,6 +6,7 @@ import { EncryptedGameAssetError, LocalCasc } from './casc'
 import { Definitions } from './definitions'
 import { detectInstall, readInstall, type Edition, type WowInstall } from './install'
 import { readHeader, readTable, type Row } from './wdc'
+import { applyHotfixes, readHotfixes, type HotfixEntry } from './hotfixes'
 import { readM2, readM2File, readSkin } from './m2'
 import { colorName, paletteOf, tagString, themeTags, type LookColor } from '../../shared/looks'
 import { bareGeosets, outfitGeosets, wearableTypes, weaponAnimations, wornAttachments, type CharacterModelLook, type CreatureModel, type DressedModel, type ItemModel, type ModelPart, type OutfitModel, type OutfitModelPiece, type WornModel } from '../../shared/model'
@@ -166,15 +167,29 @@ export class GameDataEngine {
   private async releaseCasc() {
     if (this.idleTimer) clearTimeout(this.idleTimer)
     this.traitTables.clear()
+    this.hotfixCache = null
     const casc = this.casc
     this.casc = null
     if (casc) await (await casc.catch(() => null))?.close()
   }
 
-  private async table(casc: LocalCasc, name: string, pick?: string[]): Promise<Map<number, Row>> {
+  private async table(casc: LocalCasc, name: string, pick?: string[], hotfixed = false): Promise<Map<number, Row>> {
     const buffer = await casc.file(await this.definitions.fileDataId(name), false, true)
-    const fields = await this.definitions.fields(name, casc.version, readHeader(buffer).layoutHash)
-    return readTable(buffer, fields, pick ? new Set(pick) : undefined)
+    const header = readHeader(buffer)
+    const fields = await this.definitions.fields(name, casc.version, header.layoutHash)
+    const rows = readTable(buffer, fields, pick ? new Set(pick) : undefined)
+    return hotfixed ? applyHotfixes(rows, (await this.hotfixes()).get(header.tableHash), fields) : rows
+  }
+
+  /**
+   * The rows the game downloaded since its build shipped, from the client's hotfix cache; empty until the game has run
+   * on this build. New content often arrives this way before a patch, such as a raid's loading screen
+   */
+  private hotfixCache: Promise<Map<number, HotfixEntry[]>> | null = null
+  private hotfixes() {
+    const install = this.install
+    this.hotfixCache ??= !install ? Promise.resolve(new Map()) : readFile(path.join(install.retail, 'Cache', 'ADB', 'enUS', 'DBCache.bin')).then(buffer => readHotfixes(buffer, install.build.build), () => new Map())
+    return this.hotfixCache
   }
 
   ensureIndex(force = false): Promise<void> {
@@ -1494,7 +1509,7 @@ export class GameDataEngine {
   private traitTables = new Map<string, Promise<Map<number, Row>>>()
   private traitTable(name: string) {
     let pending = this.traitTables.get(name)
-    if (!pending) { pending = this.openCasc().then(casc => this.table(casc, name)); this.traitTables.set(name, pending); pending.catch(() => this.traitTables.delete(name)) }
+    if (!pending) { pending = this.openCasc().then(casc => this.table(casc, name, undefined, true)); this.traitTables.set(name, pending); pending.catch(() => this.traitTables.delete(name)) }
     return pending
   }
   /** A specialization's talent tree, built from the installed game and kept on disk per game version */

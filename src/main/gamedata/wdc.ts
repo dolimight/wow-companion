@@ -14,7 +14,8 @@ const FORMATS: Record<number, number> = { 0x33434457: 3, 0x34434457: 4, 0x354344
 type FieldInfo = { offsetBits: number; sizeBits: number; additional: number; compression: number; packing: [number, number, number] }
 type Section = { tactKeyHash: bigint; fileOffset: number; recordCount: number; stringTableSize: number; offsetRecordsEnd: number; idListSize: number; relationshipSize: number; offsetMapCount: number; copyCount: number }
 
-export type Db2Header = { version: number; layoutHash: string; recordCount: number }
+/** tableHash names the table in the hotfix cache */
+export type Db2Header = { version: number; layoutHash: string; recordCount: number; tableHash: number }
 
 export function readHeader(buffer: Buffer): Db2Header {
   const reader = new Reader(buffer)
@@ -22,9 +23,10 @@ export function readHeader(buffer: Buffer): Db2Header {
   if (!version) throw new Error('Unsupported client database format')
   if (version === 5) reader.skip(4 + 128)
   const recordCount = reader.u32()
-  reader.skip(16)
+  reader.skip(12)
+  const tableHash = reader.u32()
   const layoutHash = reader.u32().toString(16).padStart(8, '0').toUpperCase()
-  return { version, layoutHash, recordCount }
+  return { version, layoutHash, recordCount, tableHash }
 }
 
 const view = new DataView(new ArrayBuffer(8))

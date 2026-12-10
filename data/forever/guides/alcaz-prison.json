@@ -1,6 +1,7 @@
 {
   "instance": "Alcaz Prison",
   "kind": "dungeon",
+  "loadingScreen": 7963734,
   "source": {
     "name": "Method",
     "url": "https://www.method.gg/wow-forever/dungeons/alcaz-prison",

@@ -1,6 +1,7 @@
 {
   "instance": "Krol'dok Stronghold",
   "kind": "dungeon",
+  "loadingScreen": 7963780,
   "source": {
     "name": "Method",
     "url": "https://www.method.gg/wow-forever/dungeons/kroldok-stronghold",

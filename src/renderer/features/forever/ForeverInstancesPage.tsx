@@ -112,7 +112,7 @@ function InstanceDetail({ character, instance, playing, onPlay, onBack }: { char
         {bosses.map((boss, index) => (
           <BossCard key={boss.encounterId} boss={boss} index={instance.bosses.slice(0, index).filter(entry => !entry.rare).length} numbered={!instance.bosses[index]!.rare} role={role} plan={bossNotes(instance.bosses[index]!)} defaultOpen={index === 0} character={character} coach={{ character, instance: `${instance.name} (WoW: Forever)`, difficulty }} badges={rareBadge(instance.bosses[index]!)} footer={instance.bosses[index]!.source && <StrategySource strategy={{ source: instance.bosses[index]!.source! }} />} loot={lootSource} />
         ))}
-        <p className="muted small dungeon-note">{["Mechanics that need your role's attention are marked; the rest are dimmed", 'Ability icons come from the game spell of the same name', instance.mapId === null ? 'This dungeon is newer than your installed game files, so it has no art or loot yet' : null].filter(Boolean).join('. ')}</p>
+        <p className="muted small dungeon-note">{["Mechanics that need your role's attention are marked; the rest are dimmed", 'Ability icons come from the game spell of the same name', instance.mapId === null ? "This dungeon's map isn't in the game files yet, so it has no loot listed" : null].filter(Boolean).join('. ')}</p>
         {instance.source && <StrategySource strategy={{ source: instance.source }} />}
       </Card>
 

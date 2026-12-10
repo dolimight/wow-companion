@@ -80,10 +80,9 @@ export function buildForeverInstances(guides: Record<string, ForeverGuide>, tabl
         ...notes,
       }
     })
-    if (map) {
-      const screen = screenArt(screens.get(num(map.LoadingScreenID)))
-      if (screen.wide || screen.classic) art[slug] = screen
-    }
+    const screen = map ? screenArt(screens.get(num(map.LoadingScreenID))) : { wide: 0, classic: 0 }
+    if (!screen.wide && !screen.classic && guide.loadingScreen) screen.wide = guide.loadingScreen
+    if (screen.wide || screen.classic) art[slug] = screen
     instances.push({
       mapId: map ? num(map.ID) : null,
       slug,
@@ -128,6 +127,30 @@ async function readGuides(): Promise<Record<string, ForeverGuide>> {
   const out: Record<string, ForeverGuide> = {}
   for (const file of (await readdir(folder)).filter(name => name.endsWith('.json')).sort()) out[file.replace(/\.json$/, '')] = JSON.parse(await readFile(resolve(folder, file), 'utf8')) as ForeverGuide
   return out
+}
+
+/**
+ * Known keys for encrypted game files from the community list (github.com/wowdev/TACTKeys), by the key name in an
+ * encrypted block's byte order; the list names keys big-endian. Kept in the cache once fetched
+ */
+async function tactKeys(cache: string, log: (line: string) => void): Promise<Map<string, Buffer>> {
+  const file = resolve(cache, 'tactkeys.txt')
+  let list = await readFile(file, 'utf8').catch(() => '')
+  if (!list) {
+    try {
+      const response = await fetch('https://raw.githubusercontent.com/wowdev/TACTKeys/master/WoW.txt')
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      list = await response.text()
+      await mkdir(dirname(file), { recursive: true })
+      await writeFile(file, list)
+    } catch (error) { log(`No keys for encrypted art (${(error as Error).message})`) }
+  }
+  const keys = new Map<string, Buffer>()
+  for (const line of list.split(/\r?\n/)) {
+    const [name, key] = line.trim().split(/\s+/)
+    if (name && key && /^[0-9a-f]{16}$/i.test(name) && /^[0-9a-f]{32}$/i.test(key)) keys.set(Buffer.from(name, 'hex').reverse().toString('hex'), Buffer.from(key, 'hex'))
+  }
+  return keys
 }
 
 async function main() {
@@ -197,11 +220,18 @@ async function main() {
     // Forever's own copies of its loading screens are 2048 px, four times Retail's, and the launcher streams them only
     // when the game first needs them, so read the ones not on disk from Blizzard's CDN
     const own = await LocalCasc.open(install)
+    own.keys = await tactKeys(cache, log)
     const cdn = await cdnOf(install.root, install.build.product)
     const wantedArt = Object.values(art).flatMap(screen => [screen.wide, screen.classic]).filter(file => file && !own.stored(file))
     const keys = wantedArt.map(file => own.encodingKeyOf(file)).filter((key): key is string => !!key)
     const located = cdn && keys.length ? await locateOnCdn(join(install.root, 'Data'), keys) : new Map()
-    await own.close()
+    // Content Blizzard ships ahead of its release is encrypted, and reads only with its key
+    const decrypted = async (file: number) => {
+      const png = resolve(cache, 'decrypted', `${file}.png`)
+      await mkdir(dirname(png), { recursive: true })
+      await writeFile(png, encodePng(decodeBlp(await own.file(file, true, true))))
+      return png
+    }
     const fromCdn = async (file: number) => {
       const png = resolve(cache, 'cdn', `${file}.png`)
       try { await access(png); return png } catch { /* not fetched yet */ }
@@ -211,15 +241,15 @@ async function main() {
       await writeFile(png, encodePng(decodeBlp(await cdnFile(cdn.hosts, cdn.path, key, located.get(key)))))
       return png
     }
-    const picture = (file: number) => wantedArt.includes(file) ? [() => fromCdn(file), () => engine.icon(file), () => retail.icon(file)] : [() => engine.icon(file), () => retail.icon(file)]
+    const picture = (file: number) => wantedArt.includes(file) ? [() => fromCdn(file), () => engine.icon(file), () => retail.icon(file)] : [() => engine.icon(file), () => decrypted(file), () => retail.icon(file)]
     // Instances on one map, such as Scarlet Monastery's wings, share its picture
-    const saved = new Map<number, string>()
+    const saved = new Map<number | string, string>()
     for (const instance of bundle.instances) {
-      if (instance.mapId === null) { log(`${instance.slug}: newer than the installed game files, no art`); continue }
-      const shared = saved.get(instance.mapId)
+      const place = instance.mapId ?? instance.slug
+      const shared = saved.get(place)
       if (shared) { instance.art = shared; continue }
       const screen = art[instance.slug] ?? { wide: 0, classic: 0 }
-      const fallback = retailArt(instance.mapId)
+      const fallback = instance.mapId === null ? { wide: 0, classic: 0 } : retailArt(instance.mapId)
       const wide = [screen.wide, fallback.wide].filter(Boolean)
       const widePng = await first(wide.flatMap(picture))
       const asset = `forever/${instance.slug}`
@@ -230,8 +260,9 @@ async function main() {
         if (classicPng && await saveClassicArt(asset, classicPng, log)) instance.art = `${asset}.jpg`
         else log(`${instance.slug}: art not in the local game files`)
       }
-      if (instance.art) saved.set(instance.mapId, instance.art)
+      if (instance.art) saved.set(place, instance.art)
     }
+    await own.close()
     const icons = await saveIcons(async id => { try { return await engine.icon(id) } catch { return retail.icon(id) } }, bundleIcons(bundle))
     await mkdir(resolve(root, 'data/forever'), { recursive: true })
     await writeFile(resolve(root, 'data/forever/instances.json'), `${JSON.stringify(bundle, null, 1)}\n`)
