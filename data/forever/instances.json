@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T14:34:09.052Z",
+ "generatedAt": "2026-12-10T14:50:58.653Z",
  "gameBuild": "1.60.1.71346",
  "instances": [
   {
@@ -17562,7 +17562,17 @@
     "https://www.warcrafttavern.com/forever/guides/old-gloomlurker/",
     "https://www.warcrafttavern.com/forever/guides/anara-chillwind/",
     "https://foreverspec.com/raids/",
-    "https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/"
+    "https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/",
+    "https://umbralmarket.com/forever/guides/hyjal-summit/ancient-of-decay",
+    "https://umbralmarket.com/forever/guides/hyjal-summit/time-lost-battalion",
+    "https://umbralmarket.com/forever/guides/hyjal-summit/sylvestris-dusksong",
+    "https://forg.gg/en/forever/raids/hyjal-summit/gharalis-the-abyssal",
+    "https://forg.gg/en/forever/raids/hyjal-summit/kathris-the-haunted",
+    "https://umbralmarket.com/forever/guides/hyjal-summit/elder-minderel",
+    "https://umbralmarket.com/forever/guides/hyjal-summit/tracker-stillwind",
+    "https://umbralmarket.com/forever/guides/hyjal-summit/council-of-thorns",
+    "https://umbralmarket.com/forever/guides/hyjal-summit/nythus-the-dreambound",
+    "https://umbralmarket.com/forever/guides/hyjal-summit/the-wild-king"
    ],
    "bosses": [
     {
@@ -17616,26 +17626,260 @@
     {
      "encounterId": 901101,
      "name": "Ancient of Decay",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/hyjal-summit/ancient-of-decay",
+      "updated": "2026-12-10"
+     },
+     "overview": "A disease fight and dispel race against an ancient with about 2 million health. Clean kills take about three and a half minutes",
+     "abilities": [
+      {
+       "name": "Mycosis",
+       "text": "Disease dealing 515 Nature per second for up to 5 minutes, lethal in about 15 seconds if left alone",
+       "icon": null
+      },
+      {
+       "name": "Spore Explosion",
+       "text": "Floor fungi cast a 5 second explosion for about 3,600 damage at melee range",
+       "icon": 5382583
+      },
+      {
+       "name": "Rotting Breath",
+       "text": "15 yard frontal for about 3,400 damage plus 25% reduced healing received for 30 seconds",
+       "icon": null
+      },
+      {
+       "name": "Putrid Strike",
+       "text": "Heavy tank hit of roughly 3,000 to 7,000 damage",
+       "icon": null
+      },
+      {
+       "name": "Spore-Scarred",
+       "text": "Increases Nature damage taken by 20% for up to 5 minutes, not seen in the first kills",
+       "icon": null
+      },
+      {
+       "name": "Marked for Detonation",
+       "text": "Focuses one player for 5 seconds, not seen in the first kills",
+       "icon": null
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Face the boss away from the raid",
+      "Clear the trash pack to the left of the arena before the pull",
+      "Each dispelled Mycosis leaves fungi where the player stood, and walking over them infects you",
+      "When the floor fills with fungi, move the raid together to fresh ground"
+     ],
+     "everyone": [
+      "Step away when a fungus starts casting Spore Explosion",
+      "If infected, walk to the edge to be dispelled and then return, never in the melee group",
+      "Move away from the group if Marked for Detonation appears",
+      "Nature resistance and Greater Nature Protection Potions help against Mycosis and Spore Explosion"
+     ],
+     "tank": [
+      "Keep the boss facing away because Rotting Breath hits everyone within 15 yards in front",
+      "Expect reduced healing from Rotting Breath alongside Putrid Strike"
+     ],
+     "healer": [
+      "Dispel Mycosis immediately, since raids mostly wipe when dispels fall behind",
+      "Assign dispellers in a fixed order of priests, shamans, and paladins and call names",
+      "Dispel yourself first if infected",
+      "Druids cannot remove diseases"
+     ],
+     "damage": [
+      "Watch your feet and move as the raid leader calls after each dispel"
+     ]
     },
     {
      "encounterId": 901102,
      "name": "Time-Lost Battalion",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/hyjal-summit/time-lost-battalion",
+      "updated": "2026-12-10"
+     },
+     "overview": "No single boss: commanders Vaelorian, Basaltus, and Astraea rotate in with troops, each with 820,000 to 880,000 health. A kill takes about 4.5 minutes",
+     "abilities": [
+      {
+       "name": "Chaotic Attack",
+       "text": "Vaelorian fires chaos missiles at random players for 1,562 Chaos in a 10 yard circle",
+       "icon": null
+      },
+      {
+       "name": "Chaos Brand",
+       "text": "Vaelorian burns a player for 609 to 640 Fire per second for 8 seconds, leaving fel fire",
+       "icon": null
+      },
+      {
+       "name": "Fel Fire",
+       "text": "Patches from Chaos Brand deal 937 Fire per second",
+       "icon": null
+      },
+      {
+       "name": "Fel Kindling",
+       "text": "Magic debuff burning the target and nearby allies for 515 per second for 20 seconds",
+       "icon": null
+      },
+      {
+       "name": "Metamorphosis",
+       "text": "Vaelorian becomes a demon for 20 seconds with stronger attacks",
+       "icon": 237558
+      },
+      {
+       "name": "Boulder Toss",
+       "text": "Basaltus hurls a boulder where he faces, killing in one hit",
+       "icon": null
+      },
+      {
+       "name": "Avalanche Wave",
+       "text": "Basaltus deals 625 to 937 Physical to all players and launches them into the air",
+       "icon": null
+      },
+      {
+       "name": "Phasic Rend",
+       "text": "Astraea's melee builds energy that then deals Arcane damage to the whole raid",
+       "icon": null
+      },
+      {
+       "name": "Prismatic Aegis",
+       "text": "Astraea channels prismatic missiles at nearby players for 2,284 to 2,402 Arcane",
+       "icon": null
+      },
+      {
+       "name": "Arcane Bloom",
+       "text": "Deals 937 Arcane per second to one player",
+       "icon": null
+      },
+      {
+       "name": "Time-Lost Arrow",
+       "text": "Archers shoot one player within 50 yards for about 350 to 540 Physical",
+       "icon": 136243
+      },
+      {
+       "name": "Poison Spear",
+       "text": "Dryads hit a player and those nearby for 937 Nature plus a slowing poison",
+       "icon": 132324
+      },
+      {
+       "name": "Summon Troops",
+       "text": "Calls Archers, Huntresses, Dryads, Druids of the Claw, and Treant Saplings",
+       "icon": 236343
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Spread for Chaotic Attack's 10 yard circles",
+      "Never stand in front of Basaltus",
+      "Ranged stay out of Prismatic Aegis range",
+      "Do not stack behind Huntresses because their Glaive bounces between players",
+      "Carry Astraea's bomb away from the raid because it leaves a large puddle"
+     ],
+     "everyone": [
+      "Bring each commander to 40 to 45% so the next joins; each withdraws at 35% and returns later",
+      "In the final round commanders return one at a time and are killed from 35% to 0%",
+      "Walk away from the group with Chaos Brand and stay out of fel fire",
+      "Call out boulders and move out of the target spot",
+      "Dodge Astraea's slow orbs and burn her absorb shield",
+      "Fire resistance and Greater Fire Protection Potions help against fel fire"
+     ],
+     "tank": [
+      "Plan one tank on the active commander, one for the next, one for troops, and one for returns",
+      "A returning commander keeps its old threat table and runs for healers, so be ready for it",
+      "Watch for a threat drop when Vaelorian starts",
+      "Use a cooldown for Metamorphosis; Basaltus melee hits for about 4,000"
+     ],
+     "healer": [
+      "Dispel Fel Kindling and other magic debuffs, since a missed dispel kills",
+      "Expect raid damage spikes from Phasic Rend and Avalanche Wave",
+      "Dispel or heal Arcane Bloom and cure Slow Poison from Dryads"
+     ],
+     "damage": [
+      "Focus the active commander and kill troops only in passing, including archers",
+      "Save cooldowns for the returning commanders at the end"
+     ]
     },
     {
      "encounterId": 901103,
      "name": "Sylvestris Dusksong",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/hyjal-summit/sylvestris-dusksong",
+      "updated": "2026-12-10"
+     },
+     "overview": "A night elf archer and her storm hippogryph Stormwraith share about 2.8 million health and die together",
+     "abilities": [
+      {
+       "name": "Everlasting Bond",
+       "text": "Passes 100% of damage between Sylvestris and Stormwraith",
+       "icon": 132265
+      },
+      {
+       "name": "Elune's Grace",
+       "text": "One of the pair takes 99% less damage",
+       "icon": 135900
+      },
+      {
+       "name": "Ricochet",
+       "text": "Arrow bounces to up to 20 players for 1,874 Physical each",
+       "icon": 5927620
+      },
+      {
+       "name": "Rain of Arrows",
+       "text": "Deals 1,874 Physical per second at a random player's spot",
+       "icon": 132381
+      },
+      {
+       "name": "Ruination",
+       "text": "Curse dealing 8,669 to 10,075 Shadow after 10 seconds",
+       "icon": 132095
+      },
+      {
+       "name": "Charged Shot",
+       "text": "4 second cast dealing 7,810 Physical to Sylvestris' current target",
+       "icon": 132217
+      },
+      {
+       "name": "Storm Leap",
+       "text": "Stormwraith leaps on a player for 2,343 Nature and slows everyone within 10 yards by 30%",
+       "icon": 839983
+      },
+      {
+       "name": "Rupture",
+       "text": "Stormwraith's bleed for 520 to 604 per second for 10 seconds",
+       "icon": 132302
+      },
+      {
+       "name": "Lightning Aura",
+       "text": "Deals 164 Nature every 0.3 seconds at random spots near Stormwraith",
+       "icon": 136048
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Keep about 10 yards between players for Storm Leap",
+      "Ranged stay away from Stormwraith because of Lightning Aura"
+     ],
+     "everyone": [
+      "Move out of Rain of Arrows as soon as it lands",
+      "Remove every Ruination before it expires",
+      "Nature resistance helps melee against Lightning Aura and Storm Leap"
+     ],
+     "tank": [
+      "Stormwraith melees and casts Rupture",
+      "Save a cooldown for Charged Shot"
+     ],
+     "healer": [
+      "Expect heavy raid damage from Ricochet and Lightning Aura",
+      "Expect Rupture damage on melee"
+     ],
+     "damage": [
+      "Hit whichever of the pair lacks Elune's Grace",
+      "In the first kill damage went Sylvestris, then Stormwraith at about 1:05, then Sylvestris"
+     ]
     },
     {
      "encounterId": 901104,
@@ -17691,18 +17935,126 @@
     {
      "encounterId": 901105,
      "name": "Gharalis the Abyssal",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "ForG",
+      "url": "https://forg.gg/en/forever/raids/hyjal-summit/gharalis-the-abyssal",
+      "updated": "2026-12-10"
+     },
+     "overview": "Gharalis stacks purple pools and pulses raid damage. At 0% Kathris raises him, you kill him again, and she leaves at about 40%",
+     "abilities": [
+      {
+       "name": "Rotting Spit",
+       "text": "Nature damage where it lands and a purple pool dealing Nature damage every second",
+       "icon": 136243
+      },
+      {
+       "name": "Boiling Scream",
+       "text": "Raid-wide hit then damage every 2 seconds for 30 seconds, not interruptible",
+       "icon": 1035041
+      },
+      {
+       "name": "Piercing Wail",
+       "text": "Stuns all players for 8 seconds when Kathris leaves at the end",
+       "icon": 136184
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "The boss does not move",
+      "Melee shift to a side without pools",
+      "The second tank holds Kathris in front of the fallen Gharalis's head",
+      "The island edge is water, so ranged backing out of pools can fall in"
+     ],
+     "everyone": [
+      "Avoid pools and watch for Rotting Spit",
+      "Hit Kathris during the roughly 30 seconds before Gharalis rises, since that damage carries over",
+      "Kill Gharalis again when he rises at 80 to 100%"
+     ],
+     "tank": [
+      "Two tanks trade the boss",
+      "Tank Kathris in the same spot"
+     ],
+     "healer": [
+      "Bring 4 to 5 healers and raid-heal through Boiling Scream"
+     ],
+     "damage": [
+      "Melee stay out of purple pools",
+      "Ranged watch the water edge when backing out of pools"
+     ]
     },
     {
      "encounterId": 901106,
      "name": "Kathris the Haunted",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "ForG",
+      "url": "https://forg.gg/en/forever/raids/hyjal-summit/kathris-the-haunted",
+      "updated": "2026-12-10"
+     },
+     "overview": "Kathris starts at 40% health and begins Soul Tether at 30%, 20%, and 10%. Fragmented Souls must die before reaching her",
+     "abilities": [
+      {
+       "name": "Shrouding Bolt",
+       "text": "Shadow bolt on the tank; each stack adds 100% damage to the next for 25 seconds",
+       "icon": 136197
+      },
+      {
+       "name": "Shriek",
+       "text": "Room-wide Shadow damage and a 6 second spell lockout, about every 10 seconds",
+       "icon": 237557
+      },
+      {
+       "name": "Haunt",
+       "text": "2 second cast then a 5 second channel of Shadow damage to the whole raid",
+       "icon": 236298
+      },
+      {
+       "name": "Tortured Mind",
+       "text": "Magic debuff lasting 12 seconds on 7 to 16 players",
+       "icon": 136183
+      },
+      {
+       "name": "Soul Tether",
+       "text": "30 second channel at 30%, 20%, and 10% that draws Fragmented Souls to the boss",
+       "icon": 4914679
+      },
+      {
+       "name": "Soul Rip",
+       "text": "Debuff that spawns a Fragmented Soul; dispelling hurts the dispeller and spawns a Phantasm",
+       "icon": 136163
+      },
+      {
+       "name": "Fragmented Soul",
+       "text": "Each that reaches the boss stacks Malady on the raid and adds a fear",
+       "icon": null
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Tanks hold the boss on the small dais in the middle of the room",
+      "Collect Fragmented Souls at one marked gather spot",
+      "Ranged stack just south of the boss near the gather spot"
+     ],
+     "everyone": [
+      "Players with Soul Rip bring Fragmented Souls to the gather spot",
+      "Kill all Fragmented Souls within 30 seconds",
+      "In the last 10% Fragmented Souls take priority over the boss"
+     ],
+     "tank": [
+      "Swap on Shrouding Bolt stacks at a set threshold",
+      "The off-tank helps gather Fragmented Souls"
+     ],
+     "healer": [
+      "Prepare raid heals and defensives for Haunt",
+      "Dispel Tortured Mind immediately",
+      "Never dispel Soul Rip"
+     ],
+     "damage": [
+      "Melee rotate interrupts on every Shriek with 3 to 5 kickers",
+      "Melee stun souls with Hammer of Justice and cleave them at the gather spot",
+      "Ranged AoE Fragmented Souls as they gather"
+     ]
     },
     {
      "encounterId": 901107,
@@ -17769,42 +18121,421 @@
     {
      "encounterId": 901108,
      "name": "Elder Minderel",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/hyjal-summit/elder-minderel",
+      "updated": "2026-12-10"
+     },
+     "overview": "A three-part fight around Ala'ro, a frozen bear god on your side: huntresses, then add waves, then Minderel at 1.6 million health",
+     "abilities": [
+      {
+       "name": "Moonfire",
+       "text": "Minderel hits for 2,045 to 2,376 Arcane then 1,327 every 3 seconds for 12 seconds",
+       "icon": 136096
+      },
+      {
+       "name": "Crystallize",
+       "text": "Stuns Minderel for 10 seconds and increases his Fire damage taken by 25%",
+       "icon": 136222
+      },
+      {
+       "name": "Lunar Rage",
+       "text": "Huntress cast dealing 2,655 Arcane within 12 yards then damage per second",
+       "icon": 5927624
+      },
+      {
+       "name": "Lucent Beam",
+       "text": "Huntress magic debuff dealing Arcane damage until removed",
+       "icon": 1408832
+      },
+      {
+       "name": "Glaive",
+       "text": "Bouncing glaive thrown by the huntresses",
+       "icon": 132330
+      },
+      {
+       "name": "Berserk",
+       "text": "Druid of the Claw gains 200% attack speed and 500% damage for 10 seconds",
+       "icon": 136129
+      },
+      {
+       "name": "Cyclone",
+       "text": "Druid of the Talon tornado that stuns for 6 seconds and cuts healing taken by 75%",
+       "icon": 136018
+      },
+      {
+       "name": "Bloom",
+       "text": "Poison dealing 609 to 640 Nature per second for 30 seconds",
+       "icon": 136067
+      },
+      {
+       "name": "Debilitate",
+       "text": "Nature damage every 3 seconds after a 1.5 second cast",
+       "icon": 132274
+      },
+      {
+       "name": "Strength of the Moon",
+       "text": "Gives allies 15% more Physical and Arcane damage",
+       "icon": 135138
+      },
+      {
+       "name": "Thorns Aura",
+       "text": "An add takes 99% less damage and reflects damage",
+       "icon": 136104
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Ranged kill the casters on the ice platforms to the left and right",
+      "Do not pull adds near the water because they reset the fight",
+      "Melee watch Minderel's facing because he turns toward his cyclone",
+      "Spread for Glaive and stay outside Lunar Rage's 12 yards"
+     ],
+     "everyone": [
+      "Kill Huntress Sylandris, then Huntress Aelandra; Minderel takes no damage then",
+      "When a Druid of the Claw spawns, focus it and stun-chain it from 100% to 0",
+      "Dodge cyclones",
+      "Do not attack an add while its Thorns Aura is active"
+     ],
+     "tank": [
+      "Pick up the two huntresses separately, then the adds",
+      "Slow, trap, or kite bears during Berserk",
+      "Watch threat on new adds and swap on Faerie Fire"
+     ],
+     "healer": [
+      "Heal Ala'ro to full, since that opens Minderel to attacks",
+      "Save mana for phase 3 and heal through Moonfire",
+      "Cure Bloom and dispel Lucent Beam"
+     ],
+     "damage": [
+      "In phase 3 focus Minderel and save Fire damage for Crystallize",
+      "Kill Sentinels when you can"
+     ]
     },
     {
      "encounterId": 901109,
      "name": "Tracker Stillwind",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/hyjal-summit/tracker-stillwind",
+      "updated": "2026-12-10"
+     },
+     "overview": "A hunter with about 2.3 million health who alternates bow and blade modes and enrages near the end",
+     "abilities": [
+      {
+       "name": "Biting Chill",
+       "text": "Constant 133 Frost every 3 seconds to everyone and 10% slower",
+       "icon": 135833
+      },
+      {
+       "name": "Serrated Barb",
+       "text": "2,226 to 2,460 to one player then 1,066 to 1,121 every 3 seconds for 15 seconds",
+       "icon": null
+      },
+      {
+       "name": "Multi-Shot",
+       "text": "4 second cone channel for 1,484 to 1,640 per second, aimed at a random player",
+       "icon": 132330
+      },
+      {
+       "name": "Freezing Arrow",
+       "text": "Marks floor spots that arm as traps after 3 seconds",
+       "icon": 135836
+      },
+      {
+       "name": "Freezing Trap",
+       "text": "6 second stun and 1,900 to 2,100 Frost; ice patches slow and never disappear",
+       "icon": 135834
+      },
+      {
+       "name": "Pierce Armor",
+       "text": "1,093 Physical to the tank and 75% less armor for 15 seconds",
+       "icon": 136231
+      },
+      {
+       "name": "Fiery Armaments",
+       "text": "Blade mode Fire hits of 3,121 to 3,450",
+       "icon": 462326
+      },
+      {
+       "name": "Frosted Armaments",
+       "text": "Blade mode Frost damage over time and a slow",
+       "icon": 462327
+      },
+      {
+       "name": "Howling Wind",
+       "text": "A light push then a heavy push; being pushed off the platform or out the entrance kills",
+       "icon": 136018
+      },
+      {
+       "name": "Enrage",
+       "text": "Adds 312 Physical damage and 15% attack speed near the end",
+       "icon": 132091
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Face him away from the raid",
+      "Stay fairly close, since from far away you cannot leave the Multi-Shot cone in time",
+      "Walk against the wind while it is light and brace for the heavy push",
+      "Move off marked Freezing Arrow spots before they arm"
+     ],
+     "everyone": [
+      "Leave the Multi-Shot cone and Freezing Trap spots",
+      "Frost resistance helps against Biting Chill, Freezing Trap, and Chilling Blade",
+      "Save Bloodlust or Heroism for the Enrage at the end"
+     ],
+     "tank": [
+      "Swap targets when Pierce Armor lands",
+      "Have Shield Block and cooldowns ready for blade mode"
+     ],
+     "healer": [
+      "Heal the Serrated Barb target at once",
+      "Keep up with Biting Chill's steady ticks"
+     ]
     },
     {
      "encounterId": 901110,
      "name": "Council of Thorns",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/hyjal-summit/council-of-thorns",
+      "updated": "2026-12-10"
+     },
+     "overview": "Four druids share one health pool: Elder Sendariel, Lady Starsong, Baelin Ashleaf, and Mave Whisperwind. It is a control fight",
+     "abilities": [
+      {
+       "name": "Barkskin",
+       "text": "All four take 75% less damage for 30 seconds, 5 to 6 times per pull",
+       "icon": 136063
+      },
+      {
+       "name": "Maul",
+       "text": "Sendariel's next attack deals 10,153 more damage",
+       "icon": 132136
+      },
+      {
+       "name": "Tiger's Fury",
+       "text": "Sendariel gains 30% Physical damage for 30 seconds",
+       "icon": 132242
+      },
+      {
+       "name": "Stun",
+       "text": "Sendariel stuns his tank for 10 seconds about once a minute",
+       "icon": 135860
+      },
+      {
+       "name": "Starsurge",
+       "text": "Starsong deals 3,885 to 3,925 Arcane to her target after a 3 second cast",
+       "icon": 135730
+      },
+      {
+       "name": "Moonfire",
+       "text": "Starsong's Arcane damage over 21 seconds leaves an arcane energy well",
+       "icon": 136096
+      },
+      {
+       "name": "Force of Nature",
+       "text": "Ashleaf's seed blooms after 5 seconds and spawns a Treant every half second",
+       "icon": 136036
+      },
+      {
+       "name": "Hurricane",
+       "text": "Ashleaf's 40 yard area deals 1,336 to 1,476 Nature every 2 seconds and slows 50%",
+       "icon": 136018
+      },
+      {
+       "name": "Mass Insect Swarm",
+       "text": "Poison for 8,855 Nature over 21 seconds and 25% less chance to hit",
+       "icon": 136045
+      },
+      {
+       "name": "Tranquility",
+       "text": "Whisperwind heals the council for 18,221 every 2 seconds for 10 seconds",
+       "icon": 136107
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Keep Baelin Ashleaf at the bottom with his tank, a few healers, and some hunters or a mage",
+      "Drag the other three up the ramp toward the entrance, out of Hurricane range",
+      "Stay more than 40 yards from Baelin or leave Hurricane immediately"
+     ],
+     "everyone": [
+      "Walk out of Hurricane at once, since it caused most deaths in wipes",
+      "Bring poison cures, Nature resistance, interrupts, and slows, roots, or stuns for Treants"
+     ],
+     "tank": [
+      "Use cooldowns during Maul, Tiger's Fury, and Empowering Roar",
+      "Have a second tank ready to taunt when Sendariel stuns the first",
+      "Tanks at the top pick up Treants that leak up the ramp"
+     ],
+     "healer": [
+      "Heal through Arcane Wrath and Sunfire",
+      "Cure Mass Insect Swarm"
+     ],
+     "damage": [
+      "Stay on one druid until Barkskin lands on it, then switch",
+      "Interrupt Tranquility before the channel starts",
+      "Hunters remove Sendariel's enrage with Tranquilizing Shot",
+      "Hunters and mages at the bottom kite Treants with slows, roots, and stuns",
+      "Break line of sight to dodge Lady Starsong's casts"
+     ]
     },
     {
      "encounterId": 901111,
      "name": "Nythus the Dreambound",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/hyjal-summit/nythus-the-dreambound",
+      "updated": "2026-12-10"
+     },
+     "overview": "A healing race against a dragon with about 3.3 million health. The encounter ends when he reaches 10%",
+     "abilities": [
+      {
+       "name": "Rootbound Agony",
+       "text": "Nature damage to all players about every 2 seconds from pull to end",
+       "icon": 134413
+      },
+      {
+       "name": "Breath of Decay",
+       "text": "Frontal for 3,749 Nature within 40 yards and 60% more Nature damage taken for 30 seconds",
+       "icon": 1029009
+      },
+      {
+       "name": "Crushing Embrace",
+       "text": "About once a minute, five players are stunned and bound in Crushing Brambles",
+       "icon": 136100
+      },
+      {
+       "name": "Emerald Lightning",
+       "text": "Chain lightning jumping to up to 20 players, hitting harder with each jump",
+       "icon": 840190
+      },
+      {
+       "name": "Unstable Dream",
+       "text": "Players get 1,000% mana regen and 15% haste but take 15% more damage for 30 seconds",
+       "icon": 840198
+      },
+      {
+       "name": "Dreamless Waking",
+       "text": "Nythus is stunned for 10 seconds and takes double damage",
+       "icon": 1394953
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Tanks stand to the side with Nythus facing away from the raid",
+      "Spread about 15 yards, alone or in pairs, for Emerald Lightning",
+      "Melee going to a bramble must not stand between groups"
+     ],
+     "everyone": [
+      "Nature resistance helps against Rootbound Agony"
+     ],
+     "tank": [
+      "Two tanks swap every two Breath of Decay stacks"
+     ],
+     "healer": [
+      "Use the free mana from Unstable Dream",
+      "Save healing cooldowns for bramble waves",
+      "Raids killed him with six healers and no enrage was reported"
+     ],
+     "damage": [
+      "After each Crushing Embrace kill all five brambles, about 25,000 health each, together",
+      "Stun the bramble closest to finishing",
+      "Save Bloodlust and cooldowns for Dreamless Waking"
+     ]
     },
     {
      "encounterId": 901112,
      "name": "The Wild King",
-     "overview": "The final boss of The Rootspire",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/hyjal-summit/the-wild-king",
+      "updated": "2026-12-10"
+     },
+     "overview": "Valdrus Blackthorne, the final boss with about 4 million health, cycles Wild God forms, adds spirits at 60%, and takes Wild Form at 45%",
+     "abilities": [
+      {
+       "name": "Dreamfall",
+       "text": "Raid-wide Nature debuff for 356 to 394 every 2 seconds for the whole pull",
+       "icon": 1033487
+      },
+      {
+       "name": "Malignancy",
+       "text": "Poison for 1,250 Nature every 3 seconds for 30 seconds in Spider and Wild Form",
+       "icon": 132108
+      },
+      {
+       "name": "Silken Tomb",
+       "text": "Spider Form webs five players in tombs of about 15,400 health",
+       "icon": 132108
+      },
+      {
+       "name": "Savage Slam",
+       "text": "Thunder Lizard Form charges a player, hitting within 15 yards for 2,812 and a 4 second stun",
+       "icon": 132337
+      },
+      {
+       "name": "Chain Lightning",
+       "text": "Jumps to up to 15 players and always starts on the main tank in Wild Form",
+       "icon": 136015
+      },
+      {
+       "name": "Dreadful Screech",
+       "text": "Dread Raven and Wild Form fear four or five players for 5 seconds",
+       "icon": 3163624
+      },
+      {
+       "name": "Dire Laceration",
+       "text": "Tank bleed for 1,250 every 2 seconds with 50% less healing received",
+       "icon": 1035041
+      },
+      {
+       "name": "Convoke the Spirits",
+       "text": "From 60%, a Wild Spirit spawns about every 8 seconds, fixates, and explodes in about 20 yards",
+       "icon": 136116
+      },
+      {
+       "name": "Wild Form",
+       "text": "15 second cast at 45%; forms stop but he keeps a piece of each",
+       "icon": 2011150
+      },
+      {
+       "name": "Assimilation",
+       "text": "In Wild Form a pool appears every 10 seconds, draining players inside to heal him",
+       "icon": 840405
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Spread for Chain Lightning",
+      "Stay out of melee range for Savage Slam",
+      "In Wild Form the main tank stands away from the raid"
+     ],
+     "everyone": [
+      "Leave Assimilation pools",
+      "Move away from a fixated Wild Spirit",
+      "Rotate Grounding Totems for Chain Lightning and use Tremor Totem and Fear Ward",
+      "Cure poisons"
+     ],
+     "tank": [
+      "Swap on Dire Laceration"
+     ],
+     "healer": [
+      "Use Nature resistance against Dreamfall",
+      "Save mana and cooldowns for phase 3",
+      "Druid healers are very strong here"
+     ],
+     "damage": [
+      "Break all five tombs together with area damage, dynamite, or Goblin Sapper Charges",
+      "Kill each Wild Spirit before it arrives, kiting it through the boss if needed"
+     ]
     }
    ],
    "trash": [],
@@ -17937,7 +18668,14 @@
     "https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl",
     "https://www.warcrafttavern.com/forever/guides/barrow-deeps/",
     "https://foreverspec.com/raids/",
-    "https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/"
+    "https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/",
+    "https://forg.gg/en/forever/raids/barrow-deeps/elder-tangleclaw",
+    "https://forg.gg/en/forever/raids/barrow-deeps/khalith-the-dreadspinner",
+    "https://forg.gg/en/forever/raids/barrow-deeps/well-of-sorrow",
+    "https://forg.gg/en/forever/raids/barrow-deeps/amethrax",
+    "https://umbralmarket.com/forever/guides/barrow-deeps/dellynar-songwood",
+    "https://umbralmarket.com/forever/guides/barrow-deeps/ravus-and-darlissa",
+    "https://umbralmarket.com/forever/guides/barrow-deeps/sonya-darkhallow"
    ],
    "bosses": [
     {
@@ -18002,58 +18740,373 @@
     {
      "encounterId": 902801,
      "name": "Elder Tangleclaw",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "ForG",
+      "url": "https://forg.gg/en/forever/raids/barrow-deeps/elder-tangleclaw",
+      "updated": "2026-12-10"
+     },
+     "overview": "A totem fight with two of four elemental totems up at a time. All four appear at once around 30% health",
+     "abilities": [
+      {
+       "name": "Wind Totem",
+       "text": "Each boss hit increases his attack speed",
+       "icon": null
+      },
+      {
+       "name": "Water Totem",
+       "text": "Traps a random player in a Crushing Waters bubble that stops them acting",
+       "icon": null
+      },
+      {
+       "name": "Earth Totem",
+       "text": "Adds keep spawning until the totem breaks",
+       "icon": null
+      },
+      {
+       "name": "Fire Totem",
+       "text": "Raid damage grows the longer it lives",
+       "icon": null
+      },
+      {
+       "name": "Chain Lightning",
+       "text": "Jumps between players standing close together",
+       "icon": 136015
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Form a circle around the boss with players about 5 yards apart",
+      "Healers stand on the circle so everyone is in range and the tank can reach them"
+     ],
+     "everyone": [
+      "Switch to totems immediately and kill them one at a time",
+      "Kill the Fire totem first, then Wind, Water, and Earth, or the raid leader's order",
+      "Break Crushing Waters bubbles to free trapped players, including healers and tanks",
+      "Save defensives and potions for all four totems at about 30%"
+     ],
+     "tank": [
+      "One tank is enough with no taunt swap",
+      "Use a defensive while the Wind Totem is up",
+      "Pick up Earth Totem adds, including any on a healer"
+     ],
+     "healer": [
+      "Watch Fire Totem uptime, since longer uptime means harder damage"
+     ],
+     "damage": [
+      "Melee switch to totems the moment they spawn",
+      "Ranged spread 5 yards apart for Chain Lightning but stay in heal range near totems"
+     ]
     },
     {
      "encounterId": 902802,
      "name": "Khalith the Dreadspinner",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "ForG",
+      "url": "https://forg.gg/en/forever/raids/barrow-deeps/khalith-the-dreadspinner",
+      "updated": "2026-12-10"
+     },
+     "overview": "A spider pair: untankable Khalith chases players while the tank holds the big spider, Broodweaver Arrax",
+     "abilities": [
+      {
+       "name": "Fixate",
+       "text": "Khalith chases one player for about 18 seconds and cocoons them if caught",
+       "icon": 136129
+      },
+      {
+       "name": "Dreadful Pierce",
+       "text": "The big spider casts a heavy tank strike every 15 to 17 seconds",
+       "icon": null
+      },
+      {
+       "name": "White web patches",
+       "text": "Slow anyone standing in them",
+       "icon": null
+      },
+      {
+       "name": "Enrage",
+       "text": "If one spider dies first, the other enrages and Khalith can no longer be slowed",
+       "icon": 132091
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "The big spider stays in the middle and Khalith circles around it",
+      "Melee hit between the two spiders so both take damage",
+      "Ranged spread outside the circle around the big spider"
+     ],
+     "everyone": [
+      "Cleave both spiders so they die together",
+      "Keep a movement slow on Khalith all fight",
+      "Run circles around the big spider when fixated",
+      "Break cocoons to free caught players",
+      "Keep web patches off your running path"
+     ],
+     "tank": [
+      "Take only Broodweaver Arrax and keep it in the middle",
+      "Use a defensive on each Dreadful Pierce"
+     ],
+     "healer": [
+      "Pre-shield and pre-heal the tank for Dreadful Pierce",
+      "Bring raid poison cleanses and a poison cleansing totem"
+     ],
+     "damage": [
+      "Ranged run along the circle when fixated"
+     ]
     },
     {
      "encounterId": 902803,
      "name": "Well of Sorrow",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "ForG",
+      "url": "https://forg.gg/en/forever/raids/barrow-deeps/well-of-sorrow",
+      "updated": "2026-12-10"
+     },
+     "overview": "A stack-management fight with a roughly 4 minute enrage. Clear Power Overwhelming stacks in green pools left by Corrupted Tear adds",
+     "abilities": [
+      {
+       "name": "Power Overwhelming",
+       "text": "Applied to 3 players for big damage and haste; each stack strengthens a pulse hitting nearby allies",
+       "icon": null
+      },
+      {
+       "name": "Corrupted Tear",
+       "text": "Three adds that sometimes run at healers and leave a green pool where they die",
+       "icon": null
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Boss tank holds the boss at its 9 o'clock; the boss never leaves the well",
+      "Melee spread around the boss without overlapping",
+      "Green pools sit below the boss, then a gap, then casters",
+      "Ranged stand behind the pools about 5 yards apart"
+     ],
+     "everyone": [
+      "Clear stacks by stepping onto a green pool, then return to your spot",
+      "Avoid standing next to high-stack players",
+      "Below 30% stop clearing and use cooldowns"
+     ],
+     "tank": [
+      "Use two tanks, one for the boss and one for adds",
+      "Add tank kills Corrupted Tears between melee and casters, spacing their pools",
+      "Drop one pool next to the boss tank for when its stacks get high"
+     ],
+     "healer": [
+      "Healers with Power Overwhelming spend no resource, so heal generously",
+      "Call out Corrupted Tears running at healers"
+     ],
+     "damage": [
+      "Enter a pool only to clear stacks",
+      "Damage is tight against the roughly 4 minute enrage"
+     ]
     },
     {
      "encounterId": 902804,
      "name": "Amethrax",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "ForG",
+      "url": "https://forg.gg/en/forever/raids/barrow-deeps/amethrax",
+      "updated": "2026-12-10"
+     },
+     "overview": "A repeating cycle of Geode Pulse twice, Amethyst Expulsion, then Crystal Breaker three times, moving the boss along the wall",
+     "abilities": [
+      {
+       "name": "Geode Pulse",
+       "text": "Circles form around purple gems across the room and burst, cast twice in a row",
+       "icon": null
+      },
+      {
+       "name": "Amethyst Expulsion",
+       "text": "A large crystal erupts at the boss and damages nearby players",
+       "icon": null
+      },
+      {
+       "name": "Crystal Breaker",
+       "text": "Frontal tank hit that throws the tank far away, cast three times in a row",
+       "icon": null
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Tanks keep their backs to a wall",
+      "Everyone else stands behind the boss toward the room's center",
+      "Number spots along the wall and rotate in one agreed direction"
+     ],
+     "everyone": [
+      "Move one spot in the agreed direction when a crystal rises",
+      "Avoid standing near purple gems"
+     ],
+     "tank": [
+      "Swap on Crystal Breaker, with one tank taking the first and third hits",
+      "The tank taking two hits uses a defensive on the second",
+      "Only the tank being hit stands in front",
+      "Drag the boss one spot along the wall when a crystal rises"
+     ],
+     "healer": [
+      "Top up the raid between Geode Pulses",
+      "Pre-heal the tank taking Crystal Breaker"
+     ],
+     "damage": [
+      "Melee attack from behind and stay out of the front",
+      "Ranged stack behind the boss and move together one spot"
+     ]
     },
     {
      "encounterId": 902805,
      "name": "Del'lynar Songwood",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/barrow-deeps/dellynar-songwood",
+      "updated": "2026-12-10"
+     },
+     "overview": "Tactics are not known yet. These Arcane spells come from the game files and their fight use is unconfirmed",
+     "abilities": [
+      {
+       "name": "Runic Tempest",
+       "text": "A rune on one player deals 20 Arcane to players within 5 yards for 12 seconds",
+       "icon": null
+      },
+      {
+       "name": "Arcane Orb",
+       "text": "4 charges hit the raid once per remaining charge and apply Arcane Vulnerability",
+       "icon": null
+      },
+      {
+       "name": "Astral Presence",
+       "text": "His Arcane Images are immune to damage",
+       "icon": null
+      },
+      {
+       "name": "Inexorable Advance",
+       "text": "He teleports across the room, blasting within 10 yards of himself and every image",
+       "icon": null
+      },
+      {
+       "name": "Overflowing Mana",
+       "text": "20 Arcane every 0.5 seconds for 6 seconds, leaving arcane essence pools",
+       "icon": null
+      },
+      {
+       "name": "Time Stop",
+       "text": "Stuns the whole raid for 12 seconds",
+       "icon": 134156
+      },
+      {
+       "name": "Open Portal",
+       "text": "5 second cast that opens a portal to parts unknown",
+       "icon": 136208
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Keep 10 yards from him and all images during Inexorable Advance",
+      "Step away from others while carrying Runic Tempest"
+     ],
+     "everyone": [
+      "Take turns standing in the Arcane Orb's path to lower the blast",
+      "Leave Overflowing Mana pools at once"
+     ],
+     "damage": [
+      "Do not attack Arcane Images"
+     ]
     },
     {
      "encounterId": 902806,
      "name": "Ravus and Darlissa",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/barrow-deeps/ravus-and-darlissa",
+      "updated": "2026-12-10"
+     },
+     "overview": "Tactics are not known yet. Game files show two bosses sharing health and charming players, with enrage at seven charmed",
+     "abilities": [
+      {
+       "name": "Eternal Bondage",
+       "text": "Both bosses share one health pool, so damage to either counts for both",
+       "icon": null
+      },
+      {
+       "name": "Primal Attraction",
+       "text": "Pulls players toward their soulmate within 40 yards",
+       "icon": null
+      },
+      {
+       "name": "Ravus Reverer, Darlissa Devotee",
+       "text": "Players charmed by Ravus or Darlissa become a reverer or devotee",
+       "icon": null
+      },
+      {
+       "name": "Subjects",
+       "text": "Each boss grows stronger with every charmed player and enrages at seven",
+       "icon": null
+      },
+      {
+       "name": "Love Crazed",
+       "text": "Gives 50% attack speed and 300 Physical damage to a player who reaches a boss",
+       "icon": 136224
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "everyone": [
+      "Keep players from reaching the bosses"
+     ]
     },
     {
      "encounterId": 902807,
      "name": "Sonya Darkhallow",
-     "overview": "",
-     "abilities": [],
+     "source": {
+      "name": "Umbral Market",
+      "url": "https://umbralmarket.com/forever/guides/barrow-deeps/sonya-darkhallow",
+      "updated": "2026-12-10"
+     },
+     "overview": "Tactics are not known yet. Her game-file spells are knives, shadows, and knockbacks",
+     "abilities": [
+      {
+       "name": "Fan of Knives",
+       "text": "Physical damage to everyone around her, then a bleed every 3 seconds for 15 seconds",
+       "icon": 236273
+      },
+      {
+       "name": "Enveloping Shadows",
+       "text": "Raid-wide Shadow damage and a knife ambush at one player's spot",
+       "icon": null
+      },
+      {
+       "name": "Shadowstep",
+       "text": "She appears next to a player and sends a shadow wave at them",
+       "icon": 132303
+      },
+      {
+       "name": "Shadow Wave",
+       "text": "Shadow damage within 30 yards that knocks players back",
+       "icon": null
+      },
+      {
+       "name": "Shadow Barrage",
+       "text": "Shadow damage with a knockback that leaves a shadow pool",
+       "icon": null
+      },
+      {
+       "name": "Shadow Pool",
+       "text": "Deals Shadow damage every second to anyone inside",
+       "icon": null
+      }
+     ],
      "portrait": null,
-     "loot": []
+     "loot": [],
+     "positioning": [
+      "Move off the spot targeted by Enveloping Shadows",
+      "Do not stand in shadow pools"
+     ],
+     "everyone": [
+      "Expect knockbacks from Shadow Wave and Shadow Barrage"
+     ]
     }
    ],
    "trash": [],

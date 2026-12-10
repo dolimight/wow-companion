@@ -108,7 +108,7 @@ function InstanceDetail({ character, instance, playing, onPlay, onBack }: { char
       <Card as="section" aria-labelledby="forever-bosses-title">
         <div className="surface-heading"><h2 id="forever-bosses-title"><Skull size={16} aria-hidden="true" />Bosses</h2><p>In the guide's order · abilities and strategy for your role, with each boss's loot</p></div>
         {bosses.map((boss, index) => (
-          <BossCard key={boss.encounterId} boss={boss} index={instance.bosses.slice(0, index).filter(entry => !entry.rare).length} numbered={!instance.bosses[index]!.rare} role={role} plan={bossNotes(instance.bosses[index]!)} defaultOpen={index === 0} character={character} coach={{ character, instance: `${instance.name} (WoW: Forever)`, difficulty }} badges={rareBadge(instance.bosses[index]!)} loot={lootSource} />
+          <BossCard key={boss.encounterId} boss={boss} index={instance.bosses.slice(0, index).filter(entry => !entry.rare).length} numbered={!instance.bosses[index]!.rare} role={role} plan={bossNotes(instance.bosses[index]!)} defaultOpen={index === 0} character={character} coach={{ character, instance: `${instance.name} (WoW: Forever)`, difficulty }} badges={rareBadge(instance.bosses[index]!)} footer={instance.bosses[index]!.source && <StrategySource strategy={{ source: instance.bosses[index]!.source! }} />} loot={lootSource} />
         ))}
         <p className="muted small dungeon-note">{["Mechanics that need your role's attention are marked; the rest are dimmed", 'Ability icons come from the game spell of the same name', instance.mapId === null ? 'This dungeon is newer than your installed game files, so it has no art or loot yet' : null].filter(Boolean).join('. ')}</p>
         {instance.source && <StrategySource strategy={{ source: instance.source }} />}
@@ -149,6 +149,7 @@ function ForeverPlay({ character, instance, role, onRole, onExit }: { character:
           {boss.overview && <p className="boss-overview">{boss.overview}</p>}
           <StrategyView notes={plan} role={role} />
           <BossCoach character={character} instance={`${instance.name} (WoW: Forever)`} difficulty={difficulty} boss={boss} role={role} plan={plan} />
+          {(source.source ?? instance.source) && <StrategySource strategy={{ source: (source.source ?? instance.source)! }} />}
         </PlaySection>
         {abilities.length > 0 && <PlaySection icon={Skull} title="Watch for"><div className="boss-abilities">{abilities.map(ability => <Ability key={ability.id} ability={ability} role={role} />)}</div></PlaySection>}
       </div>

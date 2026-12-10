@@ -43,7 +43,7 @@ export const flagLabels: Partial<Record<JournalFlag, { label: string; tone: 'neu
   tank: { label: 'Tank', tone: 'neutral' }, healer: { label: 'Healer', tone: 'neutral' }, damage: { label: 'Damage', tone: 'neutral' },
 }
 
-export function BossCard({ boss, index, role, plan, defaultOpen, showMythic = false, character, coach, badges, numbered = true, loot }: { boss: JournalBoss; index: number; role: JournalRole; plan: StrategyNotes | undefined; defaultOpen: boolean; showMythic?: boolean; /** Shows the boss's loot for this character, as raids drop it per boss */ character?: Character; /** Offers tips for this character's spec from the connected AI assistant */ coach?: { character: Character; instance: string; difficulty: string }; /** More chips beside the boss's name, such as a rare spawn's */ badges?: React.ReactNode; /** False for an encounter outside the boss count, such as a rare spawn */ numbered?: boolean; /** How the loot list reads, for loot that is not this season's */ loot?: LootSource }) {
+export function BossCard({ boss, index, role, plan, defaultOpen, showMythic = false, character, coach, badges, numbered = true, footer, loot }: { boss: JournalBoss; index: number; role: JournalRole; plan: StrategyNotes | undefined; defaultOpen: boolean; showMythic?: boolean; /** Shows the boss's loot for this character, as raids drop it per boss */ character?: Character; /** Offers tips for this character's spec from the connected AI assistant */ coach?: { character: Character; instance: string; difficulty: string }; /** More chips beside the boss's name, such as a rare spawn's */ badges?: React.ReactNode; /** False for an encounter outside the boss count, such as a rare spawn */ numbered?: boolean; /** Shown last in the open card, such as where this boss's strategy came from */ footer?: React.ReactNode; /** How the loot list reads, for loot that is not this season's */ loot?: LootSource }) {
   const [open, setOpen] = useState(defaultOpen)
   const tips = boss.tips.filter(tip => tip.role === role).map(tip => tip.text)
   const keyCount = boss.abilities.flatMap(ability => [ability, ...ability.children]).filter(ability => whyItMatters(ability.flags, role)).length
@@ -60,6 +60,7 @@ export function BossCard({ boss, index, role, plan, defaultOpen, showMythic = fa
         {coach && <BossCoach {...coach} boss={boss} role={role} plan={plan} mythic={showMythic} />}
         <div className="boss-abilities">{boss.abilities.map(ability => <Ability key={ability.id} ability={ability} role={role} />)}</div>
         {character && boss.loot?.length ? <div className="boss-loot"><h4><Gem size={14} aria-hidden="true" />Loot</h4><LootList items={boss.loot} character={character} {...loot} /></div> : null}
+        {footer}
       </div>}
     </Card>
   )

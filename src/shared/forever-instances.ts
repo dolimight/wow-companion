@@ -12,6 +12,8 @@ export type ForeverBoss = StrategyNotes & {
   name: string
   /** A rare spawn, which is not there on every run */
   rare?: boolean
+  /** The guide this boss's strategy came from, when not the instance's own */
+  source?: GuideSource
   overview: string
   abilities: ForeverAbility[]
   portrait: number | null
@@ -55,7 +57,7 @@ export type ForeverGuide = {
   level: { min: number; max: number } | null
   players: number | null
   summary: string
-  bosses: Array<StrategyNotes & { name: string; rare?: boolean; overview: string; abilities: Array<{ name: string; text: string }> }>
+  bosses: Array<StrategyNotes & { name: string; rare?: boolean; source?: GuideSource; overview: string; abilities: Array<{ name: string; text: string }> }>
   trash?: Array<{ name: string; note: string }>
 }
 

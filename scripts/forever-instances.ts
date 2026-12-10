@@ -72,6 +72,7 @@ export function buildForeverInstances(guides: Record<string, ForeverGuide>, tabl
         encounterId: row ? num(row.ID) : unlistedId(index + 1, at),
         name: entry.name,
         ...(entry.rare ? { rare: true } : {}),
+        ...(entry.source && entry.source.url !== guide.source.url ? { source: entry.source } : {}),
         overview: entry.overview,
         abilities: entry.abilities.map(ability => ({ name: ability.name, text: ability.text, icon: iconOf(ability.name) })),
         portrait: extras.portrait,
