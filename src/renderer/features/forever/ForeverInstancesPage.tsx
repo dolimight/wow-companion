@@ -20,7 +20,7 @@ const copy = {
 const artUrl = (instance: ForeverInstance) => instance.art ? `${import.meta.env.BASE_URL}assets/${instance.art}` : null
 /** Whether the character is within a few levels of the instance, the range the dungeon finder suggests it for */
 const fits = (character: Character, instance: ForeverInstance) => !!instance.level && character.level != null && character.level >= instance.level.min - 3 && character.level <= instance.level.max + 5
-const lootSource: LootSource = { voidcore: false, note: "Loot from Retail's Encounter Journal for this boss, kept to items in WoW: Forever's game files. Forever's own loot tables aren't published, so a drop can be missing", none: "No loot known for this boss · Retail's Encounter Journal doesn't list it and Forever's loot tables aren't published" }
+const lootSource: LootSource = { voidcore: false, note: "Loot from the classic drop tables in AtlasLoot Classic and from Retail's Encounter Journal, kept to items in WoW: Forever's game files. Forever's own loot tables aren't published, so a drop can differ", none: "No loot known for this boss · neither AtlasLoot Classic nor Retail's journal lists any, and Forever's loot tables aren't published" }
 /** Bosses in the count, leaving out rare spawns */
 const counted = (instance: ForeverInstance) => instance.bosses.filter(boss => !boss.rare).length
 const sourceNames = (list: ForeverInstance[]) => [...new Set(list.map(instance => instance.source?.name).filter(Boolean))].join(' and ')
@@ -43,7 +43,7 @@ export function ForeverInstancesPage({ character, kind }: { character: Character
   if (selected) return <InstanceDetail key={selected.slug} character={character} instance={selected} playing={!!search.play} onPlay={play => open(selected.slug, play)} onBack={() => open(null)} />
   return (
     <div className="dungeons">
-      <p className="dungeons-intro">{list.length} {copy[kind].title.toLowerCase()} open in WoW: Forever · strategy from {sourceNames(list)}'s guides · art, ability icons, and encounter order from the game files · loot from Retail's journal{foreverBundle ? ` (${foreverBundle.gameBuild})` : ''}</p>
+      <p className="dungeons-intro">{list.length} {copy[kind].title.toLowerCase()} open in WoW: Forever · strategy from {sourceNames(list)}'s guides · art, ability icons, and encounter order from the game files · loot from AtlasLoot Classic and Retail's journal{foreverBundle ? ` (${foreverBundle.gameBuild})` : ''}</p>
       <div className="dungeon-grid">
         {list.map(instance => (
           <Card as="article" size="sm" className="dungeon-card" key={instance.slug}>

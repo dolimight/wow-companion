@@ -161,6 +161,7 @@ async function main() {
   const { LocalCasc } = await import('../src/main/gamedata/casc')
   const { decodeBlp, encodePng } = await import('../src/main/gamedata/blp')
   const { cdnFile, cdnOf, locateOnCdn } = await import('./cdn')
+  const { atlasLoot } = await import('./atlasloot')
   const log = (line: string) => console.log(line)
   const at = process.argv.indexOf('--cache')
   const cache = at > 0 && process.argv[at + 1] ? resolve(process.argv[at + 1]!) : resolve(root, '.local/gamedata/forever')
@@ -193,19 +194,26 @@ async function main() {
       }
       journals.set(place, bosses)
     }
+    // Classic drop tables for the bosses Retail's journal no longer lists, matched by place and then by boss name
+    const classic = await atlasLoot(cache, log)
+    const classicDrops = (place: string, boss: string) => {
+      const wanted = [place, ...(journalAliases[place] ?? [])].map(placeKey)
+      const instances = classic.filter(entry => { const key = placeKey(entry.key.replace(/^The(?=[A-Z])/, '')); return wanted.some(want => key.includes(want) || want.includes(key)) })
+      // Every match, since one guide entry can cover a pair, such as "Weaver & Dreamscythe"
+      return instances.flatMap(entry => entry.bosses).filter(entry => sameName(entry.name, boss)).flatMap(entry => entry.items)
+    }
     const dropped = new Map<number, number[]>()
     for (const row of retailTables?.JournalEncounterItem ?? []) dropped.set(num(row.JournalEncounterID), [...(dropped.get(num(row.JournalEncounterID)) ?? []), num(row.ItemID)])
     const journal: JournalExtras = (instance, boss) => {
       const found = journals.get(instance)?.find(entry => sameName(entry.name, boss))
-      if (!found) return { portrait: null, loot: [] }
-      // Items in Forever's item table, in the journal's order; the rest belong to later versions of the dungeon
-      const ids = [...new Set(dropped.get(found.encounterId) ?? [])].filter(id => foreverItems.has(id))
+      // Items in Forever's item table, classic drops first; the rest belong to later versions of the dungeon
+      const ids = [...new Set([...classicDrops(instance, boss), ...(found ? dropped.get(found.encounterId) ?? [] : [])])].filter(id => foreverItems.has(id))
       const items = new Map([...retail.items(ids), ...engine.items(ids)].map(item => [item.id, item]))
       const loot = ids.map(id => items.get(id)).filter(item => !!item).map(item => ({
         id: item.id, name: item.name, quality: item.quality, slot: item.slot, inventoryType: item.inventoryType, armor: item.armor, icon: item.icon,
         requiredLevel: item.requiredLevel, classId: item.classId, subclassId: item.subclassId, allowableClassMask: item.allowableClassMask, specIds: item.specIds, primaryStats: item.primaryStats,
       }))
-      return { portrait: found.portrait, loot }
+      return { portrait: found?.portrait ?? null, loot }
     }
     const { bundle, art } = buildForeverInstances(guides, tables, install.build.version, journal)
 
