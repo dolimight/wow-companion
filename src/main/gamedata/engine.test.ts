@@ -3,7 +3,7 @@ import Database from 'better-sqlite3'
 import {mkdtempSync,readdirSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import path from 'node:path'
-import {GameDataEngine,INDEX_VERSION} from './engine'
+import {GameDataEngine,INDEX_VERSION,JUNK} from './engine'
 import type {WowInstall} from './install'
 import type {Row} from './wdc'
 
@@ -251,5 +251,18 @@ describe('item level sort and range',()=>{
     const second=engine.searchPage({...query,sort:'maxLevel',limit:2,offset:first.nextOffset!})
     expect([...first.items,...second.items].map(item=>item.id)).toEqual([1,2,3])
     expect(second.nextOffset).toBeNull()
+  })
+})
+
+describe('item junk filter',()=>{
+  it('drops WoW: Forever tuning items and keeps real gear',()=>{
+    const db=new Database(':memory:')
+    db.exec('CREATE TABLE items(name TEXT)')
+    const names=["Tigole's Boomstick (TEST)",'2900 Test sword 80 purple','90 Epic Warrior Gun','60 Green Mage Robe','70 Blue Rogue Dagger','80 Rare Hunter Bow','Warglaive of Azzinoth','Thunderfury, Blessed Blade of the Windseeker','Test Sword','Monster - Axe']
+    const insert=db.prepare('INSERT INTO items(name) VALUES (?)')
+    for(const name of names)insert.run(name)
+    const kept=(db.prepare(`SELECT name FROM items i WHERE ${JUNK}`).all() as Array<{name:string}>).map(row=>row.name)
+    db.close()
+    expect(kept).toEqual(['Warglaive of Azzinoth','Thunderfury, Blessed Blade of the Windseeker'])
   })
 })
