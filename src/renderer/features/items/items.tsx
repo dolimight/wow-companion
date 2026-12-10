@@ -52,6 +52,12 @@ const levelBasisOptions = [{ value: "max", label: "Max item level" }, { value: "
 /** A typed item level, or null while the box is empty or not a whole number */
 const levelValue = (text: string) => /^\d{1,4}$/.test(text.trim()) && Number(text) >= 1 ? Math.min(2000, Number(text)) : null;
 const statOptions = [{ value: "any", label: "Any stat" }, { value: "crit", label: "Critical Strike" }, { value: "haste", label: "Haste" }, { value: "mastery", label: "Mastery" }, { value: "versatility", label: "Versatility" }];
+/**
+ * What the search offers in WoW: Forever, whose game files have no item sources, seasons, upgrade tracks, crafted gear, or
+ * sockets, and only Critical Strike and Haste of the secondary stats
+ */
+const foreverStats = new Set(["any", "crit", "haste"]);
+const foreverSorts = [{ value: "relevance", label: "Best match · highest level, then stats" }, { value: "baseLevel", label: "Highest item level" }];
 const qualityOptions = [{ value: "any", label: "Any quality" }, ...[2, 3, 4, 5].map(quality => ({ value: String(quality), label: qualityNames[quality]! }))];
 const armorOptions = [{ value: "any", label: "Any armor" }, ...armorTypes.map(armor => ({ value: armor, label: armor[0]!.toUpperCase() + armor.slice(1) }))];
 
@@ -78,14 +84,17 @@ export function ItemSearchDialog({ open, onOpenChange, character, slot: fixedSlo
   const [sort, setSort] = useState<Sort>("relevance");
   // Typed item levels wait for a pause like the name box, so each keystroke doesn't start a search
   const levels = { min: useDebounced(levelValue(filters.minLevel), 300), max: useDebounced(levelValue(filters.maxLevel), 300) };
-  const query = {text:debouncedText,slot:fixedSlot??slot,current,...filters,sort,levels};
+  const forever = status.data?.install?.edition === "forever";
+  // Filters Forever's files can't answer stay off there, so a choice made in Retail can't empty its results
+  const shown: Filters = forever ? { ...filters, source: "any", instance: "any", withSocket: false, levelBasis: "base", stat: foreverStats.has(filters.stat) ? filters.stat : "any" } : filters;
+  const query = {text:debouncedText,slot:fixedSlot??slot,current:current && !forever,...shown,sort:forever && sort === "maxLevel" ? "relevance" as Sort : sort,levels};
   const shownSlot = fixedSlot ?? (slot === "any" ? null : slot);
   // Armor type only narrows armor slots, and a character already limits results to what they can wear
   const armorFilter = !character && (!shownSlot || armorSlots.has(shownSlot));
-  const instances = useQuery({ queryKey: ["item-instances", current], queryFn: () => api.itemInstances(current), enabled: open && status.data?.state === "ready", staleTime: Infinity });
+  const instances = useQuery({ queryKey: ["item-instances", current], queryFn: () => api.itemInstances(current), enabled: open && status.data?.state === "ready" && !forever, staleTime: Infinity });
   const instanceOptions = [{ value: "any", label: "Any dungeon or raid" }, ...(instances.data ?? []).filter(entry => source === "any" || entry.kind === source).map(entry => ({ value: entry.name, label: entry.name }))];
   useEffect(() => { if (filters.instance !== "any" && instances.data && !instanceOptions.some(option => option.value === filters.instance)) setFilter("instance", "any"); }, [instances.data, source]);
-  const activeFilters = (Object.keys(noFilters) as Array<keyof Filters>).filter(key => key !== "levelBasis" && filters[key] !== noFilters[key] && (key !== "armor" || armorFilter)).length;
+  const activeFilters = (Object.keys(noFilters) as Array<keyof Filters>).filter(key => key !== "levelBasis" && shown[key] !== noFilters[key] && (key !== "armor" || armorFilter)).length;
   const context = character ? {className:character.className,specId:character.specId,level:character.level} : null;
   const ready = status.data?.state === "ready";
   const results = useInfiniteQuery({
@@ -116,27 +125,27 @@ export function ItemSearchDialog({ open, onOpenChange, character, slot: fixedSlo
             <CommandInput value={text} onValueChange={setText} placeholder={fixedSlot ? "Search items for this slot" : "Search items by name"} aria-label="Search items" />
             <div className="item-search-filters">
               {!fixedSlot && <AppSelect aria-label="Slot" value={slot} onValueChange={(value) => setSlot(value as AppearanceSlot | "any")} options={slotOptions} />}
-              <AppSelect aria-label="Where it comes from" value={source} onValueChange={(value) => setFilter("source", value as Filters["source"])} options={[{ value: "any", label: "Any source" }, { value: "dungeon", label: "Dungeons" }, { value: "raid", label: "Raids" }, { value: "crafted", label: "Crafted" }]} />
-              <AppSelect aria-label="Dungeon or raid" value={filters.instance} onValueChange={(value) => setFilter("instance", value)} options={instanceOptions} />
-              <AppSelect aria-label="Secondary stat" value={filters.stat} onValueChange={(value) => setFilter("stat", value as Filters["stat"])} options={statOptions} />
+              {!forever && <AppSelect aria-label="Where it comes from" value={source} onValueChange={(value) => setFilter("source", value as Filters["source"])} options={[{ value: "any", label: "Any source" }, { value: "dungeon", label: "Dungeons" }, { value: "raid", label: "Raids" }, { value: "crafted", label: "Crafted" }]} />}
+              {!forever && <AppSelect aria-label="Dungeon or raid" value={filters.instance} onValueChange={(value) => setFilter("instance", value)} options={instanceOptions} />}
+              <AppSelect aria-label="Secondary stat" value={shown.stat} onValueChange={(value) => setFilter("stat", value as Filters["stat"])} options={forever ? statOptions.filter(option => foreverStats.has(option.value)) : statOptions} />
               <AppSelect aria-label="Quality" value={filters.quality} onValueChange={(value) => setFilter("quality", value)} options={qualityOptions} />
               {armorFilter && <AppSelect aria-label="Armor type" value={filters.armor} onValueChange={(value) => setFilter("armor", value as Filters["armor"])} options={armorOptions} />}
-              <Toggle type="button" variant="outline" className="workspace-toggle" pressed={current} onPressedChange={setCurrent} aria-label="This season only">
+              {!forever && <Toggle type="button" variant="outline" className="workspace-toggle" pressed={current} onPressedChange={setCurrent} aria-label="This season only">
                 <span>This season only</span><span className="toggle-state">{current ? "On" : "Off"}</span>
-              </Toggle>
+              </Toggle>}
               <Toggle type="button" variant="outline" className="workspace-toggle" pressed={filters.withEffect} onPressedChange={(pressed) => setFilter("withEffect", pressed)} aria-label="Has a special effect">
                 <span>Has an effect</span><span className="toggle-state">{filters.withEffect ? "On" : "Off"}</span>
               </Toggle>
-              <Toggle type="button" variant="outline" className="workspace-toggle" pressed={filters.withSocket} onPressedChange={(pressed) => setFilter("withSocket", pressed)} aria-label="Has a gem socket">
+              {!forever && <Toggle type="button" variant="outline" className="workspace-toggle" pressed={filters.withSocket} onPressedChange={(pressed) => setFilter("withSocket", pressed)} aria-label="Has a gem socket">
                 <span>Has a socket</span><span className="toggle-state">{filters.withSocket ? "On" : "Off"}</span>
-              </Toggle>
+              </Toggle>}
               <div className="item-level-range" role="group" aria-label="Item level range">
-                <AppSelect aria-label="Item level to filter by" value={filters.levelBasis} onValueChange={(value) => setFilter("levelBasis", value as Filters["levelBasis"])} options={levelBasisOptions} />
+                {!forever && <AppSelect aria-label="Item level to filter by" value={filters.levelBasis} onValueChange={(value) => setFilter("levelBasis", value as Filters["levelBasis"])} options={levelBasisOptions} />}
                 <input inputMode="numeric" aria-label="Lowest item level" placeholder="From" value={filters.minLevel} onChange={(event) => setFilter("minLevel", event.target.value.replace(/\D/g, "").slice(0, 4))} />
                 <span aria-hidden="true">–</span>
                 <input inputMode="numeric" aria-label="Highest item level" placeholder="To" value={filters.maxLevel} onChange={(event) => setFilter("maxLevel", event.target.value.replace(/\D/g, "").slice(0, 4))} />
               </div>
-              <AppSelect aria-label="Sort results" value={sort} onValueChange={(value) => setSort(value as Sort)} options={sortOptions} />
+              <AppSelect aria-label="Sort results" value={query.sort} onValueChange={(value) => setSort(value as Sort)} options={forever ? foreverSorts : sortOptions} />
               {activeFilters > 0 && <Button variant="quiet" onClick={() => setFilters(noFilters)}>Clear {activeFilters === 1 ? "filter" : `${activeFilters} filters`}</Button>}
             </div>
             {status.data?.outdated && status.data.state === "ready" && <div className="item-search-outdated" role="status">
@@ -157,13 +166,13 @@ export function ItemSearchDialog({ open, onOpenChange, character, slot: fixedSlo
                 <div className="item-search-empty" role="alert"><p>{errorMessage(results.error)}</p><Button onClick={() => void results.refetch()}>Try again</Button></div>
               ) : (
                 <>
-                  <CommandEmpty className="item-search-empty">{results.isFetching ? "Searching…" : emptyText ? emptyText : character ? "No compatible items match — try another name, source, or season filter" : "No items match — try another name or turn off a filter"}</CommandEmpty>
+                  <CommandEmpty className="item-search-empty">{results.isFetching ? "Searching…" : emptyText ? emptyText : character ? `No compatible items match — try another name${forever ? " or turn off a filter" : ", source, or season filter"}` : "No items match — try another name or turn off a filter"}</CommandEmpty>
                   {items.map((item) => (
                     <CommandItem key={item.id} value={String(item.id)} onFocus={() => setHighlighted(String(item.id))} onSelect={() => previewItem(item)} className="item-result">
                       <ItemIcon icon={item.icon} quality={item.quality} />
                       <span className="item-result-text">
                         <strong className={`quality-text-${item.quality}`}>{item.name}</strong>
-                        <small>{[item.slot, item.armor && item.armor[0]!.toUpperCase() + item.armor.slice(1), item.itemLevel ? `Base ${item.itemLevel}` : null, item.maxLevel ? `Up to ${item.maxLevel.itemLevel} (${trackRankLabel(item.maxLevel.track, item.maxLevel.rank, item.maxLevel.ranks, item.maxLevel.via)}${item.maxLevel.assumed ? ", assumed" : ""})` : null].filter(Boolean).join(" · ")}</small>
+                        <small>{[item.slot, item.armor && item.armor[0]!.toUpperCase() + item.armor.slice(1), item.itemLevel ? `${forever ? "Item level" : "Base"} ${item.itemLevel}` : null, item.maxLevel ? `Up to ${item.maxLevel.itemLevel} (${trackRankLabel(item.maxLevel.track, item.maxLevel.rank, item.maxLevel.ranks, item.maxLevel.via)}${item.maxLevel.assumed ? ", assumed" : ""})` : null].filter(Boolean).join(" · ")}</small>
                         {annotate?.(item)}
                         {item.effects?.map((effect, index) => <small key={index} className="item-result-effect"><Sparkles aria-hidden="true" /><span><strong>{effect.label}:</strong> {effect.text}</span></small>)}
                         {sourceLine(item) && <small className="item-result-source">{sourceLine(item)}</small>}

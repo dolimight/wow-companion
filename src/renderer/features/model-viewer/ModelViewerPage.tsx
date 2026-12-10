@@ -59,7 +59,7 @@ export function ModelViewerPage({ character, selection, onSelect, forever = fals
   const narrowed = tags.length > 0 || effect !== 'any' || JSON.stringify({ ...filters, colors: [], themes: [], effect: 'any' }) !== JSON.stringify({ ...noFilters, colors: [], themes: [] })
   // Searching or filtering at the top looks through every item; inside a category it narrows that category
   const filter: CategoryFilter | null = node?.filter ?? (query.length >= 2 || narrowed ? { kind: 'items', search: {} } : null)
-  const itemFilters = { tags, effect, quality: filters.quality, source: filters.source, expansion: filters.expansion, minLevel: filters.minLevel, maxLevel: filters.maxLevel, levelBasis: 'base' as const, currentOnly: filters.currentOnly }
+  const itemFilters = { tags, effect, quality: filters.quality, source: forever ? 'any' as const : filters.source, expansion: forever ? null : filters.expansion, minLevel: filters.minLevel, maxLevel: filters.maxLevel, levelBasis: 'base' as const, currentOnly: !forever && filters.currentOnly }
 
   const items = useInfiniteQuery({
     queryKey: ['model-items', filter?.kind === 'items' ? filter.search : null, query, itemFilters, lookReady],
