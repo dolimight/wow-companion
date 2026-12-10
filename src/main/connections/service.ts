@@ -1,10 +1,10 @@
 import { randomBytes, randomUUID } from 'node:crypto'
-import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
 import type { DatabaseClient } from '../database'
 import type { GameData } from '../gamedata/editions'
-import { readInstall } from '../gamedata/install'
+import { readInstall, type Edition, type WowInstall } from '../gamedata/install'
 import type { SecretStore } from '../secrets'
 import { addonStatus, installAddon, removeAddon, savedVariableFiles, type AddonStatus } from './addon'
 import { REDIRECT_URI, waitForAuthorizationCode } from './oauth-loopback'
@@ -32,8 +32,9 @@ export type ConnectionsOptions = {
   addonDir: string
   assetsDir: string
   changed(characterId?: string): Promise<void>
-  setWatchPath(path: string | null): Promise<void>
-  watchedPath(): string | null
+  /** Each edition reads its own SavedVariables file; the edition defaults to the one the app is showing */
+  setWatchPath(path: string | null, edition?: Edition): Promise<void>
+  watchedPath(edition?: Edition): string | null
 }
 
 export function createConnections(options: ConnectionsOptions) {
@@ -62,6 +63,17 @@ export function createConnections(options: ConnectionsOptions) {
     const status = gameData.currentStatus
     return status.install ? readInstall(status.install.root, status.install.edition ?? 'retail') : null
   }
+  /** Every edition the World of Warcraft folder holds whose client folder exists, so the addon reaches both games */
+  async function editionInstalls(): Promise<WowInstall[]> {
+    const found = await install()
+    if (!found) return []
+    const result: WowInstall[] = []
+    for (const edition of found.editions) {
+      const entry = edition === found.edition ? found : await readInstall(found.root, edition)
+      if (entry && await stat(entry.retail).then(info => info.isDirectory(), () => false)) result.push(entry)
+    }
+    return result
+  }
 
   async function status(): Promise<ConnectionsStatus> {
     const found = await install()
@@ -73,7 +85,7 @@ export function createConnections(options: ConnectionsOptions) {
       blizzard: { configured: !!value, region: value?.region ?? null, clientIdHint: value ? `…${value.clientId.slice(-4)}` : null, persistent: secrets.persistent },
       battlenet: { signedIn: !!signed, battletag: signed?.battletag ?? null, expiresAt: signed ? new Date(signed.expiresAt).toISOString() : null },
       redirectUri: REDIRECT_URI,
-      addonWatching: options.watchedPath() ? path.basename(path.dirname(path.dirname(options.watchedPath()!))) : null,
+      addonWatching: options.watchedPath(found?.edition) ? path.basename(path.dirname(path.dirname(options.watchedPath(found?.edition)!))) : null,
     }
   }
 
@@ -131,16 +143,18 @@ export function createConnections(options: ConnectionsOptions) {
     if (character.demo) throw new Error('Demo characters use fictional data and cannot refresh from live providers')
     const region = character.region.toLowerCase() as BlizzardRegion
     if (!blizzardRegions.includes(region)) throw new Error('Blizzard data is not available for this region')
-    const profile = await fetchBlizzardProfile(await blizzard(), { region, realm: character.realm, name: character.name })
+    if (character.edition === 'forever' && !character.surname) throw new Error('Blizzard finds WoW: Forever characters by name and surname. Log in once with the addon, or add the character with its surname')
+    const profile = await fetchBlizzardProfile(await blizzard(), { region, realm: character.realm, name: character.name, surname: character.surname, edition: character.edition })
     return applyProfile(characterId, profile, await collectedForAccount(region))
   }
 
-  async function addCharacter(input: { region: BlizzardRegion; realm: string; name: string }) {
-    const lookup = z.object({ region: z.enum(blizzardRegions), realm: z.string().trim().min(1).max(100), name: z.string().trim().min(2).max(24) }).parse(input)
+  async function addCharacter(input: { region: BlizzardRegion; realm?: string; name: string; surname?: string | null; edition?: Edition }) {
+    const lookup = z.object({ region: z.enum(blizzardRegions), realm: z.string().trim().max(100).default(''), name: z.string().trim().min(2).max(24), surname: z.string().trim().min(2).max(24).nullable().default(null), edition: z.enum(['retail', 'forever']).default('retail') })
+      .refine(value => value.edition === 'forever' ? !!value.surname : value.realm.length > 0, { message: 'Enter the realm, or the surname for a WoW: Forever character' }).parse(input)
     const profile = await fetchBlizzardProfile(await blizzard(), lookup)
-    const ref = { provider: 'blizzard' as const, edition: 'retail' as const, region: lookup.region, realmId: profile.realmSlug, characterKey: String(profile.characterId) }
+    const ref = { provider: 'blizzard' as const, edition: lookup.edition, region: lookup.region, realmId: profile.realmSlug, characterKey: String(profile.characterId) }
     const existing = await db.call('findCharacterByRef', ref, profile.name, profile.realm)
-    const character = existing ?? await db.call('addCharacter', { edition: 'retail', region: lookup.region, realm: profile.realm, name: profile.name, sourceRefs: [ref] })
+    const character = existing ?? await db.call('addCharacter', { edition: lookup.edition, region: lookup.region, realm: profile.realm, name: profile.name, surname: lookup.surname, sourceRefs: [ref] })
     if (existing?.archived) await db.call('restoreCharacter', existing.id)
     return applyProfile(character.id, profile, await collectedForAccount(lookup.region))
   }
@@ -159,36 +173,42 @@ export function createConnections(options: ConnectionsOptions) {
     async discover(allowDetect: boolean) {
       try {
         if (!gameData.currentStatus.install && allowDetect) await useInstallPath(null)
-        const found = await install()
-        if (!found) return
-        const addon = await addonStatus(options.addonDir, found.retail).catch(() => null)
-        if (addon?.state === 'update-available') await installAddon(options.addonDir, found.retail).catch(() => {})
-        if (!options.watchedPath()) {
-          const files = await savedVariableFiles(found.retail)
-          if (files[0]) await options.setWatchPath(files[0].file)
+        // Retail and Forever each keep their own addon copy and saved data, so both stay current whichever is shown
+        for (const found of await editionInstalls()) {
+          const addon = await addonStatus(options.addonDir, found.retail).catch(() => null)
+          if (addon?.state === 'update-available') await installAddon(options.addonDir, found.retail).catch(() => {})
+          if (!options.watchedPath(found.edition)) {
+            const files = await savedVariableFiles(found.retail)
+            if (files[0]) await options.setWatchPath(files[0].file, found.edition)
+          }
         }
       } catch { /* detection is best effort */ }
     },
     useInstallPath,
     async rebuildIndex() { await gameData.call('ensureIndex', true); await options.changed() },
     async installAddon() {
-      const found = await install()
-      if (!found) throw new Error('Find World of Warcraft before installing the addon')
-      try { await installAddon(options.addonDir, found.retail) } catch (error) {
-        const code = (error as NodeJS.ErrnoException).code
-        throw new Error(code === 'EPERM' || code === 'EACCES' ? 'Windows blocked writing to the World of Warcraft folder. Close the game and try again, or copy the addon folder manually' : 'The addon could not be installed')
+      const editions = await editionInstalls()
+      if (!editions.length) throw new Error('Find World of Warcraft before installing the addon')
+      // One addon serves both games; it goes into each edition's AddOns folder
+      for (const found of editions) {
+        try { await installAddon(options.addonDir, found.retail) } catch (error) {
+          const code = (error as NodeJS.ErrnoException).code
+          throw new Error(code === 'EPERM' || code === 'EACCES' ? 'Windows blocked writing to the World of Warcraft folder. Close the game and try again, or copy the addon folder manually' : 'The addon could not be installed')
+        }
+        const files = await savedVariableFiles(found.retail)
+        if (files[0] && !options.watchedPath(found.edition)) await options.setWatchPath(files[0].file, found.edition)
       }
-      const files = await savedVariableFiles(found.retail)
-      if (files[0] && !options.watchedPath()) await options.setWatchPath(files[0].file)
       await options.changed()
       return status()
     },
     async removeAddon() {
-      const found = await install()
-      if (!found) throw new Error('Find World of Warcraft first')
-      try { await removeAddon(found.retail) } catch (error) {
-        const code = (error as NodeJS.ErrnoException).code
-        throw new Error(code === 'EPERM' || code === 'EACCES' || code === 'EBUSY' ? 'Windows blocked removing the addon. Close the game and try again' : 'The addon could not be removed')
+      const editions = await editionInstalls()
+      if (!editions.length) throw new Error('Find World of Warcraft first')
+      for (const found of editions) {
+        try { await removeAddon(found.retail) } catch (error) {
+          const code = (error as NodeJS.ErrnoException).code
+          throw new Error(code === 'EPERM' || code === 'EACCES' || code === 'EBUSY' ? 'Windows blocked removing the addon. Close the game and try again' : 'The addon could not be removed')
+        }
       }
       await options.changed()
       return status()
@@ -198,7 +218,7 @@ export function createConnections(options: ConnectionsOptions) {
       if (!found) throw new Error('Find World of Warcraft first')
       const file = (await savedVariableFiles(found.retail)).find(entry => entry.account === account)
       if (!file) throw new Error('No addon data was found for that account yet. Log in to a character with the addon enabled, then type /reload')
-      await options.setWatchPath(file.file)
+      await options.setWatchPath(file.file, found.edition)
       await options.changed()
     },
     async setBlizzardKey(input: unknown) {
@@ -247,14 +267,14 @@ export function createConnections(options: ConnectionsOptions) {
     async accountCharacters() {
       const signed = await session()
       if (!signed) throw new Error('Sign in with Battle.net to list your characters')
-      return fetchAccountCharacters(await blizzard(), signed.accessToken, signed.region)
+      return fetchAccountCharacters(await blizzard(), signed.accessToken, signed.region, undefined, gameData.currentStatus.install?.edition ?? 'retail')
     },
     async importAccountCharacters(characters: Array<{ name: string; realm: string }>) {
       const signed = await session()
       if (!signed) throw new Error('Sign in with Battle.net to import your characters')
       const imported: string[] = [], failed: Array<{ name: string; reason: string }> = []
       for (const entry of characters.slice(0, 60)) {
-        try { imported.push((await addCharacter({ region: signed.region, realm: entry.realm, name: entry.name })).id) } catch (error) { failed.push({ name: entry.name, reason: error instanceof Error ? error.message : 'Import failed' }) }
+        try { imported.push((await addCharacter({ region: signed.region, realm: entry.realm, name: entry.name, edition: gameData.currentStatus.install?.edition ?? 'retail' })).id) } catch (error) { failed.push({ name: entry.name, reason: error instanceof Error ? error.message : 'Import failed' }) }
       }
       return { imported, failed }
     },

@@ -9,6 +9,20 @@ local upgradeQuotes={}
 local quoteCharacter
 local slots = { [1]="head", [2]="neck", [3]="shoulder", [5]="chest", [6]="waist", [7]="legs", [8]="feet", [9]="wrist", [10]="hands", [11]="finger1", [12]="finger2", [13]="trinket1", [14]="trinket2", [15]="back", [16]="mainHand", [17]="offHand" }
 local regionNames = { [1]="us", [2]="kr", [3]="eu", [4]="tw", [5]="cn" }
+-- WoW: Forever runs the Mainline client under its own interface number, below 20000; Retail is 120000 and up
+local function edition()
+  local _,_,_,toc=GetBuildInfo()
+  return type(toc)=="number" and toc<20000 and "forever" or "retail"
+end
+-- Forever names are a first name and a surname; the app and Blizzard's Forever profiles need both
+local function nameParts()
+  local name=UnitName("player")
+  if edition()=="forever" and type(name)=="string" then
+    local first,rest=name:match("^(%S+)%s+(.+)$")
+    if first then return first,rest end
+  end
+  return name,nil
+end
 local inventoryTypes = { INVTYPE_HEAD=1,INVTYPE_NECK=2,INVTYPE_SHOULDER=3,INVTYPE_BODY=4,INVTYPE_CHEST=5,INVTYPE_WAIST=6,INVTYPE_LEGS=7,INVTYPE_FEET=8,INVTYPE_WRIST=9,INVTYPE_HAND=10,INVTYPE_FINGER=11,INVTYPE_TRINKET=12,INVTYPE_WEAPON=13,INVTYPE_SHIELD=14,INVTYPE_RANGED=15,INVTYPE_CLOAK=16,INVTYPE_2HWEAPON=17,INVTYPE_TABARD=19,INVTYPE_ROBE=20,INVTYPE_WEAPONMAINHAND=21,INVTYPE_WEAPONOFFHAND=22,INVTYPE_HOLDABLE=23,INVTYPE_RANGEDRIGHT=26 }
 local function variantFields(link)
   if not link then return nil,nil end
@@ -308,6 +322,7 @@ local function shownLook(observedAt)
 end
 local function snapshot()
   if not WoWCompanionDB or not UnitGUID("player") then return end
+  captureErrors={}
   prepareQuotes()
   local className = UnitClass("player")
   local raceName, _, raceId = UnitRace("player")
@@ -349,16 +364,17 @@ local function snapshot()
   local version,build=GetBuildInfo()
   local clientBuild=version and build and (tostring(version).."."..tostring(build)) or tostring(build or "unknown")
   local observedAt = timestamp()
-  local weeklyData=weekly()
-  local observedInventory=inventoryObservations(gear,gearCoverage,observedAt,weeklyData.weeklyResetAt)
+  -- Forever has no Great Vault, keystones, or the same bank; these captures fail soft there instead of losing the snapshot
+  local weeklyData=capture("weekly",weekly) or {vault={},lockouts={},runs={}}
+  local observedInventory=capture("inventory",inventoryObservations,gear,gearCoverage,observedAt,weeklyData.weeklyResetAt)
   local collection=ns and ns.CaptureCollectionObservation and read(ns.CaptureCollectionObservation) or nil
   if type(collection)~="table" then collection={collectionCoverage="unknown",collectedAppearanceIds={}} end
   if collection.collectionCoverage~="unknown" then collection.collectionScopeId="addon:"..WoWCompanionDB.sourceProfileId end
   local previous=WoWCompanionDB.characters[guid]
   if collection.collectionCoverage=="unknown" and previous and previous.collectionCoverage~="unknown" then collection={collectionCoverage=previous.collectionCoverage,collectedAppearanceIds=previous.collectedAppearanceIds,collectionScopeId=previous.collectionScopeId,collectionObservedAt=previous.collectionObservedAt} end
   WoWCompanionDB.exportedAt = observedAt
-  captureErrors={}
-  WoWCompanionDB.characters[guid] = { guid=guid, region=regionNames[GetCurrentRegion()] or "unknown", realm=GetRealmName(), name=UnitName("player"), className=className or "Unknown", raceName=raceName or "Unknown", raceId=raceId, level=UnitLevel("player"), specId=specId, specName=specName or "Unknown", observedAt=observedAt, sessionId=session, sequence=sequence, itemLevel=equipped, gear=gear, gearCoverage=gearCoverage, inventoryObservations=observedInventory, progressionResources={currencies=capture("currencies",observedCurrencies),discountCoverage="unknown",observedAt=observedAt}, customizationCoverage="unknown", gameBuild=clientBuild, customization={}, collectionCoverage="unknown", collectedAppearanceIds={}, weekly=weeklyData, mythicPlus=capture("mythicPlus",mythicPlusScore,observedAt), seasonRuns=capture("seasonRuns",seasonRuns), talentLoadout=capture("talentLoadout",talentLoadout), shownLook=capture("shownLook",shownLook,observedAt) }
+  local firstName,surname=nameParts()
+  WoWCompanionDB.characters[guid] = { guid=guid, edition=edition(), surname=surname, region=regionNames[GetCurrentRegion()] or "unknown", realm=GetRealmName(), name=firstName, className=className or "Unknown", raceName=raceName or "Unknown", raceId=raceId, level=UnitLevel("player"), specId=specId, specName=specName or "Unknown", observedAt=observedAt, sessionId=session, sequence=sequence, itemLevel=equipped, gear=gear, gearCoverage=gearCoverage, inventoryObservations=observedInventory, progressionResources={currencies=capture("currencies",observedCurrencies),discountCoverage="unknown",observedAt=observedAt}, customizationCoverage="unknown", gameBuild=clientBuild, customization={}, collectionCoverage="unknown", collectedAppearanceIds={}, weekly=weeklyData, mythicPlus=capture("mythicPlus",mythicPlusScore,observedAt), seasonRuns=capture("seasonRuns",seasonRuns), talentLoadout=capture("talentLoadout",talentLoadout), shownLook=capture("shownLook",shownLook,observedAt) }
   local saved=WoWCompanionDB.characters[guid]
   WoWCompanionDB.captureErrors=next(captureErrors) and captureErrors or nil
   saved.collectionCoverage=collection.collectionCoverage;saved.collectedAppearanceIds=collection.collectedAppearanceIds;saved.collectionScopeId=collection.collectionScopeId;saved.collectionObservedAt=collection.collectionObservedAt
@@ -390,9 +406,8 @@ local function showExport()
   end
   exportFrame:Show();exportFrame.edit:SetText(json(WoWCompanionDB));exportFrame.edit:HighlightText();exportFrame.edit:SetFocus()
 end
-frame:RegisterEvent("ADDON_LOADED");frame:RegisterEvent("PLAYER_LOGIN");frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED");frame:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED");frame:RegisterEvent("PLAYER_LOGOUT");frame:RegisterEvent("ITEM_DATA_LOAD_RESULT");frame:RegisterEvent("WEEKLY_REWARDS_UPDATE");frame:RegisterEvent("UPDATE_INSTANCE_INFO");frame:RegisterEvent("CHALLENGE_MODE_COMPLETED");frame:RegisterEvent("CHALLENGE_MODE_MAPS_UPDATE");frame:RegisterEvent("TRAIT_CONFIG_UPDATED")
-frame:RegisterEvent("BAG_UPDATE_DELAYED");frame:RegisterEvent("BANKFRAME_OPENED");frame:RegisterEvent("BANKFRAME_CLOSED");frame:RegisterEvent("WEEKLY_REWARDS_ITEM_CHANGED")
-frame:RegisterEvent("ITEM_UPGRADE_MASTER_SET_ITEM");frame:RegisterEvent("ITEM_UPGRADE_MASTER_UPDATE")
+-- Registering an event a client lacks raises an error, and WoW: Forever lacks Retail's Vault, keystone, and upgrade events
+for _,event in ipairs({"ADDON_LOADED","PLAYER_LOGIN","PLAYER_EQUIPMENT_CHANGED","PLAYER_SPECIALIZATION_CHANGED","PLAYER_LOGOUT","ITEM_DATA_LOAD_RESULT","WEEKLY_REWARDS_UPDATE","UPDATE_INSTANCE_INFO","CHALLENGE_MODE_COMPLETED","CHALLENGE_MODE_MAPS_UPDATE","TRAIT_CONFIG_UPDATED","BAG_UPDATE_DELAYED","BANKFRAME_OPENED","BANKFRAME_CLOSED","WEEKLY_REWARDS_ITEM_CHANGED","ITEM_UPGRADE_MASTER_SET_ITEM","ITEM_UPGRADE_MASTER_UPDATE"}) do pcall(frame.RegisterEvent,frame,event) end
 -- Switching outfits or transmogrifying changes the shown look; these events are absent on some clients
 for _,event in ipairs({"TRANSMOGRIFY_SUCCESS","TRANSMOGRIFY_UPDATE","TRANSMOG_OUTFITS_CHANGED","VIEWED_TRANSMOG_OUTFIT_CHANGED"}) do pcall(frame.RegisterEvent,frame,event) end
 local pending=false
@@ -401,12 +416,12 @@ frame:SetScript("OnEvent",function(_,event,name)
   if event=="ITEM_UPGRADE_MASTER_SET_ITEM" or event=="ITEM_UPGRADE_MASTER_UPDATE" then captureUpgradeQuote() end
   if event=="ADDON_LOADED" then
     if name~="WoWCompanion" then return end
-    if not WoWCompanionDB or WoWCompanionDB.schemaVersion~=1 then WoWCompanionDB={schemaVersion=1,addonVersion="0.5.2",sourceProfileId="local-"..tostring(GetServerTime()).."-"..tostring(math.random(100000,999999)),exportedAt=timestamp(),characters={}} end
-    WoWCompanionDB.addonVersion="0.5.2"
+    if not WoWCompanionDB or WoWCompanionDB.schemaVersion~=1 then WoWCompanionDB={schemaVersion=1,addonVersion="0.5.3",sourceProfileId="local-"..tostring(GetServerTime()).."-"..tostring(math.random(100000,999999)),exportedAt=timestamp(),characters={}} end
+    WoWCompanionDB.addonVersion="0.5.3"
   elseif event=="PLAYER_LOGIN" then
     -- Ask the server for lockouts, vault, and keystone history so the next snapshot can include them
-    if RequestRaidInfo then RequestRaidInfo() end
-    if C_MythicPlus and C_MythicPlus.RequestMapInfo then C_MythicPlus.RequestMapInfo() end
+    if RequestRaidInfo then pcall(RequestRaidInfo) end
+    if C_MythicPlus and C_MythicPlus.RequestMapInfo then pcall(C_MythicPlus.RequestMapInfo) end
     if not pending then pending=true;C_Timer.After(2,function() pending=false;snapshot() end) end
   elseif event=="PLAYER_LOGOUT" then snapshot()
   elseif not pending then pending=true;C_Timer.After(0.5,function() pending=false;snapshot() end) end

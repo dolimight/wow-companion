@@ -109,7 +109,7 @@ test("registers the designed page with a header, every card, and the compartment
   state.login()
   check(state.registered == state.page and state.pageName == "WOW Companion", "page not registered")
   local all = texts(state)
-  check(all["Version 0.5.2 · 2 characters saved · last snapshot Dolimight, 5 min ago"], "header summary wrong")
+  check(all["Version 0.5.3 · 2 characters saved · last snapshot Dolimight, 5 min ago"], "header summary wrong")
   for _, name in ipairs({ "Companion", "3D previews", "Desktop app", "Troubleshooting", "Auto-summon a favorite pet", "Show previews on hover", "Preview size", "Turn speed", "Copy export", "Save for the app", "Outfit preview", "Print details", "Pet Journal" }) do
     check(all[name], "missing " .. name)
   end

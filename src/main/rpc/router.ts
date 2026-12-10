@@ -202,7 +202,7 @@ export function createRouter(s:RouterServices){return t.router({
   setBlizzardKey:p.input(z.object({clientId:z.string().max(200),clientSecret:z.string().max(200),region:z.enum(blizzardRegions)})).mutation(({input})=>run(()=>s.connections.setBlizzardKey(input))),
   clearBlizzardKey:p.mutation(()=>run(()=>s.connections.clearBlizzardKey())),
   realms:p.input(z.object({region:z.enum(blizzardRegions)})).query(({input})=>run(()=>s.connections.realms(input.region))),
-  addBlizzardCharacter:p.input(z.object({region:z.enum(blizzardRegions),realm:z.string().min(1).max(100),name:z.string().min(1).max(100)})).mutation(({input})=>run(()=>s.connections.addCharacter(input))),
+  addBlizzardCharacter:p.input(z.object({region:z.enum(blizzardRegions),realm:z.string().max(100).default(''),name:z.string().min(1).max(100),surname:z.string().min(1).max(100).nullable().default(null),edition:z.enum(['retail','forever']).default('retail')})).mutation(({input})=>run(()=>s.connections.addCharacter(input))),
   beginBattlenetSignIn:p.mutation(()=>run(()=>s.connections.beginSignIn())),
   completeBattlenetSignIn:p.mutation(()=>run(()=>s.connections.completeSignIn())),
   cancelBattlenetSignIn:p.mutation(()=>s.connections.cancelSignIn()),

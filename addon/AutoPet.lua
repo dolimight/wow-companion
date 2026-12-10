@@ -37,7 +37,7 @@ local function queue()
 end
 
 for _, event in ipairs({ "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "PLAYER_LEAVING_WORLD", "PLAYER_REGEN_ENABLED", "PLAYER_ALIVE", "PLAYER_UNGHOST", "PLAYER_MOUNT_DISPLAY_CHANGED", "UNIT_EXITED_VEHICLE", "PET_BATTLE_CLOSE", "PET_JOURNAL_LIST_UPDATE", "COMPANION_UPDATE" }) do
-  frame:RegisterEvent(event)
+  pcall(frame.RegisterEvent, frame, event)
 end
 frame:SetScript("OnEvent", function(_, event, unit)
   if event == "PLAYER_LEAVING_WORLD" then ready = false; return end

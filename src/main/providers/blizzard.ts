@@ -1,3 +1,4 @@
+import type { Edition } from '../../shared/editions'
 import { z } from 'zod'
 import { gearItemSchema, specializationIdSchema, type ActivityRating, type AppearanceSlot, type CharacterStats, type GearItem, type SeasonDungeon, type SeasonRunsSnapshot } from '../../shared/domain'
 import { weekStart, type WeeklySnapshot } from '../../shared/weekly'
@@ -69,6 +70,20 @@ export async function userInfo(accessToken: string, signal?: AbortSignal) {
   return z.object({ battletag: z.string().optional(), id: z.number().optional() }).parse(await readJson(response))
 }
 
+/** WoW: Forever has its own namespaces, such as profile-forever-us, beside Retail's profile-us */
+export function blizzardNamespace(namespace: 'profile' | 'static' | 'dynamic', region: string, edition: Edition = 'retail') {
+  return edition === 'forever' ? `${namespace}-forever-${region}` : `${namespace}-${region}`
+}
+
+/**
+ * Retail profiles live under a realm; Forever characters have no realm and are addressed by name and surname,
+ * as /profile/wow/character/{name}-{surname}
+ */
+export function characterPath(lookup: { realm: string; name: string; surname?: string | null; edition?: Edition }) {
+  if (lookup.edition === 'forever') return `/profile/wow/character/${encodeURIComponent([lookup.name, lookup.surname].filter(Boolean).join('-').toLocaleLowerCase())}`
+  return `/profile/wow/character/${encodeURIComponent(realmSlug(lookup.realm))}/${encodeURIComponent(lookup.name.toLocaleLowerCase())}`
+}
+
 export function realmSlug(realm: string) {
   return realm.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
@@ -93,11 +108,11 @@ export class BlizzardApi {
     if (!this.appToken || this.appToken.expiresAt - 60_000 < Date.now()) this.appToken = await requestToken(this.credentials, { grant_type: 'client_credentials' }, signal)
     return this.appToken.accessToken
   }
-  async get(path: string, namespace: 'profile' | 'static' | 'dynamic', options: { region?: BlizzardRegion; token?: string; signal?: AbortSignal; what?: string } = {}): Promise<unknown> {
+  async get(path: string, namespace: 'profile' | 'static' | 'dynamic', options: { region?: BlizzardRegion; token?: string; signal?: AbortSignal; what?: string; edition?: Edition } = {}): Promise<unknown> {
     const region = options.region ?? this.credentials.region
     if (!blizzardRegions.includes(region)) throw new BlizzardError('This region is not supported by the Blizzard API')
     const url = new URL(this.host(region) + path)
-    url.searchParams.set('namespace', `${namespace}-${region}`)
+    url.searchParams.set('namespace', blizzardNamespace(namespace, region, options.edition))
     url.searchParams.set('locale', 'en_US')
     const token = options.token ?? await this.token(options.signal)
     const response = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' }, redirect: 'error', signal: options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000) })
@@ -109,7 +124,7 @@ export class BlizzardApi {
 const named = z.object({ id: z.number().int().optional(), name: z.string().optional() }).passthrough()
 const summarySchema = z.object({
   id: z.number().int(), name: z.string(), level: z.number().int().optional(), equipped_item_level: z.number().optional(), last_login_timestamp: z.number().optional(),
-  gender: z.object({ type: z.string() }).optional(), race: named.optional(), character_class: named.optional(), active_spec: named.optional(), realm: z.object({ name: z.string(), slug: z.string() }),
+  gender: z.object({ type: z.string() }).optional(), race: named.optional(), character_class: named.optional(), active_spec: named.optional(), realm: z.object({ name: z.string(), slug: z.string() }).optional(),
 })
 const equipmentSchema = z.object({ equipped_items: z.array(z.object({
   slot: z.object({ type: z.string() }), item: z.object({ id: z.number().int() }), name: z.string().optional(), level: z.object({ value: z.number() }).optional(),
@@ -262,7 +277,8 @@ export function parseBlizzardProfile(input: { summary: unknown; equipment: unkno
   const activeSpec = specs.success ? specs.data.active_specialization : undefined
   const specId = summarySpecId ?? specializationIdSchema.parse(activeSpec?.id ?? null)
   return {
-    characterId: summary.id, name: summary.name, realm: summary.realm.name, realmSlug: summary.realm.slug, region, level: summary.level ?? null, itemLevel: summary.equipped_item_level ?? null,
+    // Forever profiles have no realm; they keep the ruleset-free name 'Forever' so the roster still has a place to show
+    characterId: summary.id, name: summary.name, realm: summary.realm?.name ?? 'Forever', realmSlug: summary.realm?.slug ?? 'forever', region, level: summary.level ?? null, itemLevel: summary.equipped_item_level ?? null,
     className: summary.character_class?.name ?? null, specName: summarySpecId ? summary.active_spec?.name ?? activeSpec?.name ?? null : activeSpec?.name ?? summary.active_spec?.name ?? null, specId, raceName: summary.race?.name ?? null, raceId: summary.race?.id ?? null,
     sex: summary.gender?.type === 'FEMALE' ? 'female' : summary.gender?.type === 'MALE' ? 'male' : null, observedAt, gear, observedTransmog,
     // Season bests are current when fetched, unlike the login time that dates the rest of the profile
@@ -277,11 +293,17 @@ export function parseBlizzardProfile(input: { summary: unknown; equipment: unkno
 }
 
 /** Optional endpoints fail soft: a private keystone or PvP profile leaves those values unknown */
-export async function fetchBlizzardProfile(api: BlizzardApi, lookup: { region: BlizzardRegion; realm: string; name: string }, signal?: AbortSignal): Promise<BlizzardProfile> {
-  const base = `/profile/wow/character/${encodeURIComponent(realmSlug(lookup.realm))}/${encodeURIComponent(lookup.name.toLocaleLowerCase())}`
-  const options = { region: lookup.region, signal }
+export async function fetchBlizzardProfile(api: BlizzardApi, lookup: { region: BlizzardRegion; realm: string; name: string; surname?: string | null; edition?: Edition }, signal?: AbortSignal): Promise<BlizzardProfile> {
+  const base = characterPath(lookup)
+  const edition = lookup.edition ?? 'retail'
+  const options = { region: lookup.region, signal, edition }
   const optional = (path: string) => api.get(base + path, 'profile', options).catch(error => { if (error instanceof BlizzardError && (error.status === 429 || error.status === 401)) throw error; return null })
   const summary = await api.get(base, 'profile', { ...options, what: 'This character' })
+  if (edition === 'forever') {
+    // Forever has no Mythic+, rated PvP, or Adventure Journal expansions, so only the character's own pages are read
+    const [equipment, appearance, media, statistics, specializations, raids] = await Promise.all([optional('/equipment'), optional('/appearance'), optional('/character-media'), optional('/statistics'), optional('/specializations'), optional('/encounters/raids')])
+    return parseBlizzardProfile({ summary, equipment, appearance, media, keystone: null, keystoneSeason: null, keystoneTimers: {}, pvp: [], statistics, specializations, raids, currentExpansionId: null }, lookup.region)
+  }
   const [equipment, appearance, media, keystone, pvpSummary, statistics, specializations, raids] = await Promise.all([optional('/equipment'), optional('/appearance'), optional('/character-media'), optional('/mythic-keystone-profile'), optional('/pvp-summary'), optional('/statistics'), optional('/specializations'), optional('/encounters/raids')])
   const pvpPaths = pvpSummarySchema.safeParse(pvpSummary ?? {}).data?.brackets.map(entry => { try { return new URL(entry.href).pathname } catch { return null } }).filter((path): path is string => !!path && path.startsWith(base + '/pvp-bracket/')).slice(0, 6) ?? []
   const pvp = await Promise.all(pvpPaths.map(path => api.get(path, 'profile', options).catch(() => null)))
@@ -293,12 +315,12 @@ export async function fetchBlizzardProfile(api: BlizzardApi, lookup: { region: B
   return parseBlizzardProfile({ summary, equipment, appearance, media, keystone, keystoneSeason, keystoneTimers, pvp, statistics, specializations, raids, currentExpansionId }, lookup.region)
 }
 
-const accountSchema = z.object({ wow_accounts: z.array(z.object({ characters: z.array(z.object({ id: z.number(), name: z.string(), level: z.number().optional(), realm: z.object({ name: z.string(), slug: z.string() }), playable_class: named.optional(), playable_race: named.optional() })).default([]) })).default([]) })
+const accountSchema = z.object({ wow_accounts: z.array(z.object({ characters: z.array(z.object({ id: z.number(), name: z.string(), level: z.number().optional(), realm: z.object({ name: z.string(), slug: z.string() }).optional(), playable_class: named.optional(), playable_race: named.optional() })).default([]) })).default([]) })
 export type AccountCharacter = { id: number; name: string; realm: string; level: number | null; className: string | null; raceName: string | null }
 
-export async function fetchAccountCharacters(api: BlizzardApi, userToken: string, region: BlizzardRegion, signal?: AbortSignal): Promise<AccountCharacter[]> {
-  const data = accountSchema.parse(await api.get('/profile/user/wow', 'profile', { region, token: userToken, signal, what: 'This account' }))
-  return data.wow_accounts.flatMap(account => account.characters).map(c => ({ id: c.id, name: c.name, realm: c.realm.name, level: c.level ?? null, className: c.playable_class?.name ?? null, raceName: c.playable_race?.name ?? null })).sort((a, b) => (b.level ?? 0) - (a.level ?? 0) || a.name.localeCompare(b.name))
+export async function fetchAccountCharacters(api: BlizzardApi, userToken: string, region: BlizzardRegion, signal?: AbortSignal, edition: Edition = 'retail'): Promise<AccountCharacter[]> {
+  const data = accountSchema.parse(await api.get('/profile/user/wow', 'profile', { region, token: userToken, signal, what: 'This account', edition }))
+  return data.wow_accounts.flatMap(account => account.characters).map(c => ({ id: c.id, name: c.name, realm: c.realm?.name ?? 'Forever', level: c.level ?? null, className: c.playable_class?.name ?? null, raceName: c.playable_race?.name ?? null })).sort((a, b) => (b.level ?? 0) - (a.level ?? 0) || a.name.localeCompare(b.name))
 }
 
 const realmIndexSchema = z.object({ realms: z.array(z.object({ name: z.string(), slug: z.string() })).default([]) })
