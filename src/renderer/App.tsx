@@ -1061,7 +1061,7 @@ function RosterPage() {
   const character =
     active.find((c) => c.id === selectedId) ?? active.find((c) => c.isMain) ?? active[0];
   const columns = useMemo<ColumnDef<Character>[]>(
-    () => [
+    () => ([
       {
         accessorKey: "name",
         header: "Character",
@@ -1131,8 +1131,9 @@ function RosterPage() {
           </Button>
         ),
       },
-    ],
-    [activity],
+    // Forever has no Mythic+ score, raid ranking, or rated PvP, so its roster shows no rating column
+    ] as ColumnDef<Character>[]).filter((column) => edition !== "forever" || column.id !== "rating"),
+    [activity, edition],
   );
   const table = useReactTable({
     data: characters,
@@ -1196,7 +1197,7 @@ function RosterPage() {
         <div className="roster-layout">
           <section>
             <div className="section-controls">
-              <ActivityTabs value={activity} onChange={setActivity} />
+              {edition === "retail" && <ActivityTabs value={activity} onChange={setActivity} />}
               <label className="search-field">
                 <Search />
                 <input
@@ -2172,6 +2173,7 @@ function AddCharacter({
 }) {
   const [name, setName] = useState("");
   const [realm, setRealm] = useState("");
+  const [surname, setSurname] = useState("");
   const [region, setRegion] = useState("us");
   const [className, setClassName] = useState("Unknown");
   const [error, setError] = useState("");
@@ -2185,6 +2187,7 @@ function AddCharacter({
       onOpenChange(false);
       setName("");
       setRealm("");
+      setSurname("");
       setError("");
       notify(`${c.name} added locally`);
       void rememberCharacter(client, c.id);
@@ -2204,13 +2207,10 @@ function AddCharacter({
         onSubmit={(e) => {
           e.preventDefault();
           setError("");
-          add.mutate({
-            name: name.trim(),
-            realm: realm.trim(),
-            region,
-            className,
-            edition,
-          });
+          // Forever characters have a surname instead of a realm
+          add.mutate(edition === "forever"
+            ? { name: name.trim(), surname: surname.trim(), realm: "Forever", region, className, edition }
+            : { name: name.trim(), realm: realm.trim(), region, className, edition });
         }}
       >
         <Field label="Character name">
@@ -2237,15 +2237,27 @@ function AddCharacter({
               ]}
             />
           </Field>
-          <Field label="Realm">
-            <input
-              value={realm}
-              required
-              maxLength={100}
-              onChange={(e) => setRealm(e.target.value)}
-              placeholder="Realm name or slug"
-            />
-          </Field>
+          {edition === "forever" ? (
+            <Field label="Surname">
+              <input
+                value={surname}
+                required
+                maxLength={100}
+                onChange={(e) => setSurname(e.target.value)}
+                placeholder="Character surname"
+              />
+            </Field>
+          ) : (
+            <Field label="Realm">
+              <input
+                value={realm}
+                required
+                maxLength={100}
+                onChange={(e) => setRealm(e.target.value)}
+                placeholder="Realm name or slug"
+              />
+            </Field>
+          )}
         </div>
         <Field label="Class (optional)">
           <AppSelect

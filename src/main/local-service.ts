@@ -26,24 +26,32 @@ import { mkdir } from 'node:fs/promises'
 import type { SecretStore } from './secrets'
 import { createSeasonWatch } from './season-watch'
 import type { Alert } from '../shared/alerts'
+import type { Edition } from '../shared/editions'
 import { realmChanges } from '../shared/realm-alerts'
 import { blizzardRegions, type BlizzardRegion } from './providers/blizzard'
 
 export function matchesToken(actual:unknown,expected:string){if(typeof actual!=='string')return false;const a=Buffer.from(actual),b=Buffer.from(expected);return a.length===b.length&&timingSafeEqual(a,b)}
 export async function startLocalService(options:{db:DatabaseClient;origins:string[];refreshCharacter:(id:string)=>Promise<import('../shared/domain').Character>;gameDataDir:string;gameDataWorker?:URL;progressionWorker?:URL;secrets:SecretStore;addonDir:string;assetsDir:string;autoSync?:boolean;onAlert?:(alert:Alert)=>void;onSettings?:(settings:import('../shared/domain').AppSettings)=>void}){
   const {db}=options;const events=new EventEmitter();const token=randomBytes(32).toString('hex')
-  let status:SyncStatus={lastCheckAt:null,path:null,error:null},watcher:SnapshotWatch|undefined
+  // Each edition reads its own SavedVariables file; Sync status shows the edition being shown
+  const watches=new Map<Edition,{watcher?:SnapshotWatch;status:SyncStatus}>()
+  const watchFor=(edition:Edition)=>{let entry=watches.get(edition);if(!entry){entry={status:{lastCheckAt:null,path:null,error:null}};watches.set(edition,entry)}return entry}
   const watch=createSeasonWatch({db,seenFile:path.join(options.assetsDir,'alerts-seen.json'),deliver:alert=>options.onAlert?.(alert),timelineChanged:characterId=>events.emit('changed',{revision:0,characterId})})
   async function changed(characterId?:string){const revision=await db.call('getRevision');events.emit('changed',{revision,characterId});void watch.observe()}
   // The weekly reset needs no new data, so the vault check also runs on a timer
   const watchTimer=setInterval(()=>void watch.observe(),15*60_000);watchTimer.unref?.()
   async function commit(snapshot:unknown){const report=await db.call('importSnapshot',snapshot);if(report.imported.length)await changed();return report}
   async function importText(text:string){return Effect.runPromise(Effect.tryPromise({try:()=>commit(parseSnapshot(text)),catch:e=>e instanceof Error?e:new Error('Import failed')}))}
-  async function setWatchPath(path:string|null){watcher?.close();watcher=undefined;status={...status,path,error:null};await db.call('setSettings',{addonPath:path});if(path){watcher=watchRoster(path,commit,info=>{status={...status,lastCheckAt:info.checkedAt,error:info.error};events.emit('changed',{revision:0})})}}
+  async function setWatchPath(path:string|null,edition:Edition=gameData.active){
+    const entry=watchFor(edition);entry.watcher?.close();entry.watcher=undefined;entry.status={...entry.status,path,error:null}
+    const saved=await db.call('getSettings');await db.call('setSettings',edition==='retail'?{addonPath:path}:{addonPaths:{...saved.addonPaths,[edition]:path}})
+    if(path){entry.watcher=watchRoster(path,commit,info=>{entry.status={...entry.status,lastCheckAt:info.checkedAt,error:info.error};events.emit('changed',{revision:0})})}
+  }
+  const syncStatus=()=>watchFor(gameData.active).status
   // One game data worker per edition; calls go to the edition the app is showing
   const gameData=new EditionGameData(options.gameDataDir,()=>events.emit('changed',{revision:0}),(directory,onStatus)=>new GameDataClient(directory,onStatus,options.gameDataWorker))
   gameData.select((await db.call('getSettings')).edition)
-  const connections=createConnections({db,gameData,secrets:options.secrets,addonDir:options.addonDir,assetsDir:options.assetsDir,changed,setWatchPath,watchedPath:()=>status.path})
+  const connections=createConnections({db,gameData,secrets:options.secrets,addonDir:options.addonDir,assetsDir:options.assetsDir,changed,setWatchPath,watchedPath:edition=>watchFor(edition??gameData.active).status.path})
   /** Blizzard and Raider.IO refresh independently; either one succeeding is enough */
   async function refreshCharacter(id:string){
     const errors:unknown[]=[];let result:import('../shared/domain').Character|undefined
@@ -83,17 +91,17 @@ export async function startLocalService(options:{db:DatabaseClient;origins:strin
   const ai=createAiService({providers:builtinProviders(),selected:async()=>(await db.call('getSettings')).aiProvider,character:id=>db.call('getCharacter',id),scratchDir:aiDir,talentTree:specId=>gameData.call('talentTree',specId) as Promise<import('../shared/talents').TalentTree|null>})
   // The gear optimizer runs the engine in stages and asks the AI assistant, when one is connected, which sets to test
   const optimizer=createOptimizer({db,simulations,ai,changed,items:ids=>gameData.call('items',ids),topPlayers:async character=>{if(character.edition==='forever'||!character.specId||!character.specName)return null;const region=character.region==='us'||character.region==='eu'?character.region:'world';return insights.topPlayers({specId:character.specId,specName:character.specName,className:character.className,region,uncapped:true})}})
-  const sync=createSync({db,refreshCharacter,discover:()=>connections.discover(!!options.autoSync),checkAddonFile:async()=>{await watcher?.check()},addonFile:()=>status,changed:()=>changed()})
-  const router=createRouter({db,events,changed,importText,syncStatus:()=>status,refreshCharacter,gameData,connections,insights,sync,progression,session,simulations,comparisons,models,ai,optimizer,settingsChanged:async settings=>{options.onSettings?.(settings);if(settings.edition!==gameData.active){await gameData.setEdition(settings.edition);await changed()}}})
+  const sync=createSync({db,refreshCharacter,discover:()=>connections.discover(!!options.autoSync),checkAddonFile:async()=>{await Promise.all([...watches.values()].map(entry=>entry.watcher?.check()))},addonFile:syncStatus,changed:()=>changed()})
+  const router=createRouter({db,events,changed,importText,syncStatus,refreshCharacter,gameData,connections,insights,sync,progression,session,simulations,comparisons,models,ai,optimizer,settingsChanged:async settings=>{options.onSettings?.(settings);if(settings.edition!==gameData.active){await gameData.setEdition(settings.edition);await changed()}}})
   const server=createServer((_req,res)=>{res.writeHead(404,{'X-Content-Type-Options':'nosniff'});res.end()})
   const wss=new WebSocketServer({server,maxPayload:17*1024*1024,verifyClient:({origin},done)=>done(options.origins.includes(origin),403,'Untrusted origin')})
   const handler=applyWSSHandler({wss,router,createContext:async({info})=>({authorized:matchesToken(info.connectionParams?.token,token)}),keepAlive:{enabled:true,pingMs:30000,pongWaitMs:5000}})
   await new Promise<void>((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>resolve())})
   const address=server.address();if(!address||typeof address==='string')throw new Error('Could not start the local service')
-  const settings=await db.call('getSettings');if(settings.addonPath)await setWatchPath(settings.addonPath)
+  const settings=await db.call('getSettings');if(settings.addonPath)await setWatchPath(settings.addonPath,'retail');if(settings.addonPaths.forever)await setWatchPath(settings.addonPaths.forever,'forever')
   // Every launch brings the roster up to date without anyone choosing a file
   void watch.observe()
   void connections.initialize().then(()=>{if(options.autoSync)void sync.run('startup')})
   let closed=false
-  return {connection:{url:'ws://127.0.0.1:'+address.port,token},router,changed,importText,setWatchPath,getSyncStatus:()=>status,gameData,connections,sync,simulations,session,models,ai,async close(){if(closed)return;closed=true;clearInterval(watchTimer);if(realmTimer)clearInterval(realmTimer);watcher?.close();connections.cancelSignIn();await simulations.close();await evaluator.close();await gameData.close();handler.broadcastReconnectNotification();for(const ws of wss.clients)ws.terminate();await new Promise<void>(r=>wss.close(()=>r()));await new Promise<void>(r=>server.close(()=>r()));events.removeAllListeners()}}
+  return {connection:{url:'ws://127.0.0.1:'+address.port,token},router,changed,importText,setWatchPath,getSyncStatus:syncStatus,gameData,connections,sync,simulations,session,models,ai,async close(){if(closed)return;closed=true;clearInterval(watchTimer);if(realmTimer)clearInterval(realmTimer);for(const entry of watches.values())entry.watcher?.close();connections.cancelSignIn();await simulations.close();await evaluator.close();await gameData.close();handler.broadcastReconnectNotification();for(const ws of wss.clients)ws.terminate();await new Promise<void>(r=>wss.close(()=>r()));await new Promise<void>(r=>server.close(()=>r()));events.removeAllListeners()}}
 }

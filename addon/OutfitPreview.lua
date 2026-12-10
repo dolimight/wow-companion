@@ -160,7 +160,7 @@ local function captureCollection()
 end
 ns.CaptureCollectionObservation=captureCollection
 local events=CreateFrame("Frame")
-events:RegisterEvent("TRANSMOG_COLLECTION_UPDATED");events:RegisterEvent("TRANSMOG_COLLECTION_ITEM_UPDATE")
+for _,event in ipairs({"TRANSMOG_COLLECTION_UPDATED","TRANSMOG_COLLECTION_ITEM_UPDATE"}) do pcall(events.RegisterEvent,events,event) end
 events:SetScript("OnEvent",function() collectionCache=nil end)
 
 local window

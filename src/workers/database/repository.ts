@@ -132,7 +132,7 @@ export class DatabaseRepository {
   }
   addCharacter(input: AddCharacterInput): Character {
     const parsed = addCharacterSchema.parse(input)
-    const refs = parsed.sourceRefs.length ? parsed.sourceRefs : [{provider:'manual' as const,edition:'retail' as const,region:parsed.region,realmId:parsed.realm,characterKey:parsed.name}]
+    const refs = parsed.sourceRefs.length ? parsed.sourceRefs : [{provider:'manual' as const,edition:parsed.edition,region:parsed.region,realmId:parsed.realm,characterKey:parsed.surname?`${parsed.name}-${parsed.surname}`:parsed.name}]
     const identity = this.resolveIdentity(refs)
     if (identity.kind === 'review') throw new Error('Conflicting source identities require review')
     if (identity.kind === 'matched') return this.requireCharacter(identity.characterId)
@@ -206,13 +206,14 @@ export class DatabaseRepository {
     const identity=this.resolveIdentity([ref])
     if(identity.kind==='matched')return this.getCharacter(identity.characterId)
     const canonical=(value:string)=>normalize(value).replace(/[^\p{L}\p{N}]/gu,'')
-    return this.listCharacters(true).find(c=>!c.demo&&canonical(c.region)===canonical(ref.region)&&normalize(c.name)===normalize(name)&&(canonical(c.realm)===canonical(ref.realmId)||canonical(c.realm)===canonical(realmName))&&c.sourceRefs.every(existing=>existing.provider!=='blizzard'))??null
+    return this.listCharacters(true).find(c=>!c.demo&&c.edition===ref.edition&&canonical(c.region)===canonical(ref.region)&&normalize(c.name)===normalize(name)&&(ref.edition==='forever'||canonical(c.realm)===canonical(ref.realmId)||canonical(c.realm)===canonical(realmName))&&c.sourceRefs.every(existing=>existing.provider!=='blizzard'))??null
   }
   /** Blizzard reflects the character at last logout; a newer addon gear observation is kept */
   applyBlizzardProfile(id:string,input:BlizzardSnapshot):Character {
     const current=this.requireCharacter(id);const profile=blizzardSnapshotSchema.parse(input)
     const canonical=(value:string)=>normalize(value).replace(/[^\p{L}\p{N}]/gu,'')
-    if(canonical(current.region)!==canonical(profile.region)||canonical(current.realm)!==canonical(profile.realm)||normalize(current.name)!==normalize(profile.name))throw new Error('Blizzard profile does not match this character')
+    const realmMatches=current.edition==='forever'||canonical(current.realm)===canonical(profile.realm)
+    if(canonical(current.region)!==canonical(profile.region)||!realmMatches||normalize(current.name)!==normalize(profile.name))throw new Error('Blizzard profile does not match this character')
     const newer=(at:string|null|undefined)=>!at||!profile.observedAt||Date.parse(profile.observedAt)>=Date.parse(at)
     const updated:Character={...this.withExtras(current,'blizzard',profile),ratings:this.mergeProviderRatings(current,profile.ratings)}
     if(newer(current.observedAt)){
@@ -238,7 +239,7 @@ export class DatabaseRepository {
     if(Object.keys(profile.observedTransmog).length){updated.observedTransmog=profile.observedTransmog;updated.observedTransmogAt=profile.observedAt}
     if(profile.renders)updated.renders=profile.renders
     if(profile.collectedAppearanceIds){updated.collectedAppearanceIds=profile.collectedAppearanceIds;updated.collectionScopeId='battlenet-account';updated.collectionCoverage='partial'}
-    const ref:ProviderRef={provider:'blizzard',edition:'retail',region:profile.region,realmId:profile.realmSlug,characterKey:String(profile.characterId)}
+    const ref:ProviderRef={provider:'blizzard',edition:current.edition,region:profile.region,realmId:profile.realmSlug,characterKey:String(profile.characterId)}
     if(!current.sourceRefs.some(existing=>refKey(existing)===refKey(ref)))updated.sourceRefs=[...current.sourceRefs,ref]
     if(JSON.stringify(updated)===JSON.stringify(current))return current
     this.sqlite.transaction(()=>{this.putCharacter(updated);this.bump()})();return updated
@@ -323,7 +324,7 @@ export class DatabaseRepository {
         if (!result.success) { report.errors.push({recordKey,reason:'Invalid character record'});continue }
         const record = result.data
         if (recordKey !== record.guid) { report.errors.push({recordKey,reason:'Record key does not match character GUID'});continue }
-        const ref: ProviderRef = {provider:'addon',edition:'retail',region:record.region,realmId:record.realm,characterKey:record.guid}
+        const ref: ProviderRef = {provider:'addon',edition:record.edition,region:record.region,realmId:record.realm,characterKey:record.guid}
         if (this.removedRefs().has(refKey(ref))) continue
         const identity = this.resolveIdentity([ref])
         if (identity.kind === 'review') { report.errors.push({recordKey,reason:'Conflicting identities require review'});continue }
@@ -338,7 +339,7 @@ export class DatabaseRepository {
         if (staleSequence || staleTime) { report.errors.push({recordKey,reason:'Stale or conflicting observation preserved the current snapshot'});continue }
         // Join only one unambiguous public/manual identity, after checking the original GUID's history
         const canon = (value: string) => normalize(value).replace(/[^\p{L}\p{N}]/gu, '')
-        const twins = this.listCharacters(true).filter(c => !c.demo && c.id !== previous?.id && !c.sourceRefs.some(existing => existing.provider === 'addon') && canon(c.region) === canon(record.region) && canon(c.realm) === canon(record.realm) && normalize(c.name) === normalize(record.name))
+        const twins = this.listCharacters(true).filter(c => !c.demo && c.id !== previous?.id && c.edition === record.edition && !c.sourceRefs.some(existing => existing.provider === 'addon') && canon(c.region) === canon(record.region) && canon(c.realm) === canon(record.realm) && normalize(c.name) === normalize(record.name))
         if (twins.length > 1) { report.errors.push({recordKey,reason:'Multiple matching characters require identity review'});continue }
         const twin = twins[0]
         if (twin && previous) {
@@ -400,7 +401,7 @@ export class DatabaseRepository {
         const preserveGear = !record.gear.length && previous && (previous.gear.length > 0 || (!record.itemLevel && (previous.itemLevel ?? 0) > 0))
         const gear = preserveGear && previous ? {gear:previous.gear,itemLevel:previous.itemLevel,gearCoverage:previous.gearCoverage,gearSource:previous.gearSource,gearSourceUrl:previous.gearSourceUrl,gearObservedAt:previous.gearObservedAt} : !record.gear.length ? {gearCoverage:'unknown',itemLevel:record.itemLevel||null,gearSource:record.itemLevel?'addon':null,gearSourceUrl:null,gearObservedAt:record.itemLevel?record.observedAt:null} : {gearSource:'addon',gearSourceUrl:null,gearObservedAt:record.observedAt}
         const inventoryObservations=mergeInventoryObservations(previous?.inventoryObservations,record.inventoryObservations)
-        const character = characterSchema.parse({...fields,...unobserved,...gear,weekly,seasonRuns,talents,inventoryObservations,id:previous?.id ?? randomUUID(),edition:'retail',importedAt:new Date().toISOString(),sourceRefs:[...(previous?.sourceRefs ?? []).filter(r => r.provider !== 'addon'),ref],archived:previous?.archived ?? false,favorite:previous?.favorite ?? false,isMain:previous?.isMain ?? false,targetItemLevel:previous?.targetItemLevel ?? null,maxItemLevel:null,ratings:this.mergeRatings(previous?.ratings ?? {mythicPlus:null,raiding:null,pvp:null},{mythicPlus:addonMythicPlus(record,previous?.ratings.mythicPlus ?? null)}),demo:false})
+        const character = characterSchema.parse({...fields,...unobserved,...gear,weekly,seasonRuns,talents,inventoryObservations,id:previous?.id ?? randomUUID(),edition:record.edition,surname:record.surname??previous?.surname??null,importedAt:new Date().toISOString(),sourceRefs:[...(previous?.sourceRefs ?? []).filter(r => r.provider !== 'addon'),ref],archived:previous?.archived ?? false,favorite:previous?.favorite ?? false,isMain:previous?.isMain ?? false,targetItemLevel:previous?.targetItemLevel ?? null,maxItemLevel:null,ratings:this.mergeRatings(previous?.ratings ?? {mythicPlus:null,raiding:null,pvp:null},{mythicPlus:addonMythicPlus(record,previous?.ratings.mythicPlus ?? null)}),demo:false})
         character.gear=retainUpgradeQuotes(character.gear,[...(previous?.gear??[]),...(previous?.inventoryObservations?.flatMap(value=>value.items)??[])])
         this.putCharacter(character)
         this.db.insert(schema.observationsTable).values({key,characterId:character.id,sessionId:record.sessionId,sequence:record.sequence,observedAt:record.observedAt,digest}).onConflictDoUpdate({target:schema.observationsTable.key,set:{characterId:character.id,sessionId:record.sessionId,sequence:record.sequence,observedAt:record.observedAt,digest}}).run()
