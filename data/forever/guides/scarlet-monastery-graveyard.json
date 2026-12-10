@@ -1,0 +1,159 @@
+{
+  "instance": "Scarlet Monastery: Graveyard",
+  "map": "Scarlet Monastery",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/scarlet-monastery-graveyard",
+    "updated": "2026-11-15"
+  },
+  "level": {
+    "min": 30,
+    "max": 38
+  },
+  "players": null,
+  "summary": "Scarlet Monastery: Graveyard is a pretty short and simple dungeon with two guaranteed bosses and three rare bosses that can appear",
+  "bosses": [
+    {
+      "name": "Interrogator Vishas",
+      "overview": "Vishas comes with an add, either a Scarlet Torturer or a Scarlet Scryer, which should be burned down first. The fight sits close to other packs that can be deadly if pulled",
+      "abilities": [
+        {
+          "name": "Immolate",
+          "text": "Instant damage over time on the primary target"
+        }
+      ],
+      "positioning": [
+        "Clear the nearby packs before the fight or be very careful with positioning"
+      ],
+      "tank": [
+        "Keep the tank topped up and holding aggro so the DoT does not land on anyone else"
+      ],
+      "healer": [
+        "Keep the tank topped up through Immolate"
+      ],
+      "damage": [
+        "Burn the add down before it causes problems"
+      ]
+    },
+    {
+      "name": "Bloodmage Thalnos",
+      "overview": "The final boss of Graveyard, a caster that uses three main spells",
+      "abilities": [
+        {
+          "name": "Shadow Bolt",
+          "text": "Flat shadow damage cast on the main target, interruptible"
+        },
+        {
+          "name": "Flame Spike",
+          "text": "AoE fire damage plus a DoT on those hit"
+        },
+        {
+          "name": "Fire Nova",
+          "text": "Pulsing AoE fire damage to enemies near the boss"
+        }
+      ],
+      "positioning": [
+        "Ranged DPS and healers stay as far from the boss as possible during Fire Nova"
+      ],
+      "everyone": [
+        "Step out of Flame Spike"
+      ],
+      "tank": [
+        "Keep the tank alive through Shadow Bolt"
+      ],
+      "healer": [
+        "Keep anyone hit by Flame Spike alive"
+      ],
+      "damage": [
+        "Interrupt Shadow Bolt"
+      ]
+    },
+    {
+      "name": "Azshir the Sleepless",
+      "rare": true,
+      "overview": "A fairly dangerous rare boss with three main casts and a fear mechanic, so it needs open space to fight in",
+      "abilities": [
+        {
+          "name": "Terrify",
+          "text": "Makes the target run away in fear for 4 seconds"
+        },
+        {
+          "name": "Call of the Grave",
+          "text": "Curse that deals damage 1 minute after it is applied, even after Azshir dies"
+        },
+        {
+          "name": "Soul Siphon",
+          "text": "Drains health from the primary target and nearest enemy, healing Azshir for the damage"
+        }
+      ],
+      "positioning": [
+        "Fight in open space without many nearby enemies because of the fear",
+        "Ranged stand near the boss so Terrify causes no issues",
+        "Next-tankiest player stands on the tank to avoid squishy classes taking Soul Siphon damage"
+      ],
+      "healer": [
+        "Remove Call of the Grave from its target or keep the target topped up"
+      ]
+    },
+    {
+      "name": "Fallen Champion",
+      "rare": true,
+      "overview": "A simple rare boss whose only main ability is Cleave",
+      "abilities": [
+        {
+          "name": "Cleave",
+          "text": "Hits the primary target and the nearest party member within melee range"
+        }
+      ],
+      "positioning": [
+        "Tank stands on the opposite side of the boss from melee DPS"
+      ],
+      "everyone": [
+        "Stay as far from the tank as possible so Cleave does not hit you"
+      ]
+    },
+    {
+      "name": "Ironspine",
+      "rare": true,
+      "overview": "Another fairly simple rare boss with two primary abilities, Curse of Weakness and Poison Cloud",
+      "abilities": [
+        {
+          "name": "Curse of Weakness",
+          "text": "Reduces the physical damage of affected targets while it is up, and is a curse"
+        },
+        {
+          "name": "Poison Cloud",
+          "text": "High ticking damage every 5 seconds to anyone close to the boss"
+        }
+      ],
+      "positioning": [
+        "Ranged DPS and healers stay as far from the boss as possible to avoid Poison Cloud"
+      ],
+      "tank": [
+        "Tanks and melee are healed through Poison Cloud"
+      ],
+      "healer": [
+        "Heal tanks and melee through Poison Cloud"
+      ],
+      "damage": [
+        "Dispel Curse of Weakness from physical DPS",
+        "Ignore Curse of Weakness on anyone who does not care about physical damage"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Scarlet Scryer",
+      "note": "Sleep puts a party member to sleep for 20 seconds, dispellable, so burn it before 1-2 casts. Kick or LoS Shadow Bolt"
+    },
+    {
+      "name": "Anguished Dead",
+      "note": "Veil of Shadow applies 75% healing reduction to its main target. Interruptible and curse-dispellable, keep it off the tank"
+    },
+    {
+      "name": "Haunting Phantasm",
+      "note": "Can summon an extra Illusionary Phantasm that melees and dies in one hit, so tag them fast"
+    }
+  ]
+}

@@ -61,7 +61,7 @@ export function EnhancementSelect({ kind, slot, value, onChange, onCommit, socke
     return <div className="field enhancement-field">
       <label htmlFor={id}><LabelIcon size={14} aria-hidden="true" />Enchant</label>
       <EnhancementPicker id={id} kind="enchant" slot={slot} label="Enchant" value={value} disabled={noEnchant} runeforging={runeforging} placeholder={noEnchant ? "Can't be enchanted" : 'Search enchants'} onChange={onChange} onCommit={onCommit} />
-      {enchantable === false && <small>This season has no enchant for this slot</small>}
+      {enchantable === false && <small>No enchant fits this slot</small>}
     </div>
   }
   // Each socket gets its own picker; planned gems keep their order and the value stays a comma-separated list

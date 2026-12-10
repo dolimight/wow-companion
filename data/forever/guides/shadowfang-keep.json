@@ -1,0 +1,221 @@
+{
+  "instance": "Shadowfang Keep",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/shadowfang-keep",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 20,
+    "max": 30
+  },
+  "players": null,
+  "summary": "Dungeon in Silverpine Forest with eight bosses, ending with Archmage Arugal as the guardian of the keep",
+  "bosses": [
+    {
+      "name": "Rethilgore",
+      "overview": "Easy tank and spank boss with a few adds around him",
+      "abilities": [
+        {
+          "name": "Soul Drain",
+          "text": "Stuns the target and drains health over time"
+        }
+      ],
+      "damage": [
+        "Take down the adds, then the boss, and use stuns if possible"
+      ]
+    },
+    {
+      "name": "Razorclaw the Butcher",
+      "overview": "Boss with one ability that drains player resource, accompanied by a few minor adds",
+      "abilities": [
+        {
+          "name": "Butcher Drain",
+          "text": "Drains player resource"
+        }
+      ],
+      "damage": [
+        "Take down the adds, then the boss"
+      ]
+    },
+    {
+      "name": "Baron Silverlaine",
+      "overview": "Third boss who gives a slight challenge, and whose tank debuff can be fatal with too many adds",
+      "abilities": [
+        {
+          "name": "Veil of Shadow",
+          "text": "Applied to the tank, reducing healing done by 75% for 15 seconds"
+        }
+      ],
+      "positioning": [
+        "Pulling with the Veil of Shadow debuff is noticeable, so avoid pulling with many adds"
+      ],
+      "healer": [
+        "Anyone who can heal should help heal the tank when Veil of Shadow goes out"
+      ],
+      "damage": [
+        "Be ready to use stuns when the tank has the debuff"
+      ]
+    },
+    {
+      "name": "Commander Springvale",
+      "overview": "Paladin boss accompanied by one Haunted Servitor and one Wailing Guardsman",
+      "abilities": [
+        {
+          "name": "Hammer of Justice",
+          "text": "Stuns his targets"
+        },
+        {
+          "name": "Holy Light",
+          "text": "Heals himself or allies"
+        },
+        {
+          "name": "Divine Shield",
+          "text": "Full immunity for 10 seconds"
+        }
+      ],
+      "damage": [
+        "Take down the Wailing Guardsman first to prevent AoE silences"
+      ]
+    },
+    {
+      "name": "Odo the Blindwatcher",
+      "overview": "Boss accompanied by two Vile Bats, and the fight gets deadlier the longer it lasts",
+      "abilities": [
+        {
+          "name": "Howling Rage",
+          "text": "Increases damage and size over time"
+        },
+        {
+          "name": "Vile Bats",
+          "text": "Cleave and can disarm players"
+        }
+      ],
+      "positioning": [
+        "Tank needs to face all adds away from the rest of the party"
+      ],
+      "tank": [
+        "Face all adds away from the rest of the party",
+        "Bats can disarm the tank, so watch threat"
+      ],
+      "damage": [
+        "Take down the bats first, then the boss"
+      ]
+    },
+    {
+      "name": "Deathsworn Captain",
+      "rare": true,
+      "overview": "Rare spawn found in the area after Odo the Blindwatcher, with two abilities",
+      "abilities": [
+        {
+          "name": "Cleave",
+          "text": "Hits multiple targets"
+        },
+        {
+          "name": "Hamstring",
+          "text": "Slows the target"
+        }
+      ],
+      "positioning": [
+        "Be careful not to pull him with trash"
+      ]
+    },
+    {
+      "name": "Fenrus the Devourer",
+      "overview": "Boss with one poison ability, otherwise a hard auto attack that goes down quickly",
+      "abilities": [
+        {
+          "name": "Toxic Saliva",
+          "text": "Poison that deals damage over time, which can be cleansed"
+        }
+      ],
+      "everyone": [
+        "Cleanse Toxic Saliva when you can"
+      ]
+    },
+    {
+      "name": "Wolf Master Nandos",
+      "overview": "Guards Archmage Arugal's chambers, guarded by four wolf mobs that aggro him when killed",
+      "abilities": [
+        {
+          "name": "Call Bleak Worg",
+          "text": "Summons an add"
+        },
+        {
+          "name": "Call Lupine Horror",
+          "text": "Summons an add"
+        }
+      ],
+      "positioning": [
+        "Killing the four wolves aggros the boss"
+      ],
+      "damage": [
+        "Take down summoned adds once they appear, then the boss"
+      ]
+    },
+    {
+      "name": "Archmage Arugal",
+      "overview": "Final boss and guardian of Shadowfang Keep, who uses harsh bolts and mind control on players",
+      "abilities": [
+        {
+          "name": "Void Bolt",
+          "text": "Harsh damage on the tank"
+        },
+        {
+          "name": "Arugal's Curse",
+          "text": "Takes full control of a player for 10 seconds"
+        },
+        {
+          "name": "Shadow Port",
+          "text": "Teleports to random parts of the room"
+        },
+        {
+          "name": "Thundershock",
+          "text": "AoE damage"
+        }
+      ],
+      "positioning": [
+        "Tank can use parts of the room out of line of sight before Void Bolt casts go out"
+      ],
+      "tank": [
+        "Use line of sight during Void Bolt casts",
+        "Taunt players hit by Arugal's Curse to redirect their damage"
+      ],
+      "damage": [
+        "Crowd control the player under Arugal's Curse to stop their damage",
+        "Take this boss down"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Shadowfang Moonwalker",
+      "note": "Anti-Magic Shield makes it fully immune to magic damage for 10 seconds"
+    },
+    {
+      "name": "Fel Steed",
+      "note": "Fel Stomp stuns targets around it for 3 seconds and increases physical damage taken"
+    },
+    {
+      "name": "Haunted Servitor",
+      "note": "Haunting Spirits curses players and periodically summons ghosts to attack the target"
+    },
+    {
+      "name": "Wailing Guardsman",
+      "note": "Screams of the Past silences everyone in melee range for 5 seconds, cast repeatedly"
+    },
+    {
+      "name": "Tormented Officers",
+      "note": "Forsaken Skills reduces a random skill by 100 for 5 minutes"
+    },
+    {
+      "name": "Lupine Horror",
+      "note": "Summons Lupine Delusions, so kill it first and fast"
+    },
+    {
+      "name": "Son of Arugal",
+      "note": "Arugal's Gift deals Shadow damage every minute for 5 minutes"
+    }
+  ]
+}

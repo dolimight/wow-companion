@@ -1,0 +1,400 @@
+{
+  "instance": "The Barrow Deeps",
+  "kind": "raid",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/raids",
+    "updated": "2026-12-10"
+  },
+  "sources": [
+    "https://www.method.gg/wow-forever/raids",
+    "https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl",
+    "https://www.warcrafttavern.com/forever/guides/barrow-deeps/",
+    "https://foreverspec.com/raids/",
+    "https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/",
+    "https://forg.gg/en/forever/raids/barrow-deeps/elder-tangleclaw",
+    "https://forg.gg/en/forever/raids/barrow-deeps/khalith-the-dreadspinner",
+    "https://forg.gg/en/forever/raids/barrow-deeps/well-of-sorrow",
+    "https://forg.gg/en/forever/raids/barrow-deeps/amethrax",
+    "https://umbralmarket.com/forever/guides/barrow-deeps/dellynar-songwood",
+    "https://umbralmarket.com/forever/guides/barrow-deeps/ravus-and-darlissa",
+    "https://umbralmarket.com/forever/guides/barrow-deeps/sonya-darkhallow"
+  ],
+  "level": {
+    "min": 60,
+    "max": 60
+  },
+  "players": 10,
+  "summary": "Eight-boss 10-player raid under Mount Hyjal where the last three bosses need the Brooch of the Wardens and Watchers reputation",
+  "bosses": [
+    {
+      "name": "Chillhowl",
+      "overview": "A one-phase single-target fight that lasts 3-5 minutes with 2 tanks, 2 healers, and 6 DPS",
+      "abilities": [
+        {
+          "name": "Rime Slam",
+          "text": "Heavy tank hit that stacks Bitter Cold, raising damage taken by 2 percent per stack"
+        },
+        {
+          "name": "Furious Smash",
+          "text": "Heavy damage within 20 yards after Frigid Squall, leaving a damaging ice puddle"
+        },
+        {
+          "name": "Frigid Squall and Blizzard",
+          "text": "Pulls players in for 10 seconds with Blizzard damage over time"
+        },
+        {
+          "name": "Snowlder Toss",
+          "text": "Targets a player with a snowball that knocks back anyone within 5 yards"
+        },
+        {
+          "name": "Stalagmite Upheaval",
+          "text": "Underground stalagmites erupt under random players and hit anyone within 5 yards"
+        }
+      ],
+      "positioning": [
+        "Tank the boss on the edge of the room to keep ice puddles out of the center",
+        "Snowlder Toss target moves 5+ yards away before the snowball lands",
+        "Ranged need room to spread while staying in range of the boss"
+      ],
+      "everyone": [
+        "Spread at least 5 yards from other players at all times",
+        "Be more than 20 yards from the boss when Frigid Squall and Blizzard end",
+        "Keep DPS up during the Frigid Squall and Blizzard combo while staying out of Furious Smash"
+      ],
+      "tank": [
+        "Swap tanks so Bitter Cold stacks stay roughly even between the two tanks",
+        "Save defensives for Rime Slam once stacks are high",
+        "Taunt swap if the other tank takes dangerous Rime Slam damage"
+      ],
+      "healer": [
+        "Spot heal the Rime Slam target heavily after each hit",
+        "Use the Frigid Squall and Blizzard window for raid-wide healing and top-ups",
+        "Keep the raid topped up because low health players die easily to Stalagmite Upheaval"
+      ],
+      "damage": [
+        "Ranged can leave the Blizzard area but will be out of range, losing DPS",
+        "Melee must be 20+ yards from the boss at the end of the Frigid Squall and Blizzard combo",
+        "Kill the boss before Bitter Cold stacks or frozen puddles fill the room"
+      ]
+    },
+    {
+      "name": "Elder Tangleclaw",
+      "source": {
+        "name": "ForG",
+        "url": "https://forg.gg/en/forever/raids/barrow-deeps/elder-tangleclaw",
+        "updated": "2026-12-10"
+      },
+      "overview": "A totem fight with two of four elemental totems up at a time. All four appear at once around 30% health",
+      "abilities": [
+        {
+          "name": "Wind Totem",
+          "text": "Each boss hit increases his attack speed"
+        },
+        {
+          "name": "Water Totem",
+          "text": "Traps a random player in a Crushing Waters bubble that stops them acting"
+        },
+        {
+          "name": "Earth Totem",
+          "text": "Adds keep spawning until the totem breaks"
+        },
+        {
+          "name": "Fire Totem",
+          "text": "Raid damage grows the longer it lives"
+        },
+        {
+          "name": "Chain Lightning",
+          "text": "Jumps between players standing close together"
+        }
+      ],
+      "positioning": [
+        "Form a circle around the boss with players about 5 yards apart",
+        "Healers stand on the circle so everyone is in range and the tank can reach them"
+      ],
+      "everyone": [
+        "Switch to totems immediately and kill them one at a time",
+        "Kill the Fire totem first, then Wind, Water, and Earth, or the raid leader's order",
+        "Break Crushing Waters bubbles to free trapped players, including healers and tanks",
+        "Save defensives and potions for all four totems at about 30%"
+      ],
+      "tank": [
+        "One tank is enough with no taunt swap",
+        "Use a defensive while the Wind Totem is up",
+        "Pick up Earth Totem adds, including any on a healer"
+      ],
+      "healer": [
+        "Watch Fire Totem uptime, since longer uptime means harder damage"
+      ],
+      "damage": [
+        "Melee switch to totems the moment they spawn",
+        "Ranged spread 5 yards apart for Chain Lightning but stay in heal range near totems"
+      ]
+    },
+    {
+      "name": "Khalith the Dreadspinner",
+      "source": {
+        "name": "ForG",
+        "url": "https://forg.gg/en/forever/raids/barrow-deeps/khalith-the-dreadspinner",
+        "updated": "2026-12-10"
+      },
+      "overview": "A spider pair: untankable Khalith chases players while the tank holds the big spider, Broodweaver Arrax",
+      "abilities": [
+        {
+          "name": "Fixate",
+          "text": "Khalith chases one player for about 18 seconds and cocoons them if caught"
+        },
+        {
+          "name": "Dreadful Pierce",
+          "text": "The big spider casts a heavy tank strike every 15 to 17 seconds"
+        },
+        {
+          "name": "White web patches",
+          "text": "Slow anyone standing in them"
+        },
+        {
+          "name": "Enrage",
+          "text": "If one spider dies first, the other enrages and Khalith can no longer be slowed"
+        }
+      ],
+      "positioning": [
+        "The big spider stays in the middle and Khalith circles around it",
+        "Melee hit between the two spiders so both take damage",
+        "Ranged spread outside the circle around the big spider"
+      ],
+      "everyone": [
+        "Cleave both spiders so they die together",
+        "Keep a movement slow on Khalith all fight",
+        "Run circles around the big spider when fixated",
+        "Break cocoons to free caught players",
+        "Keep web patches off your running path"
+      ],
+      "tank": [
+        "Take only Broodweaver Arrax and keep it in the middle",
+        "Use a defensive on each Dreadful Pierce"
+      ],
+      "healer": [
+        "Pre-shield and pre-heal the tank for Dreadful Pierce",
+        "Bring raid poison cleanses and a poison cleansing totem"
+      ],
+      "damage": [
+        "Ranged run along the circle when fixated"
+      ]
+    },
+    {
+      "name": "Well of Sorrow",
+      "source": {
+        "name": "ForG",
+        "url": "https://forg.gg/en/forever/raids/barrow-deeps/well-of-sorrow",
+        "updated": "2026-12-10"
+      },
+      "overview": "A stack-management fight with a roughly 4 minute enrage. Clear Power Overwhelming stacks in green pools left by Corrupted Tear adds",
+      "abilities": [
+        {
+          "name": "Power Overwhelming",
+          "text": "Applied to 3 players for big damage and haste; each stack strengthens a pulse hitting nearby allies"
+        },
+        {
+          "name": "Corrupted Tear",
+          "text": "Three adds that sometimes run at healers and leave a green pool where they die"
+        }
+      ],
+      "positioning": [
+        "Boss tank holds the boss at its 9 o'clock; the boss never leaves the well",
+        "Melee spread around the boss without overlapping",
+        "Green pools sit below the boss, then a gap, then casters",
+        "Ranged stand behind the pools about 5 yards apart"
+      ],
+      "everyone": [
+        "Clear stacks by stepping onto a green pool, then return to your spot",
+        "Avoid standing next to high-stack players",
+        "Below 30% stop clearing and use cooldowns"
+      ],
+      "tank": [
+        "Use two tanks, one for the boss and one for adds",
+        "Add tank kills Corrupted Tears between melee and casters, spacing their pools",
+        "Drop one pool next to the boss tank for when its stacks get high"
+      ],
+      "healer": [
+        "Healers with Power Overwhelming spend no resource, so heal generously",
+        "Call out Corrupted Tears running at healers"
+      ],
+      "damage": [
+        "Enter a pool only to clear stacks",
+        "Damage is tight against the roughly 4 minute enrage"
+      ]
+    },
+    {
+      "name": "Amethrax",
+      "source": {
+        "name": "ForG",
+        "url": "https://forg.gg/en/forever/raids/barrow-deeps/amethrax",
+        "updated": "2026-12-10"
+      },
+      "overview": "A repeating cycle of Geode Pulse twice, Amethyst Expulsion, then Crystal Breaker three times, moving the boss along the wall",
+      "abilities": [
+        {
+          "name": "Geode Pulse",
+          "text": "Circles form around purple gems across the room and burst, cast twice in a row"
+        },
+        {
+          "name": "Amethyst Expulsion",
+          "text": "A large crystal erupts at the boss and damages nearby players"
+        },
+        {
+          "name": "Crystal Breaker",
+          "text": "Frontal tank hit that throws the tank far away, cast three times in a row"
+        }
+      ],
+      "positioning": [
+        "Tanks keep their backs to a wall",
+        "Everyone else stands behind the boss toward the room's center",
+        "Number spots along the wall and rotate in one agreed direction"
+      ],
+      "everyone": [
+        "Move one spot in the agreed direction when a crystal rises",
+        "Avoid standing near purple gems"
+      ],
+      "tank": [
+        "Swap on Crystal Breaker, with one tank taking the first and third hits",
+        "The tank taking two hits uses a defensive on the second",
+        "Only the tank being hit stands in front",
+        "Drag the boss one spot along the wall when a crystal rises"
+      ],
+      "healer": [
+        "Top up the raid between Geode Pulses",
+        "Pre-heal the tank taking Crystal Breaker"
+      ],
+      "damage": [
+        "Melee attack from behind and stay out of the front",
+        "Ranged stack behind the boss and move together one spot"
+      ]
+    },
+    {
+      "name": "Del'lynar Songwood",
+      "source": {
+        "name": "Umbral Market",
+        "url": "https://umbralmarket.com/forever/guides/barrow-deeps/dellynar-songwood",
+        "updated": "2026-12-10"
+      },
+      "overview": "Tactics are not known yet. These Arcane spells come from the game files and their fight use is unconfirmed",
+      "abilities": [
+        {
+          "name": "Runic Tempest",
+          "text": "A rune on one player deals 20 Arcane to players within 5 yards for 12 seconds"
+        },
+        {
+          "name": "Arcane Orb",
+          "text": "4 charges hit the raid once per remaining charge and apply Arcane Vulnerability"
+        },
+        {
+          "name": "Astral Presence",
+          "text": "His Arcane Images are immune to damage"
+        },
+        {
+          "name": "Inexorable Advance",
+          "text": "He teleports across the room, blasting within 10 yards of himself and every image"
+        },
+        {
+          "name": "Overflowing Mana",
+          "text": "20 Arcane every 0.5 seconds for 6 seconds, leaving arcane essence pools"
+        },
+        {
+          "name": "Time Stop",
+          "text": "Stuns the whole raid for 12 seconds"
+        },
+        {
+          "name": "Open Portal",
+          "text": "5 second cast that opens a portal to parts unknown"
+        }
+      ],
+      "positioning": [
+        "Keep 10 yards from him and all images during Inexorable Advance",
+        "Step away from others while carrying Runic Tempest"
+      ],
+      "everyone": [
+        "Take turns standing in the Arcane Orb's path to lower the blast",
+        "Leave Overflowing Mana pools at once"
+      ],
+      "damage": [
+        "Do not attack Arcane Images"
+      ]
+    },
+    {
+      "name": "Ravus and Darlissa",
+      "source": {
+        "name": "Umbral Market",
+        "url": "https://umbralmarket.com/forever/guides/barrow-deeps/ravus-and-darlissa",
+        "updated": "2026-12-10"
+      },
+      "overview": "Tactics are not known yet. Game files show two bosses sharing health and charming players, with enrage at seven charmed",
+      "abilities": [
+        {
+          "name": "Eternal Bondage",
+          "text": "Both bosses share one health pool, so damage to either counts for both"
+        },
+        {
+          "name": "Primal Attraction",
+          "text": "Pulls players toward their soulmate within 40 yards"
+        },
+        {
+          "name": "Ravus Reverer, Darlissa Devotee",
+          "text": "Players charmed by Ravus or Darlissa become a reverer or devotee"
+        },
+        {
+          "name": "Subjects",
+          "text": "Each boss grows stronger with every charmed player and enrages at seven"
+        },
+        {
+          "name": "Love Crazed",
+          "text": "Gives 50% attack speed and 300 Physical damage to a player who reaches a boss"
+        }
+      ],
+      "everyone": [
+        "Keep players from reaching the bosses"
+      ]
+    },
+    {
+      "name": "Sonya Darkhallow",
+      "source": {
+        "name": "Umbral Market",
+        "url": "https://umbralmarket.com/forever/guides/barrow-deeps/sonya-darkhallow",
+        "updated": "2026-12-10"
+      },
+      "overview": "Tactics are not known yet. Her game-file spells are knives, shadows, and knockbacks",
+      "abilities": [
+        {
+          "name": "Fan of Knives",
+          "text": "Physical damage to everyone around her, then a bleed every 3 seconds for 15 seconds"
+        },
+        {
+          "name": "Enveloping Shadows",
+          "text": "Raid-wide Shadow damage and a knife ambush at one player's spot"
+        },
+        {
+          "name": "Shadowstep",
+          "text": "She appears next to a player and sends a shadow wave at them"
+        },
+        {
+          "name": "Shadow Wave",
+          "text": "Shadow damage within 30 yards that knocks players back"
+        },
+        {
+          "name": "Shadow Barrage",
+          "text": "Shadow damage with a knockback that leaves a shadow pool"
+        },
+        {
+          "name": "Shadow Pool",
+          "text": "Deals Shadow damage every second to anyone inside"
+        }
+      ],
+      "positioning": [
+        "Move off the spot targeted by Enveloping Shadows",
+        "Do not stand in shadow pools"
+      ],
+      "everyone": [
+        "Expect knockbacks from Shadow Wave and Shadow Barrage"
+      ]
+    }
+  ]
+}

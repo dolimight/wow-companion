@@ -67,6 +67,16 @@ function statBlock(row: Row) {
 const bondingNames: Record<number, string> = { 1: 'Binds when picked up', 2: 'Binds when equipped', 3: 'Binds when used', 4: 'Quest item', 7: 'Binds to Warband', 8: 'Binds to Warband until equipped', 9: 'Binds to Warband until equipped' }
 /** Item enhancement subclasses by paper-doll slot, used to list enchants */
 const enchantSubclasses: Partial<Record<AppearanceSlot, number[]>> = { head: [0], neck: [1], shoulder: [2], back: [3], chest: [4], wrist: [5], hands: [6], waist: [7], legs: [8], feet: [9], finger1: [10], finger2: [10], mainHand: [11, 12], offHand: [11, 13] }
+/** A build's files, with Retail's copies behind WoW: Forever's for the old models and textures Forever has not downloaded */
+async function openWithFallback(install: WowInstall) {
+  const casc = await LocalCasc.open(install)
+  if (install.edition !== 'retail') {
+    const retail = await readInstall(install.root, 'retail').catch(() => null)
+    if (retail) casc.fallback = await LocalCasc.open(retail).catch(() => null)
+  }
+  return casc
+}
+
 // WoW: Forever also ships tuning items such as "Tigole's Boomstick (TEST)", "2900 Test sword 80 purple", and "90 Epic Warrior Gun"
 export const JUNK = `i.name != '' AND i.name NOT LIKE 'Monster -%' AND i.name NOT LIKE '%[PH]%' AND i.name NOT LIKE 'OLD%' AND i.name NOT LIKE 'Test %' AND i.name NOT LIKE '%Deprecated%' AND i.name NOT LIKE 'zz%' AND i.name NOT LIKE '%(old)%' AND i.name NOT LIKE '%(TEST)%' AND i.name NOT GLOB '[0-9][0-9]* Test *' AND i.name NOT GLOB '[0-9][0-9] Epic *' AND i.name NOT GLOB '[0-9][0-9] Green *' AND i.name NOT GLOB '[0-9][0-9] Blue *' AND i.name NOT GLOB '[0-9][0-9] Rare *'`
 const outfitLayerOrder: AppearanceSlot[] = ['shirt', 'legs', 'chest', 'feet', 'wrist', 'hands', 'tabard', 'waist', 'back', 'head', 'shoulder', 'shoulderLeft', 'shoulderRight', 'mainHand', 'offHand']
@@ -146,7 +156,7 @@ export class GameDataEngine {
 
   private openCasc() {
     if (!this.install) throw new Error('World of Warcraft was not found on this computer')
-    this.casc ??= LocalCasc.open(this.install).catch(error => { this.casc = null; throw error })
+    this.casc ??= openWithFallback(this.install).catch(error => { this.casc = null; throw error })
     if (this.idleTimer) clearTimeout(this.idleTimer)
     this.idleTimer = setTimeout(() => void this.releaseCasc(), IDLE_CLOSE_MS)
     this.idleTimer.unref?.()
@@ -162,7 +172,7 @@ export class GameDataEngine {
   }
 
   private async table(casc: LocalCasc, name: string, pick?: string[]): Promise<Map<number, Row>> {
-    const buffer = await casc.file(await this.definitions.fileDataId(name))
+    const buffer = await casc.file(await this.definitions.fileDataId(name), false, true)
     const fields = await this.definitions.fields(name, casc.version, readHeader(buffer).layoutHash)
     return readTable(buffer, fields, pick ? new Set(pick) : undefined)
   }
@@ -500,7 +510,7 @@ export class GameDataEngine {
     const query = itemSearchSchema.parse(input)
     const db = this.ready()
     const where = [JUNK]
-    if (appearance) where.push('EXISTS (SELECT 1 FROM appearances a WHERE a.item_id = i.id)')
+    if (appearance || query.withAppearance) where.push('EXISTS (SELECT 1 FROM appearances a WHERE a.item_id = i.id)')
     const params: unknown[] = []
     let join = ''
     const tokens = query.text.normalize('NFKC').toLocaleLowerCase().match(/[\p{L}\p{N}']+/gu) ?? []

@@ -1,0 +1,661 @@
+{
+  "instance": "Dire Maul",
+  "kind": "dungeon",
+  "source": {
+    "name": "Warcraft Tavern",
+    "url": "https://www.warcrafttavern.com/forever/guides/dire-maul/",
+    "updated": "2026-12-10"
+  },
+  "level": {
+    "min": 54,
+    "max": 60
+  },
+  "players": null,
+  "summary": "Dire Maul is the remains of Eldre'Thalas, split into East, West and North wings, with only East open without a key",
+  "bosses": [
+    {
+      "name": "Pusillin",
+      "overview": "A small elite imp chased around the start of East. He drops the Crescent Key needed for the rest of Dire Maul",
+      "abilities": [
+        {
+          "name": "Fireball",
+          "text": "Interruptible cast"
+        },
+        {
+          "name": "Blast Wave",
+          "text": "Interruptible cast"
+        },
+        {
+          "name": "Spirit of Runn Tum",
+          "text": "Buff; caster spells can be reflected back at the caster 50% of the time"
+        },
+        {
+          "name": "Wildspawn Imps",
+          "text": "Four are summoned when he is engaged"
+        }
+      ],
+      "positioning": [
+        "Make the small NPC easy to see and mark him"
+      ],
+      "tank": [
+        "Engage and generate aggro on Pusillin and his Wildspawn Imps at the start"
+      ],
+      "healer": [
+        "Use HoTs or healing-increase abilities at the beginning when DPS pull imps"
+      ],
+      "damage": [
+        "Kill the four Wildspawn Imps first",
+        "Interrupt Fireball and Blast Wave",
+        "Casters should be aware of Spirit of Runn Tum reflect",
+        "Warlocks can enslave the summoned adds"
+      ]
+    },
+    {
+      "name": "Lethtendris",
+      "overview": "A Blood Elf Warlock joined by her imp minion Pimgib. Her spells can be interrupted, which keeps her from being a major threat",
+      "abilities": [
+        {
+          "name": "Void Bolt",
+          "text": "Main interrupt priority"
+        },
+        {
+          "name": "Shadow Bolt Volley",
+          "text": "Damages the whole group"
+        },
+        {
+          "name": "Immolate",
+          "text": "DoT that should be dispelled"
+        },
+        {
+          "name": "Curse of Tongues and Curse of Thorns",
+          "text": "Curses that need decursing"
+        }
+      ],
+      "everyone": [
+        "All members take some damage from Shadow Bolt Volley"
+      ],
+      "tank": [
+        "Establish threat on Lethtendris",
+        "Taunt Pimgib off healers and DPS, the imp will not live long"
+      ],
+      "healer": [
+        "Use HoTs and rotate healing while focusing the tank",
+        "Dispel the Immolate DoT",
+        "Resto Druids should decurse Curse of Tongues and Curse of Thorns"
+      ],
+      "damage": [
+        "Kill Pimgib first, then switch to Lethtendris",
+        "Interrupt Void Bolt, then Shadow Bolt Volley, then Immolate",
+        "Mages and Druids decurse Curse of Tongues and Curse of Thorns"
+      ]
+    },
+    {
+      "name": "Hydrospawn",
+      "overview": "A water elemental patrolling a pool and fountain. Mages fight it for the Arcane Refreshment quest, and its adds hit hard",
+      "abilities": [
+        {
+          "name": "Hydroling adds",
+          "text": "Summoned adds that deal considerable damage while alive"
+        }
+      ],
+      "positioning": [
+        "Clear the adds surrounding the pool before engaging Hydrospawn"
+      ],
+      "tank": [
+        "Agree with DPS whether to kill adds as they spawn or focus Hydrospawn first"
+      ],
+      "healer": [
+        "Spread healing across the group and focus the tank when adds spawn"
+      ],
+      "damage": [
+        "Use the same add decision as the tank, kill adds as they spawn or focus the boss"
+      ]
+    },
+    {
+      "name": "Zevrin Thornhoof",
+      "overview": "A satyr boss who tries to sacrifice party members on his altar, where they take damage from Intense Pain",
+      "abilities": [
+        {
+          "name": "Sacrifice",
+          "text": "Players are teleported to the sacrificial altar"
+        },
+        {
+          "name": "Intense Pain",
+          "text": "Debuff on sacrificed players that can hit multiple targets"
+        }
+      ],
+      "positioning": [
+        "Ranged DPS stand at maximum distance to stay out of Intense Pain range"
+      ],
+      "tank": [
+        "Keep the primary threat position"
+      ],
+      "healer": [
+        "Heavy healing is needed for whoever is on the altar",
+        "Dispel Intense Pain from party members when possible"
+      ],
+      "damage": [
+        "Attack the boss without taking the threat position",
+        "Divine Shield or Ice Block gets you off the altar",
+        "Warlocks can enslave a Wildspawn Hellcaller or Shadowstalker to fight him"
+      ]
+    },
+    {
+      "name": "Alzzin the Wildshaper",
+      "overview": "The shapeshifting final boss of East, cycling through Satyr, Dire Wolf and Treant forms",
+      "abilities": [
+        {
+          "name": "Form changes",
+          "text": "He drops threat each time he shifts forms"
+        },
+        {
+          "name": "Adds at 35%",
+          "text": "Adds join the fight at this health threshold"
+        },
+        {
+          "name": "Dire Wolf form",
+          "text": "The tank takes the most damage in this form"
+        }
+      ],
+      "everyone": [
+        "Before leaving East, enter the tunnel behind Alzzin and mine the Rich Thorium Veins there"
+      ],
+      "tank": [
+        "Use threat abilities after each form change to regain the top spot"
+      ],
+      "healer": [
+        "Keep the tank topped off, especially in Dire Wolf form"
+      ],
+      "damage": [
+        "Use AoE on the adds at 35% before returning to Alzzin",
+        "Use Sunder Armor or Expose Armor, especially in Treant form"
+      ]
+    },
+    {
+      "name": "Isalien",
+      "overview": "A Tier 0.5 quest boss summoned with the Brazier of Beckoning, described as essentially a tank and spank",
+      "abilities": [
+        {
+          "name": "Hippogryph",
+          "text": "Summoned as a pet during the fight"
+        },
+        {
+          "name": "Healing",
+          "text": "She has healing abilities"
+        }
+      ],
+      "tank": [
+        "Keep threat on the boss and pick up the Hippogryph when it spawns"
+      ],
+      "healer": [
+        "Keep the tank topped off and watch for damage to other players"
+      ],
+      "damage": [
+        "When the Hippogryph appears, damage it first, then return to the boss",
+        "Interrupt Isalien's healing abilities as best as possible"
+      ]
+    },
+    {
+      "name": "Tendris Warpwood",
+      "overview": "The first West boss. He summons the wandering Ancients from the main courtyard when engaged",
+      "abilities": [
+        {
+          "name": "Trample",
+          "text": "AoE melee knockdown that affects all players in melee range"
+        },
+        {
+          "name": "Entangle",
+          "text": "Cannot be dispelled"
+        }
+      ],
+      "positioning": [
+        "Defeat the wandering Ancients in the main courtyard before engaging Tendris"
+      ],
+      "everyone": [
+        "Trample knocks down all players in melee range",
+        "Entangle cannot be dispelled"
+      ],
+      "tank": [
+        "Initiate the encounter and establish threat",
+        "Keep the boss away from ranged DPS and healer"
+      ]
+    },
+    {
+      "name": "Magister Kalendris",
+      "overview": "A ghostly Shadow Priest who uses Dominate Mind on one player at a time",
+      "abilities": [
+        {
+          "name": "Mind Blast",
+          "text": "Interruptible cast"
+        },
+        {
+          "name": "Mind Flay",
+          "text": "Interruptible cast"
+        },
+        {
+          "name": "Dominate Mind",
+          "text": "Controls one player at a time"
+        }
+      ],
+      "positioning": [
+        "Engage and pull him away from the group"
+      ],
+      "everyone": [
+        "Use Prayer of Shadow Protection or Shadow Resistance Aura to reduce party damage"
+      ],
+      "tank": [
+        "Interrupt Mind Blast and Mind Flay as much as possible",
+        "Taunt the boss back quickly if you are affected by Dominate Mind"
+      ],
+      "healer": [
+        "Bring a player affected by Dominate Mind back to full health after control returns",
+        "Dispel Shadow Word: Pain"
+      ],
+      "damage": [
+        "Let the tank establish threat before starting your rotation",
+        "Use CC on whichever player is affected by Dominate Mind"
+      ]
+    },
+    {
+      "name": "Tsu'zee",
+      "rare": true,
+      "overview": "A rare boss near Kalendris at the bottom of the ramps. She deals considerable damage and can switch to a secondary threat target",
+      "abilities": [
+        {
+          "name": "Backstab",
+          "text": "Avoid by keeping her in front of the tank"
+        },
+        {
+          "name": "Gouge",
+          "text": "Incapacitates the tank and can switch her to a secondary target"
+        },
+        {
+          "name": "Blind",
+          "text": "Dispel it"
+        }
+      ],
+      "positioning": [
+        "Keep her in front of the tank to avoid Backstab"
+      ],
+      "tank": [
+        "Establish threat and keep her in front of you",
+        "Taunt her back into position when Gouge wears off"
+      ],
+      "healer": [
+        "Keep the tank topped off, she deals considerable damage",
+        "Watch for Gouge switching her to another target"
+      ],
+      "damage": [
+        "Make sure the tank has threat before maximizing damage",
+        "Dispel Blind when possible"
+      ]
+    },
+    {
+      "name": "Illyanna Ravenoak",
+      "overview": "A boss accompanied by her pet bear Ferra. Standing in melee range nullifies her ranged abilities",
+      "abilities": [
+        {
+          "name": "Immolation Trap",
+          "text": "Damages party members"
+        },
+        {
+          "name": "Volley",
+          "text": "Damages party members"
+        },
+        {
+          "name": "Hibernate",
+          "text": "Put Ferra to sleep with this spell"
+        }
+      ],
+      "positioning": [
+        "Stack up in melee range to avoid the boss's ranged abilities"
+      ],
+      "everyone": [
+        "Immolation Trap and Volley damage the group during the fight"
+      ],
+      "tank": [
+        "Pull Ferra onto the top of Illyanna and fight them stacked up",
+        "Hold threat on Illyanna, then switch to Ferra when she dies"
+      ],
+      "healer": [
+        "Use Hibernate on Ferra if possible",
+        "Focus healing on the tank until the boss is down"
+      ],
+      "damage": [
+        "Use Hibernate on Ferra if available",
+        "Focus Illyanna first, then switch to Ferra"
+      ]
+    },
+    {
+      "name": "Immol'thar",
+      "overview": "A beast trapped beneath the West wing. Adds called Eyes surround the room, and he teleports players and enrages early",
+      "abilities": [
+        {
+          "name": "Eyes",
+          "text": "Adds that appear around the room and must be killed"
+        },
+        {
+          "name": "Teleport",
+          "text": "Pulls a player to the middle of the room and drops their threat"
+        },
+        {
+          "name": "Infected Bite",
+          "text": "Hits the tank and needs extra healing"
+        },
+        {
+          "name": "Enrage",
+          "text": "Comes at 50% health, earlier than usual"
+        }
+      ],
+      "positioning": [
+        "Tank holds the boss just off the middle of the room"
+      ],
+      "everyone": [
+        "Players return to their positions after a teleport"
+      ],
+      "tank": [
+        "Save defensives for Infected Bite and the 50% enrage",
+        "After a teleport, regain threat on the boss"
+      ],
+      "healer": [
+        "Save cooldowns for the 50% enrage",
+        "Heal the tank through Infected Bite"
+      ],
+      "damage": [
+        "Let the tank establish threat before opening up",
+        "Assign one DPS, such as a Hunter, to destroy the Eyes",
+        "Stop DPS if the tank is teleported until threat is re-established"
+      ]
+    },
+    {
+      "name": "Prince Tortheldrin",
+      "overview": "The final West boss, found in the Athenaeum through a tunnel from Immol'thar's prison. His Arcane Blast resets threat",
+      "abilities": [
+        {
+          "name": "Arcane Blast",
+          "text": "Knockback that drops threat and hits all melee players"
+        },
+        {
+          "name": "Whirlwind",
+          "text": "Damages melee players"
+        },
+        {
+          "name": "Counterspell",
+          "text": "The boss may target a healer with this"
+        }
+      ],
+      "positioning": [
+        "Tank positions the boss in a corner to limit how far Arcane Blast knocks players"
+      ],
+      "everyone": [
+        "Melee players take Arcane Blast and Whirlwind damage"
+      ],
+      "tank": [
+        "After Arcane Blast, reestablish threat at the top of the meter so DPS can burn the boss"
+      ],
+      "healer": [
+        "Keep the tank and melee players topped off",
+        "Be ready for Counterspell on you"
+      ],
+      "damage": [
+        "Make sure the tank has threat after Arcane Blast before continuing damage"
+      ]
+    },
+    {
+      "name": "Lord Hel'nurath",
+      "overview": "The final step of the Warlock epic mount quest, a summoned ritual where demon add waves must be handled",
+      "abilities": [
+        {
+          "name": "Demon add waves",
+          "text": "Spawn during the ritual's opening phase"
+        },
+        {
+          "name": "Dread Guard",
+          "text": "Strong adds that can be enslaved to help kill other adds"
+        },
+        {
+          "name": "Xorothian Dreadsteed",
+          "text": "The mount the group moves to after Hel'nurath dies"
+        }
+      ],
+      "positioning": [
+        "Move to the Xorothian Dreadsteed after Hel'nurath dies"
+      ],
+      "everyone": [
+        "Keep the Warlock alive, or the encounter must be run again"
+      ],
+      "tank": [
+        "Pick up adds as they spawn using AoE threat effects"
+      ],
+      "healer": [
+        "Conserve mana because the event is long",
+        "Keep the tank topped off"
+      ],
+      "damage": [
+        "The Warlock uses the summoning reagents, Banish and Enslave Demon",
+        "Other DPS use AoE on adds, then focus Hel'nurath, not the Dreadsteed"
+      ]
+    },
+    {
+      "name": "Guard Mol'dar",
+      "overview": "A North guard who drops the Gordok Inner Door Key. He should be skipped for a Tribute Run",
+      "abilities": [
+        {
+          "name": "Knock Away",
+          "text": "Tosses players around"
+        },
+        {
+          "name": "Enrage",
+          "text": "Hits hard when active"
+        }
+      ],
+      "positioning": [
+        "Tank him against a wall to avoid being tossed around"
+      ],
+      "tank": [
+        "Tank against a wall",
+        "Save defensive cooldowns for the Enrage"
+      ],
+      "healer": [
+        "Focus healing on the tank, DPS should take little damage"
+      ]
+    },
+    {
+      "name": "Stomper Kreeg",
+      "overview": "A drunken ogre who can be bypassed by waiting for him to fall asleep. Skip him for a Tribute Run",
+      "abilities": [
+        {
+          "name": "Booze Spit",
+          "text": "Reduces your chance to hit by 75% and makes you hammered"
+        },
+        {
+          "name": "Whirlwind",
+          "text": "Damages nearby melee players"
+        },
+        {
+          "name": "War Stomp",
+          "text": "Damages nearby melee players"
+        },
+        {
+          "name": "Enrage",
+          "text": "Save defensive cooldowns for this"
+        }
+      ],
+      "positioning": [
+        "Ranged DPS stand at maximum range to avoid Whirlwind and War Stomp"
+      ],
+      "tank": [
+        "Hold the primary threat position",
+        "Save defensive cooldowns for the Enrage"
+      ],
+      "healer": [
+        "Keep melee DPS topped off, but prioritize keeping the tank alive"
+      ],
+      "damage": [
+        "Watch for Booze Spit and manage positioning",
+        "Engage after the surrounding adds are defeated"
+      ]
+    },
+    {
+      "name": "Guard Fengus",
+      "overview": "A North guard who patrols near a chest holding the Gordok Courtyard Key. He grants a buff once friendly",
+      "abilities": [
+        {
+          "name": "Knock Away",
+          "text": "Knocks players around"
+        },
+        {
+          "name": "Shield Charge",
+          "text": "Knocks players around and deals damage"
+        },
+        {
+          "name": "Enrage",
+          "text": "Save defensive cooldowns for this"
+        }
+      ],
+      "positioning": [
+        "Tank him against a wall to avoid being tossed around",
+        "Ranged DPS stand at maximum range"
+      ],
+      "tank": [
+        "Hold him against the wall",
+        "Save defensive cooldowns for the Enrage"
+      ],
+      "healer": [
+        "Focus on the tank, since DPS should take little damage"
+      ],
+      "damage": [
+        "Stay at max range"
+      ]
+    },
+    {
+      "name": "Guard Slip'kik",
+      "overview": "A guard who patrols the walkway below the ramps. For the Tribute Run, a broken trap in his path must be repaired",
+      "abilities": [
+        {
+          "name": "Knock Away",
+          "text": "Same as Fengus, knocks players around"
+        },
+        {
+          "name": "Shield Charge",
+          "text": "Same as Fengus, knocks players around and deals damage"
+        },
+        {
+          "name": "Enrage",
+          "text": "Save defensive cooldowns for this"
+        }
+      ],
+      "positioning": [
+        "Tank him against a wall",
+        "Ranged DPS stand at maximum range"
+      ],
+      "tank": [
+        "Hold him against the wall",
+        "Save defensive cooldowns for the Enrage"
+      ],
+      "healer": [
+        "Focus on the tank"
+      ],
+      "damage": [
+        "Stay at max range"
+      ]
+    },
+    {
+      "name": "Captain Kromcrush",
+      "overview": "The last named ogre before King Gordok. He summons Gordok Reavers around 50% health",
+      "abilities": [
+        {
+          "name": "Gordok Reaver adds",
+          "text": "Summoned around 50% health"
+        },
+        {
+          "name": "Mortal Cleave",
+          "text": "Reduces the effect of healing spells on the target"
+        },
+        {
+          "name": "Intimidating Shout",
+          "text": "Fears players"
+        }
+      ],
+      "positioning": [
+        "Stay behind the boss to avoid Mortal Cleave"
+      ],
+      "tank": [
+        "Get threat on the Reavers before DPS or the healer takes significant damage"
+      ],
+      "healer": [
+        "The tank will be affected by Mortal Cleave during the fight"
+      ],
+      "damage": [
+        "Be ready to crowd control the Reavers when they are summoned",
+        "Break fear from Intimidating Shout if you are in trouble"
+      ]
+    },
+    {
+      "name": "King Gordok",
+      "overview": "The final North encounter, fought with Cho'Rush the Observer. Gordok deals significant damage to the tank and drains healer mana",
+      "abilities": [
+        {
+          "name": "Healing Wave",
+          "text": "Cho'Rush cast, interrupt first"
+        },
+        {
+          "name": "Mind Blast",
+          "text": "Cho'Rush cast, interrupt second"
+        },
+        {
+          "name": "Psychic Scream",
+          "text": "Cho'Rush fears the tank"
+        },
+        {
+          "name": "War Stomp",
+          "text": "Gordok ability to watch for"
+        }
+      ],
+      "positioning": [
+        "Stand at maximum range from Cho'Rush to avoid being feared"
+      ],
+      "tank": [
+        "Establish and maintain threat on Gordok"
+      ],
+      "healer": [
+        "Use Fear Ward or Tremor Totem to negate the Psychic Scream fear on the tank",
+        "Focus on the tank"
+      ],
+      "damage": [
+        "Normal run: burn Cho'Rush first, interrupting Healing Wave, then switch to Gordok",
+        "Tribute run: one player interrupts Cho'Rush while the group burns Gordok"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Warpwood Crushers",
+      "note": "On the ramp down to Alzzin. If not cleared, they join the Alzzin fight"
+    },
+    {
+      "name": "Hydroling adds",
+      "note": "Summoned by Hydrospawn. They deal heavy damage while alive"
+    },
+    {
+      "name": "Wildspawn Hellcaller and Wildspawn Shadowstalker",
+      "note": "Warlocks can enslave one of these to fight Zevrin Thornhoof"
+    },
+    {
+      "name": "Hippogryph",
+      "note": "Summoned by Isalien. Kill it first when it appears"
+    },
+    {
+      "name": "Eyes",
+      "note": "Adds around Immol'thar's room. Assign one DPS to destroy them"
+    },
+    {
+      "name": "Dread Guard",
+      "note": "Hel'nurath event adds that deal significant damage. Can be enslaved"
+    },
+    {
+      "name": "Gordok Reaver",
+      "note": "Summoned by Captain Kromcrush around 50% health. Use crowd control"
+    }
+  ]
+}

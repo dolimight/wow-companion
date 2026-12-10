@@ -1,0 +1,350 @@
+{
+  "instance": "Blackmaw Hold",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/blackmaw-hold",
+    "updated": "2026-11-30"
+  },
+  "level": {
+    "min": 55,
+    "max": 60
+  },
+  "players": null,
+  "summary": "An Azshara dungeon north of Timbermaw Hold with seven bosses and five rare enemies, with trash that uses fear and DoT effects",
+  "bosses": [
+    {
+      "name": "Impaan the Imprisoner",
+      "overview": "A simple outdoor fight near the entrance, where his Imps!! cast spawns imps that make him nearly immune while they live",
+      "abilities": [
+        {
+          "name": "Imps!!",
+          "text": "Instant cast that spawns 3 imp adds giving the boss 99 percent damage reduction while alive"
+        },
+        {
+          "name": "Impalpable Shadowbolt",
+          "text": "Shadowbolts on the tank, interruptible; the Imp names are flavour only"
+        }
+      ],
+      "everyone": [
+        "Kill the three imp adds as the absolute priority"
+      ],
+      "tank": [
+        "Takes the Shadowbolts cast on the tank"
+      ],
+      "damage": [
+        "Interrupt as many Shadowbolts as possible to reduce tank damage"
+      ]
+    },
+    {
+      "name": "Bonesnout the Unbroken",
+      "overview": "Patrols the outdoor starting area and starts with Profane Bulwark, giving 100 percent damage reduction until removed",
+      "abilities": [
+        {
+          "name": "Profane Bulwark",
+          "text": "Starts with 4 stacks; each Legashi Ritualist killed removes one stack for 25 percent"
+        },
+        {
+          "name": "Trample",
+          "text": "High damage to all players in melee range"
+        },
+        {
+          "name": "Stomp",
+          "text": "Stuns all players for 2 seconds"
+        }
+      ],
+      "positioning": [
+        "Kill the four Legashi Ritualists scattered around his patrol area",
+        "Be careful he does not patrol into you before his damage reduction is removed"
+      ],
+      "everyone": [
+        "Stay out of melee range where possible"
+      ],
+      "healer": [
+        "Heal through Trample and Stomp",
+        "Healer and ranged DPS should stand out of range when the boss is pulled"
+      ],
+      "damage": [
+        "Kill Legashi Ritualists to remove Profane Bulwark stacks"
+      ]
+    },
+    {
+      "name": "Withermaw",
+      "overview": "Found in the Festering Grotto, with three abilities that can be dangerous if not handled well",
+      "abilities": [
+        {
+          "name": "Intimidating Roar",
+          "text": "Fears all party members for 8 seconds"
+        },
+        {
+          "name": "Writhing Mass",
+          "text": "Constantly spawns Flesh Maggots that melee"
+        },
+        {
+          "name": "Maul",
+          "text": "Large chunk of physical damage to the tank"
+        }
+      ],
+      "positioning": [
+        "Make sure everyone is topped and away from patrolling enemies before the boss's fear"
+      ],
+      "everyone": [
+        "Use fear cancels such as Tremor Totem, Ice Block, or Fear Ward, prioritizing the healer",
+        "Have a defensive up beforehand if you cannot cancel fear"
+      ],
+      "tank": [
+        "Use a defensive for Maul"
+      ],
+      "healer": [
+        "Keep the tank alive through Maul"
+      ],
+      "damage": [
+        "AoE the Flesh Maggots down as they enter the fight"
+      ]
+    },
+    {
+      "name": "Elder Shaman Bloodmane",
+      "overview": "One of the easier bosses, though the room of non-elite Blackmaw Devotees should be cleared before the pull",
+      "abilities": [
+        {
+          "name": "Feral Spirit",
+          "text": "Two hard-hitting melee adds spawn at the start of the fight"
+        },
+        {
+          "name": "Purge",
+          "text": "Stuns and removes a buff from a party member"
+        },
+        {
+          "name": "Chain Lightning",
+          "text": "Interruptible cast that jumps to nearby party members"
+        }
+      ],
+      "positioning": [
+        "Clear the many non-elite Blackmaw Devotees before pulling the boss"
+      ],
+      "everyone": [
+        "Do not AoE too early, so the tank has time to pick up the Feral Spirits"
+      ],
+      "tank": [
+        "Pick up the two Feral Spirits"
+      ],
+      "damage": [
+        "Interrupt Chain Lightning"
+      ]
+    },
+    {
+      "name": "Clawbert + Blackmaw Behemoth",
+      "overview": "A two-phase fight where Clawbert must be killed first, with Blackmaw Behemoth picking him up as a weapon in phase one",
+      "abilities": [
+        {
+          "name": "Roar",
+          "text": "Interruptible roar that lowers party damage in phase one, then becomes a 3-second group stun after Clawbert dies"
+        },
+        {
+          "name": "Whirlwind",
+          "text": "Melee spin that hits harder after Clawbert dies"
+        },
+        {
+          "name": "Lightning Bolt",
+          "text": "Gained from Clawbert after he dies"
+        }
+      ],
+      "positioning": [
+        "Stay out of melee during the Whirlwind"
+      ],
+      "everyone": [
+        "Stay out of melee during the Whirlwind"
+      ],
+      "healer": [
+        "Heal through the damage and the group stun"
+      ],
+      "damage": [
+        "Interrupt the roar"
+      ]
+    },
+    {
+      "name": "Unbound Spirit",
+      "overview": "A two-phase fight with a harder first phase, started by speaking to Elder Bramblesnap",
+      "abilities": [
+        {
+          "name": "Profane Totem",
+          "text": "Bramblesnap channels on one totem; the others are immune until it dies"
+        },
+        {
+          "name": "Fire Nova",
+          "text": "Pulses from the boss during the first phase"
+        },
+        {
+          "name": "Fireball",
+          "text": "Interruptible cast once the boss becomes damageable"
+        }
+      ],
+      "positioning": [
+        "Speak to Elder Bramblesnap to start the encounter"
+      ],
+      "tank": [
+        "Pick up the Ethereal adds that target Bramblesnap"
+      ],
+      "healer": [
+        "Keep the group up through the first phase"
+      ],
+      "damage": [
+        "DPS focus the totem Bramblesnap channels on",
+        "Interrupt Fireball once all three totems die"
+      ]
+    },
+    {
+      "name": "Varrox Bleakhoof",
+      "overview": "The final boss, where one random player gets Nightmare Detonation and is pulled toward the boss",
+      "abilities": [
+        {
+          "name": "Nightmare Detonation",
+          "text": "Marked player has about 1.5 seconds to escape before an explosion that leaves a damaging pool"
+        },
+        {
+          "name": "Crimson Wrest",
+          "text": "Channel that pulls the marked player toward the boss"
+        },
+        {
+          "name": "Fear",
+          "text": "Interruptible fear"
+        },
+        {
+          "name": "Shadow Bolt Volley",
+          "text": "Interruptible volley"
+        }
+      ],
+      "positioning": [
+        "Tank near the edge of the room"
+      ],
+      "everyone": [
+        "Everyone except the marked player moves away during the Crimson Wrest channel"
+      ],
+      "tank": [
+        "Tank near the room's edge"
+      ],
+      "healer": [
+        "Top the group before the Shadow Bolt Volleys"
+      ],
+      "damage": [
+        "Interrupt Fear and Shadow Bolt Volley where possible"
+      ]
+    },
+    {
+      "name": "Moontouched Wanderer",
+      "rare": true,
+      "overview": "A rare that uses Moonfire and Enrage, making it hit harder and faster",
+      "abilities": [
+        {
+          "name": "Moonfire",
+          "text": "Hits hard and applies a magic DoT"
+        },
+        {
+          "name": "Enrage",
+          "text": "Makes it hit harder and faster"
+        }
+      ],
+      "healer": [
+        "Watch the tank during Enrage"
+      ],
+      "damage": [
+        "Dispel the Moonfire DoT"
+      ]
+    },
+    {
+      "name": "Tunnelweb Matriarch",
+      "rare": true,
+      "overview": "A stealthed rare that needs stealth detection to find",
+      "abilities": [
+        {
+          "name": "Web",
+          "text": "Roots players for 10 seconds"
+        },
+        {
+          "name": "Poison",
+          "text": "30-second Poison DoT"
+        }
+      ],
+      "positioning": [
+        "Requires stealth detection to find"
+      ],
+      "everyone": [
+        "Dispel where possible"
+      ],
+      "damage": [
+        "Tank and damage the boss"
+      ]
+    },
+    {
+      "name": "Gortek the Apprentice",
+      "rare": true,
+      "overview": "A rare caster with an interruptible Lightning Bolt and an Earth Shock on the tank",
+      "abilities": [
+        {
+          "name": "Lightning Bolt",
+          "text": "Interruptible cast that should be kicked"
+        },
+        {
+          "name": "Earth Shock",
+          "text": "Instant hit on the tank that interrupts for 2 seconds"
+        }
+      ],
+      "tank": [
+        "Takes Earth Shock, which interrupts for 2 seconds"
+      ],
+      "damage": [
+        "Interrupt Lightning Bolt"
+      ]
+    },
+    {
+      "name": "Mopes",
+      "rare": true,
+      "overview": "A simple imp rare whose only ability is an interruptible Shadow Bolt",
+      "abilities": [
+        {
+          "name": "Shadow Bolt",
+          "text": "Interruptible cast"
+        }
+      ],
+      "damage": [
+        "Interrupt Shadow Bolt"
+      ]
+    },
+    {
+      "name": "Sabella No-Eyes",
+      "rare": true,
+      "overview": "A melee-only rare that is permanently Blinded, giving her a 20 percent hit chance",
+      "abilities": []
+    }
+  ],
+  "trash": [
+    {
+      "name": "Blackmaw Headhunter",
+      "note": "Ranged DPS applying Poisoned Shot, a deadly poison DoT; dispel it and keep the tank in melee"
+    },
+    {
+      "name": "Blackmaw Champion",
+      "note": "Terrifying Roar is a 5-second AoE fear, so burn them down ASAP and use fear cancels"
+    },
+    {
+      "name": "Depraved Owlbeast",
+      "note": "Moonfire hits very hard and applies a 12-second magic DoT, so be at full HP and dispel"
+    },
+    {
+      "name": "Legashi Plaguebringer",
+      "note": "Conjure Swarm spawns Festering Swarmers that apply Dark Plague, so do not pull threat on them early"
+    },
+    {
+      "name": "Bloated Grizzly",
+      "note": "Corpse Explosion when killed hits anyone nearby and applies a disease DoT, so leave melee range before it dies"
+    },
+    {
+      "name": "Legashi Summoner",
+      "note": "Fear is interruptible but should be focused quickly, and Shadow Word: Pain applies a DoT"
+    },
+    {
+      "name": "Swarming Imp",
+      "note": "Soulburst damages players within 30 yards when they die, so avoid killing many at once with AoE"
+    }
+  ]
+}

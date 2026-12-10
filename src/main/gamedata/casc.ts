@@ -230,9 +230,30 @@ export class LocalCasc {
     return null
   }
 
-  has(fileDataId: number) { const ckey = this.contentKeyFor(fileDataId); return !!ckey && !!this.encodingKeyFor(ckey) }
+  /**
+   * Another build in the same data folder that a file is read from when this build's copy is not on disk. WoW: Forever
+   * shares Retail's data folder, and the launcher streams Forever's copies of old models and textures on demand, while
+   * Retail's copies are already there
+   */
+  fallback: LocalCasc | null = null
 
-  async file(fileDataId: number, requireReadable = false): Promise<Buffer> {
+  /** The encoding key Blizzard's CDN serves this build's copy of a file by, or null when the build has no such file */
+  encodingKeyOf(fileDataId: number): string | null { const ckey = this.contentKeyFor(fileDataId); return ckey ? this.encodingKeyFor(ckey) : null }
+
+  /** Whether this build's own copy of a file is on disk, rather than only listed for the launcher to stream */
+  stored(fileDataId: number): boolean { const ekey = this.encodingKeyOf(fileDataId); return !!ekey && !!this.locate(ekey) }
+
+  has(fileDataId: number): boolean { const ckey = this.contentKeyFor(fileDataId); return (!!ckey && !!this.encodingKeyFor(ckey)) || !!this.fallback?.has(fileDataId) }
+
+  /** A file by id; `ownOnly` skips the fallback build, for game tables whose layout belongs to this build */
+  async file(fileDataId: number, requireReadable = false, ownOnly = false): Promise<Buffer> {
+    try { return await this.ownFile(fileDataId, requireReadable) } catch (error) {
+      if (ownOnly || !this.fallback || error instanceof EncryptedGameAssetError) throw error
+      return this.fallback.file(fileDataId, requireReadable).catch(() => { throw error })
+    }
+  }
+
+  private async ownFile(fileDataId: number, requireReadable: boolean): Promise<Buffer> {
     const ckey = this.contentKeyFor(fileDataId)
     if (!ckey) throw new Error(`Game file ${fileDataId} is not part of this build`)
     const ekey = this.encodingKeyFor(ckey)
@@ -241,6 +262,8 @@ export class LocalCasc {
   }
 
   async close() {
+    await this.fallback?.close()
+    this.fallback = null
     const handles = [...this.handles.values()]
     this.handles.clear()
     await Promise.all(handles.map(async handle => (await handle).close().catch(() => {})))

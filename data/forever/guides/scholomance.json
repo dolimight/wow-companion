@@ -1,0 +1,505 @@
+{
+  "instance": "Scholomance",
+  "kind": "dungeon",
+  "source": {
+    "name": "Warcraft Tavern",
+    "url": "https://www.warcrafttavern.com/forever/guides/scholomance/",
+    "updated": "2026-12-10"
+  },
+  "level": {
+    "min": 58,
+    "max": 60
+  },
+  "players": null,
+  "summary": "Scholomance is what remains of Caer Darrow, where crazed cultists guard the path to the headmaster, Darkmaster Gandling",
+  "bosses": [
+    {
+      "name": "Kirtonos the Herald",
+      "overview": "A level 60 elite summoned on the patio with the Blood of Innocents. He transforms between Gargoyle and Human forms",
+      "abilities": [
+        {
+          "name": "Curses",
+          "text": "Cast on the group while in Human form"
+        },
+        {
+          "name": "Wing Flap",
+          "text": "Knockback in Gargoyle form"
+        },
+        {
+          "name": "Swoop",
+          "text": "Stun in Gargoyle form"
+        }
+      ],
+      "positioning": [
+        "Tank with your back to a wall to avoid being thrown around",
+        "Keep other party members out of Swoop range"
+      ],
+      "tank": [
+        "Whenever the boss changes form, initiate and establish threat"
+      ],
+      "healer": [
+        "Keep everyone topped off",
+        "Positional abilities may pull attention away from the tank"
+      ],
+      "damage": [
+        "Avoid standing in front of Kirtonos in Gargoyle phase",
+        "Mages and Druids decurse cursed party members"
+      ]
+    },
+    {
+      "name": "Jandice Barov",
+      "overview": "An optional level 61 elite below the Plagued Whelpling room. Use the torch on the south wall to open her chamber",
+      "abilities": [
+        {
+          "name": "Illusions",
+          "text": "She summons illusions of herself during the fight"
+        },
+        {
+          "name": "Dark Plague",
+          "text": "Cleanse it"
+        },
+        {
+          "name": "Curse of Blood",
+          "text": "Decurse it"
+        }
+      ],
+      "positioning": [
+        "Clear the adds around her",
+        "Healers stay at the back of the room away from illusions"
+      ],
+      "everyone": [
+        "Mark the real boss with an icon"
+      ],
+      "tank": [
+        "Pick up the real version of her when illusions are summoned",
+        "Maintain threat especially when illusions appear"
+      ],
+      "healer": [
+        "Cleanse Dark Plague and decurse Curse of Blood whenever possible",
+        "Stay in the back of the room to avoid illusions"
+      ],
+      "damage": [
+        "Spread out and hold DPS until the real Jandice is identified",
+        "Then focus output on the boss"
+      ]
+    },
+    {
+      "name": "Rattlegore",
+      "overview": "A mandatory level 61 elite in the basement of the Great Ossuary. He drops the Viewing Room Key needed to progress",
+      "abilities": [
+        {
+          "name": "Knock Away",
+          "text": "Throws players around"
+        },
+        {
+          "name": "War Stomp",
+          "text": "Hits nearby players"
+        }
+      ],
+      "positioning": [
+        "Pull the boss and its add out of the room to the bottom of the stairs",
+        "Tank keeps a wall at their back"
+      ],
+      "everyone": [
+        "Clear around the boss before pulling to avoid extra adds"
+      ],
+      "tank": [
+        "Mark the add as primary target, then Rattlegore second"
+      ],
+      "healer": [
+        "Focus on the tank, who takes heavy damage while the add is alive",
+        "Keep distance from War Stomp"
+      ],
+      "damage": [
+        "Burn the add before switching to the boss",
+        "Watch threat, low-armor players take significant damage",
+        "Ranged stay out of War Stomp range"
+      ]
+    },
+    {
+      "name": "Death Knight Darkreaver",
+      "overview": "Summoned by Paladins working on their epic mount quest in Rattlegore's room",
+      "abilities": [
+        {
+          "name": "Spirit waves",
+          "text": "Banal, Malicious, Corrupted and Shadowed waves, each needs a matching Judgement"
+        },
+        {
+          "name": "Seal of Wisdom",
+          "text": "Judgement for Banal spirits"
+        },
+        {
+          "name": "Seal of Justice",
+          "text": "Judgement for Malicious spirits"
+        },
+        {
+          "name": "Seal of Righteousness",
+          "text": "Judgement for Corrupted spirits"
+        },
+        {
+          "name": "Seal of Light",
+          "text": "Judgement for Shadowed spirits"
+        }
+      ],
+      "everyone": [
+        "Use the correct Judgement on each spirit wave, which causes an AoE stun and reduces damage"
+      ],
+      "tank": [
+        "Pick up adds in each wave and let DPS kill them",
+        "Hold threat on Darkreaver, a tank and spank"
+      ],
+      "healer": [
+        "Keep the tank topped off",
+        "Watch other party members taking damage"
+      ],
+      "damage": [
+        "Maximize damage without taking the primary threat position"
+      ]
+    },
+    {
+      "name": "Marduk Blackpool",
+      "overview": "A level 58 undead elite in the northeast corner of the Viewing Room. A party member must have completed the questline before engaging",
+      "abilities": [
+        {
+          "name": "Shadow Shield",
+          "text": "Damages melee attackers while active"
+        },
+        {
+          "name": "Shadow Bolt Volley",
+          "text": "Ranged damage"
+        },
+        {
+          "name": "Defiling Aura",
+          "text": "Damages nearby players"
+        },
+        {
+          "name": "Cleave",
+          "text": "Melee damage in front"
+        }
+      ],
+      "positioning": [
+        "Keep Marduk away from ranged DPS and healer"
+      ],
+      "everyone": [
+        "A party member must have completed the questline before engaging"
+      ],
+      "tank": [
+        "Tank facing away from the group"
+      ],
+      "healer": [
+        "Watch damage from Shadow Shield and Shadow Bolt Volley",
+        "Focus on the tank"
+      ],
+      "damage": [
+        "Ranged stay out of Defiling Aura range",
+        "Melee avoid hitting while Shadow Shield is up",
+        "Stand behind the boss to avoid Cleave"
+      ]
+    },
+    {
+      "name": "Vectus",
+      "overview": "A neutral level 60 undead elite in the Viewing Room, one of the school's necromancy instructors",
+      "abilities": [
+        {
+          "name": "Flamestrike",
+          "text": "Targeted at a party member"
+        },
+        {
+          "name": "Blast Wave",
+          "text": "Area damage"
+        },
+        {
+          "name": "Ground fire",
+          "text": "Avoid it"
+        }
+      ],
+      "positioning": [
+        "Tank away from ranged DPS and healer"
+      ],
+      "everyone": [
+        "Same questline requirement as Marduk Blackpool"
+      ],
+      "tank": [
+        "Avoid fire and Flamestrike"
+      ],
+      "healer": [
+        "Heal while avoiding ground fire and Blast Wave range"
+      ],
+      "damage": [
+        "Spread out to limit Flamestrike damage",
+        "Ranged stay out of Blast Wave range"
+      ]
+    },
+    {
+      "name": "Ras Frostwhisper",
+      "overview": "A level 60 elite Lich in the Alchemy Lab. Clear all adds first",
+      "abilities": [
+        {
+          "name": "Fear",
+          "text": "Dispel it if possible"
+        },
+        {
+          "name": "Chill Nova",
+          "text": "Ranged should stay out of range"
+        },
+        {
+          "name": "Interruptible spells",
+          "text": "Interrupt as many as possible"
+        }
+      ],
+      "positioning": [
+        "Tank near the back without obstacles blocking the healer's line of sight"
+      ],
+      "everyone": [
+        "Clear all adds first"
+      ],
+      "tank": [
+        "Coordinate an interrupt rotation with melee DPS"
+      ],
+      "healer": [
+        "Stay at max range",
+        "Spread HoTs and shields since DPS take steady damage"
+      ],
+      "damage": [
+        "Ranged stay at max range to avoid Chill Nova",
+        "Interrupt as many abilities as possible"
+      ]
+    },
+    {
+      "name": "Kormok",
+      "overview": "Summoned in Ras Frostwhisper's room with the Brazier of Beckoning for the Tier 0.5 questline",
+      "abilities": [
+        {
+          "name": "Skeleton adds",
+          "text": "Summoned throughout the fight"
+        },
+        {
+          "name": "Bone Shield",
+          "text": "Reflects damage, so melee should hold off"
+        }
+      ],
+      "positioning": [
+        "Tank in the middle of the room"
+      ],
+      "tank": [
+        "Pick up skeleton adds as they appear"
+      ],
+      "healer": [
+        "Keep distance when adds spawn and let the tank and DPS handle them"
+      ],
+      "damage": [
+        "Use AoE on skeleton adds",
+        "Melee pause during Bone Shield"
+      ]
+    },
+    {
+      "name": "Lady Illucia Barov",
+      "overview": "A boss in the lower left wing of the last room. She uses Dominate Mind on players",
+      "abilities": [
+        {
+          "name": "Dominate Mind",
+          "text": "Used on players"
+        }
+      ],
+      "positioning": [
+        "Found in the lower left wing of the last room"
+      ],
+      "tank": [
+        "Maximize threat so DPS can output fully"
+      ],
+      "healer": [
+        "Low damage fight",
+        "Watch for a player under Dominate Mind attacking you so they can be CC'd"
+      ],
+      "damage": [
+        "Interrupt where possible",
+        "Maximize DPS without overtaking tank threat"
+      ]
+    },
+    {
+      "name": "Lord Alexei Barov",
+      "overview": "Found in the lower center wing of the last room. Often called the hardest or second-hardest fight in Scholomance",
+      "abilities": [
+        {
+          "name": "Linked adds",
+          "text": "Two adds linked to the boss"
+        },
+        {
+          "name": "Unholy Aura",
+          "text": "Damage that can overwhelm a healer with the adds"
+        },
+        {
+          "name": "Veil of Shadow",
+          "text": "Decurse it"
+        }
+      ],
+      "positioning": [
+        "Found in the lower center wing of the last room"
+      ],
+      "everyone": [
+        "Linked adds plus Unholy Aura and Veil of Shadow can overwhelm a healer"
+      ],
+      "tank": [
+        "Finalize CC before the pull",
+        "Keep aggro on all mobs but focus Barov first to reduce Unholy Aura damage"
+      ],
+      "healer": [
+        "Priests can Shackle Undead one add until Barov dies",
+        "Druids should decurse Veil of Shadow throughout"
+      ],
+      "damage": [
+        "Use CC on adds if possible",
+        "Focus Barov first",
+        "Druids and mages decurse Veil of Shadow"
+      ]
+    },
+    {
+      "name": "The Ravenian",
+      "overview": "A boss in the lower right wing of the last room. Knock Away can fling players",
+      "abilities": [
+        {
+          "name": "Knock Away",
+          "text": "Can fling players into adds"
+        }
+      ],
+      "positioning": [
+        "Found in the lower right wing of the last room",
+        "Watch positioning to avoid being flung"
+      ],
+      "everyone": [
+        "Clear the room fully, or extra adds can come in"
+      ],
+      "tank": [
+        "Watch positioning to avoid being flung"
+      ],
+      "healer": [
+        "Keep distance from Knock Away and keep the tank healthy"
+      ],
+      "damage": [
+        "Watch positioning so you are not flung into adds"
+      ]
+    },
+    {
+      "name": "Lorekeeper Polkelt",
+      "overview": "A boss in the upper left wing of the last room. Very low health, almost always pulled with zombie adds that explode on death",
+      "abilities": [
+        {
+          "name": "Exploding zombies",
+          "text": "Explode on death"
+        }
+      ],
+      "positioning": [
+        "Found in the upper left wing of the last room"
+      ],
+      "tank": [
+        "Keep threat on all mobs",
+        "Be ready to absorb or avoid exploding corpses"
+      ],
+      "healer": [
+        "Keep distance so exploding adds do not hit you"
+      ],
+      "damage": [
+        "Treat like other pulls in the room",
+        "Stay clear when mobs die"
+      ]
+    },
+    {
+      "name": "Doctor Theolen Krastinov",
+      "overview": "A boss in the upper center wing of the last room. He enrages at 50% health and can one- or two-shot players near him",
+      "abilities": [
+        {
+          "name": "Enrage",
+          "text": "Triggers at 50% health, increasing attack speed and damage"
+        }
+      ],
+      "positioning": [
+        "Found in the upper center wing of the last room"
+      ],
+      "tank": [
+        "Expect heavy damage and use defensive cooldowns later in the fight"
+      ],
+      "healer": [
+        "Stay far from the boss",
+        "Losing the tank is likely a wipe"
+      ],
+      "damage": [
+        "Avoid aggro",
+        "Burn him down quickly before he enrages"
+      ]
+    },
+    {
+      "name": "Instructor Malicia",
+      "overview": "Found in the upper right wing of the last room, after dealing with the adds before her. She casts many spells",
+      "abilities": [
+        {
+          "name": "Many spells",
+          "text": "Interrupts make the fight very simple"
+        }
+      ],
+      "positioning": [
+        "Found in the upper right wing of the last room"
+      ],
+      "everyone": [
+        "Clear the adds before her"
+      ],
+      "tank": [
+        "Tank and spank",
+        "Interrupt when possible"
+      ],
+      "healer": [
+        "With interrupts, very little damage goes out"
+      ],
+      "damage": [
+        "Interrupt as many spells as possible",
+        "Without casting, she is easy and does little damage"
+      ]
+    },
+    {
+      "name": "Darkmaster Gandling",
+      "overview": "The final boss, spawning in the center of the Barov Family Vault after the six chamber bosses are defeated",
+      "abilities": [
+        {
+          "name": "Teleport",
+          "text": "Periodically teleports a player into a surrounding chamber to fight non-elite mobs"
+        }
+      ],
+      "positioning": [
+        "Tank holds the boss in the room center",
+        "Ranged stand on the stairs at max range"
+      ],
+      "tank": [
+        "If teleported, kill adds and rejoin"
+      ],
+      "healer": [
+        "Focus on the tank",
+        "If teleported, kill adds and rejoin"
+      ],
+      "damage": [
+        "Melee focus the boss without taking primary threat",
+        "If teleported, kill adds quickly and rejoin"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Zombie mobs",
+      "note": "Common in Polkelt's room. They explode on death"
+    },
+    {
+      "name": "Darkreaver spirits",
+      "note": "Banal, Malicious, Corrupted and Shadowed. Each needs a specific Judgement"
+    },
+    {
+      "name": "Skeleton adds",
+      "note": "Summoned by Kormok throughout his fight"
+    },
+    {
+      "name": "Linked adds",
+      "note": "Accompany Lord Alexei Barov"
+    },
+    {
+      "name": "Adds before Instructor Malicia",
+      "note": "Must be cleared before engaging her"
+    }
+  ]
+}

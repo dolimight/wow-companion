@@ -1,0 +1,247 @@
+{
+  "instance": "City of Dalaran",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/city-of-dalaran",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 28,
+    "max": 35
+  },
+  "players": null,
+  "summary": "Instanced version of the City of Dalaran in Alterac Mountains with 8 bosses, including a secret boss that needs the Tome of Dalaran",
+  "bosses": [
+    {
+      "name": "Atrexis the Grave Knight",
+      "overview": "First boss, who patrols with three Kirin Tor Necromancers that should be partly cleared first",
+      "abilities": [
+        {
+          "name": "Disarm",
+          "text": "Disarms the primary threat target"
+        },
+        {
+          "name": "Raise Dead",
+          "text": "Keeps summoning adds until killed"
+        },
+        {
+          "name": "Unholy Frenzy",
+          "text": "Buffs himself and allies"
+        }
+      ],
+      "positioning": [
+        "Take out a couple of Kirin Tor Necromancers before pulling the boss"
+      ],
+      "everyone": [
+        "Take out the first few adds that spawn, then focus the boss"
+      ],
+      "tank": [
+        "He deals intense damage to the tank"
+      ]
+    },
+    {
+      "name": "Lyn the Ignored",
+      "overview": "Secret boss that can only be summoned after getting the Tome of Dalaran",
+      "abilities": [
+        {
+          "name": "Raise Dead",
+          "text": "Cast continuously, like Atrexis"
+        },
+        {
+          "name": "Shadow Bolt Volley",
+          "text": "Cast on everyone"
+        },
+        {
+          "name": "Curse of Thorns",
+          "text": "Cast on the tank; deals damage to them whenever they deal damage"
+        }
+      ],
+      "everyone": [
+        "Decurse Curse of Thorns if possible"
+      ],
+      "tank": [
+        "Curse of Thorns damages the tank whenever they deal damage"
+      ]
+    },
+    {
+      "name": "Arcane Anomaly",
+      "overview": "Boss in Krasus Landing that deals heavy physical damage and a channelled arcane beam",
+      "abilities": [
+        {
+          "name": "Arcane Bolt",
+          "text": "Blasts the tank for around 500 arcane damage"
+        },
+        {
+          "name": "Focal Blast",
+          "text": "Channelled arcane beam for 3 seconds that sweeps clockwise or counterclockwise"
+        }
+      ],
+      "everyone": [
+        "Survive the Focal Blast beam damage and keep the boss down"
+      ],
+      "tank": [
+        "Arcane Bolt hits the tank for around 500 arcane damage"
+      ]
+    },
+    {
+      "name": "Arcanic Enigma",
+      "overview": "Boss patrolling the garden on the southern bank of Dalaran with two Mana Phantoms",
+      "abilities": [
+        {
+          "name": "Manamorph",
+          "text": "Polymorph effect on random targets that can be dispelled; does not work on druids in cat form"
+        },
+        {
+          "name": "Silence",
+          "text": "AoE silence that ranged players can avoid"
+        },
+        {
+          "name": "Summon Manaling",
+          "text": "Summons adds throughout the fight"
+        }
+      ],
+      "everyone": [
+        "Ranged should avoid the AoE Silence",
+        "Balance killing adds against damaging the boss"
+      ],
+      "damage": [
+        "Interrupt and stun Mana Burn from the two Mana Phantoms ASAP"
+      ]
+    },
+    {
+      "name": "Unstable Sentinel",
+      "overview": "Boss in the trade area of Dalaran with two main abilities, Arcing Smash and Malfunction",
+      "abilities": [
+        {
+          "name": "Arcing Smash",
+          "text": "Frontal cleave that hits all targets"
+        },
+        {
+          "name": "Malfunction",
+          "text": "Pulsing AoE damage to anyone within 25 yards"
+        }
+      ],
+      "positioning": [
+        "Face the boss away from everyone else"
+      ],
+      "everyone": [
+        "Ranged players can avoid Malfunction completely"
+      ],
+      "tank": [
+        "Arcing Smash is a frontal cleave, so face the boss away from the group",
+        "He hits the tank relatively hard"
+      ],
+      "damage": [
+        "Stun the boss before he starts Malfunction"
+      ]
+    },
+    {
+      "name": "Fel Ancient",
+      "overview": "Boss in the center of Dalaran City that can only be engaged after talking to Grindle Firespark to remove barriers",
+      "abilities": [
+        {
+          "name": "Entangle",
+          "text": "Roots players for 10 seconds while dealing damage"
+        },
+        {
+          "name": "Fel Timbers",
+          "text": "Places a green pool on the ground that damages those in it"
+        }
+      ],
+      "positioning": [
+        "Talk to Grindle Firespark to take down the barriers first"
+      ],
+      "everyone": [
+        "Move out of the pools ASAP",
+        "Use Blessing of Freedom to remove the roots"
+      ]
+    },
+    {
+      "name": "Mana Devourer",
+      "overview": "Boss near the Violet Hold that drains mana from the whole group",
+      "abilities": [
+        {
+          "name": "Drain Vitality",
+          "text": "Cast on the primary threat target as Arcane damage over time"
+        },
+        {
+          "name": "Debilitate",
+          "text": "Hits everyone for Arcane damage and drains 200 mana from all players"
+        }
+      ],
+      "positioning": [
+        "Clear the entire room before starting, as anyone not killed will engage"
+      ],
+      "everyone": [
+        "Take the boss down before it drains all your team's mana"
+      ]
+    },
+    {
+      "name": "Shade of the Archmage",
+      "overview": "Final boss that appears to be the Shade of Aran from Karazhan, spawning in the Purple Parlor",
+      "abilities": [
+        {
+          "name": "Arcane Bolt",
+          "text": "Hits the tank for intense arcane damage"
+        },
+        {
+          "name": "Bounding Mana",
+          "text": "Summons a mana sphere that propels outwards and returns to its original position"
+        },
+        {
+          "name": "Arcane Explosion",
+          "text": "Damages anyone within 20 yards after the sphere returns"
+        },
+        {
+          "name": "Mass Polymorph",
+          "text": "Cast at 0 mana, followed by Evocation to regain mana"
+        }
+      ],
+      "positioning": [
+        "Speak to Archmage Modela near the keep of Dalaran to access the portal to the Purple Parlor",
+        "Move the Shade from where Bounding Mana was cast"
+      ],
+      "everyone": [
+        "Avoid the Arcane Explosion after the mana sphere returns"
+      ],
+      "tank": [
+        "Arcane Bolt hits the tank for intense arcane damage"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Fallen Mage",
+      "note": "Casts Frostbolt on the primary threat target; pull using line of sight"
+    },
+    {
+      "name": "Fallen Warrior",
+      "note": "Casts Hamstring on the primary threat target"
+    },
+    {
+      "name": "Kirin Tor Necromancer",
+      "note": "Casts Raise Dead repeatedly and buffs itself and skeletons with Unholy Frenzy"
+    },
+    {
+      "name": "Seeking Remnant",
+      "note": "Can detect stealthed players"
+    },
+    {
+      "name": "Saturated Remnant",
+      "note": "Arcane auto-attacks mean Warriors and Paladin tanks cannot block its melee"
+    },
+    {
+      "name": "Phantasm",
+      "note": "Protects itself and allies with Reflection Field, reflecting magic spells back at players"
+    },
+    {
+      "name": "Fragmented Sentry",
+      "note": "Arcing Smash damages all players in front of it"
+    },
+    {
+      "name": "Mana Phantom",
+      "note": "Casts Mana Burn on primary threat targets; interrupt and stun it"
+    }
+  ]
+}

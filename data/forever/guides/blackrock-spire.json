@@ -1,0 +1,637 @@
+{
+  "instance": "Blackrock Spire",
+  "kind": "dungeon",
+  "source": {
+    "name": "Warcraft Tavern",
+    "url": "https://www.warcrafttavern.com/forever/guides/blackrock-spire/",
+    "updated": "2026-12-10"
+  },
+  "level": {
+    "min": 55,
+    "max": 60
+  },
+  "players": null,
+  "summary": "Lower Blackrock Spire (level 55-60) leads to Upper Blackrock Spire, a 10-man attunement instance (level 59-60)",
+  "bosses": [
+    {
+      "name": "Burning Felguard",
+      "rare": true,
+      "overview": "A rare felguard that appears while Scarshield Warlocks summon minions through portals, usually replacing an imp",
+      "abilities": [],
+      "tank": [
+        "Pick up this rare add and tank it like any other melee NPC"
+      ],
+      "healer": [
+        "Maintain healing on the tank and watch other members taking damage"
+      ],
+      "damage": [
+        "These are tank and spank mobs"
+      ]
+    },
+    {
+      "name": "Spirestone Butcher",
+      "rare": true,
+      "overview": "A level 57 elite rare ogre in the hallway where Highlord Omokk resides. It spawns in the pack before Omokk",
+      "abilities": [],
+      "everyone": [
+        "Handle the rare ogre before the other members of the pack"
+      ],
+      "tank": [
+        "Initiate and maintain threat while DPS focus him down"
+      ],
+      "healer": [
+        "Focus on healing the tank, this ogre hits harder than regular mobs"
+      ],
+      "damage": [
+        "CC the other mobs in the group",
+        "Make Spirestone Butcher your primary target"
+      ]
+    },
+    {
+      "name": "Spirestone Battle Lord",
+      "rare": true,
+      "overview": "A rare ogre that replaces another melee mob in a group before Highlord Omokk's room",
+      "abilities": [],
+      "tank": [
+        "Initiate and maintain threat while DPS focus him down"
+      ],
+      "healer": [
+        "Focus on healing the tank, this ogre hits harder than regular mobs"
+      ],
+      "damage": [
+        "Try to CC the casters in the group",
+        "Focus down the Battle Lord"
+      ]
+    },
+    {
+      "name": "Spirestone Lord Magus",
+      "rare": true,
+      "overview": "A rare spawn that replaces one of the typical mobs that spawn before Omokk",
+      "abilities": [],
+      "tank": [
+        "Maintain threat while DPS maximize output on the Magus"
+      ],
+      "healer": [
+        "Paladins should be ready to dispel party members from Polymorph"
+      ]
+    },
+    {
+      "name": "Highlord Omokk",
+      "overview": "The first Lower boss, a level 59 elite joined by two adds",
+      "abilities": [
+        {
+          "name": "Knock Away",
+          "text": "Tosses players around"
+        },
+        {
+          "name": "Enrage",
+          "text": "Hits hard when active"
+        }
+      ],
+      "positioning": [
+        "Tank against a wall away from the group",
+        "Stay away from the front of the boss"
+      ],
+      "tank": [
+        "Establish threat on Omokk and any non-CC'd add",
+        "Let DPS burn the add first"
+      ],
+      "healer": [
+        "Watch the tank's health closely during Enrage"
+      ],
+      "damage": [
+        "CC one or both adds if possible",
+        "Kill the free add or Omokk first, then the rest"
+      ]
+    },
+    {
+      "name": "Shadow Hunter Vosh'gajin",
+      "overview": "A level 59 elite Troll accompanied by two Smolderthorn Shadow Priests",
+      "abilities": [
+        {
+          "name": "Hex",
+          "text": "Can hit multiple party members"
+        },
+        {
+          "name": "Curse of Blood",
+          "text": "Needs decursing"
+        }
+      ],
+      "positioning": [
+        "Tank pulls the boss away from the group"
+      ],
+      "tank": [
+        "Pull away while DPS use CC and burn an add",
+        "When CC breaks, switch to the other add"
+      ],
+      "healer": [
+        "Track Hex targets and decurse Curse of Blood"
+      ],
+      "damage": [
+        "Use CC on adds",
+        "With only one CC, kill the other add before the boss",
+        "Mages and Druids decurse"
+      ]
+    },
+    {
+      "name": "War Master Voone",
+      "overview": "A level 59 elite Troll at the end of a long troll-filled hallway, down a large ramp from Vosh'gajin. He has no adds",
+      "abilities": [
+        {
+          "name": "Cleave",
+          "text": "Heavy melee damage to those in front"
+        }
+      ],
+      "positioning": [
+        "Tank pulls the boss away from the group with the back to a wall"
+      ],
+      "tank": [
+        "Hold threat and use defensive cooldowns as needed"
+      ],
+      "healer": [
+        "Keep the tank topped off at all times"
+      ],
+      "damage": [
+        "Do not stand in front of the boss",
+        "the boss will likely kill you if pulled off the tank"
+      ]
+    },
+    {
+      "name": "Mor Grayhoof",
+      "overview": "A Tier 0.5 quest boss summoned in Voone's room with the Brazier of Beckoning",
+      "abilities": [
+        {
+          "name": "Hurricane",
+          "text": "Avoid standing in it"
+        },
+        {
+          "name": "Rejuvenation",
+          "text": "Purge it"
+        },
+        {
+          "name": "Healing Touch",
+          "text": "Interrupt it"
+        },
+        {
+          "name": "Reflection",
+          "text": "Used in Faerie Dragon form"
+        }
+      ],
+      "positioning": [
+        "Tank in the middle of the room"
+      ],
+      "tank": [
+        "Use Shield Slam to purge Rejuvenation as a Warrior",
+        "Keep primary threat through shapeshifts"
+      ],
+      "healer": [
+        "Purge Rejuvenation if possible",
+        "Stay out of Hurricane"
+      ],
+      "damage": [
+        "Avoid Hurricane",
+        "Interrupt Healing Touch",
+        "Purge Rejuvenation if possible"
+      ]
+    },
+    {
+      "name": "Bannok Grimaxe",
+      "rare": true,
+      "overview": "A rare orc found among tents in the room before Mother Smolderweb's lair. It may be seated or sleeping and is hard to spot",
+      "abilities": [],
+      "tank": [
+        "Manage Bannok and the other mobs"
+      ],
+      "healer": [
+        "Keep the tank topped off"
+      ],
+      "damage": [
+        "CC as many other orcs as possible",
+        "Then burn Bannok"
+      ]
+    },
+    {
+      "name": "Mother Smolderweb",
+      "overview": "A level 59 elite spider at the top of a webbed area full of spiders",
+      "abilities": [
+        {
+          "name": "Crystallize",
+          "text": "Stuns the tank, who cannot defend themselves"
+        },
+        {
+          "name": "Mother's Milk",
+          "text": "Stuns and poisons nearby players"
+        }
+      ],
+      "positioning": [
+        "Tank faces the boss away from the group",
+        "Ranged players stay at maximum distance"
+      ],
+      "everyone": [
+        "Immature Venom Sacs from surrounding spiders cure poisons"
+      ],
+      "tank": [
+        "Keep threat high so DPS do not pull the boss while you are stunned"
+      ],
+      "healer": [
+        "Increase healing when the tank is Crystallized",
+        "Stay far from the boss"
+      ],
+      "damage": [
+        "Stay behind the boss to avoid Crystallize",
+        "Stay at max range to avoid Mother's Milk"
+      ]
+    },
+    {
+      "name": "Crystal Fang",
+      "rare": true,
+      "overview": "A rare tank and spank boss found just after Mother Smolderweb, with interesting loot",
+      "abilities": [
+        {
+          "name": "Adds on death",
+          "text": "Four non-elite adds spawn when it dies"
+        }
+      ],
+      "tank": [
+        "Maintain tank duties"
+      ],
+      "healer": [
+        "Heal the tank and any party members hit by the adds after death"
+      ],
+      "damage": [
+        "Focus the boss, then handle the four adds"
+      ]
+    },
+    {
+      "name": "Urok Doomhowl",
+      "overview": "Summoned at the Tribute Pile using Omokk's Head and a Roughshod Pike. Waves of elite ogres arrive before Urok, a level 60 elite",
+      "abilities": [
+        {
+          "name": "Roughshod Pike",
+          "text": "Kills one ogre every 30 seconds at the Tribute Pile"
+        },
+        {
+          "name": "Intimidating Roar",
+          "text": "Fears the group, dispellable"
+        }
+      ],
+      "tank": [
+        "Keep adds occupied and track CC durations",
+        "Urok hits hard"
+      ],
+      "healer": [
+        "Keep the tank topped off",
+        "Watch for ogres chasing players who used Polymorph when CC breaks"
+      ],
+      "damage": [
+        "Use CC on ogres as they enter",
+        "Dispel Intimidating Roar",
+        "Let the tank take Urok after he arrives"
+      ]
+    },
+    {
+      "name": "Quartermaster Zigris",
+      "overview": "A boss found after Urok's room",
+      "abilities": [
+        {
+          "name": "Stun Bomb",
+          "text": "Stuns players"
+        }
+      ],
+      "everyone": [
+        "Tank and spank",
+        "Spread out to avoid Stun Bomb"
+      ]
+    },
+    {
+      "name": "Halycon",
+      "overview": "A giant Worg boss with Worg Pups. Gizrul engages shortly after it dies",
+      "abilities": [
+        {
+          "name": "Worg Pups",
+          "text": "Low health adds at the start of the fight"
+        }
+      ],
+      "tank": [
+        "Pull Halycon away and maintain threat"
+      ],
+      "healer": [
+        "Use HoTs and shields early, when DPS take pup damage",
+        "Focus on the tank after the pups die"
+      ],
+      "damage": [
+        "Kill the pups first, then switch to Halycon"
+      ]
+    },
+    {
+      "name": "Gizrul the Slavener",
+      "overview": "A Worg boss that engages shortly after Halycon dies",
+      "abilities": [
+        {
+          "name": "Enrage",
+          "text": "Use defensive cooldowns during it"
+        },
+        {
+          "name": "Infected Bite",
+          "text": "DoT on the tank"
+        }
+      ],
+      "everyone": [
+        "Eat and drink before the pull"
+      ],
+      "tank": [
+        "Tank and spank with defensive cooldowns during Enrage"
+      ],
+      "healer": [
+        "Only the tank should take damage",
+        "Heal the DoT"
+      ]
+    },
+    {
+      "name": "Ghok Bashguud",
+      "rare": true,
+      "overview": "A rare orc spawning after Halycon's room, accompanied by two level 59 elite adds",
+      "abilities": [],
+      "tank": [
+        "Tank and spank"
+      ],
+      "damage": [
+        "CC the adds and burn Ghok"
+      ]
+    },
+    {
+      "name": "Pyroguard Emberseer",
+      "overview": "The first Upper boss and mandatory to progress. Three or more members must click the Blackrock Altar to summon it, after waves of Incarcerators",
+      "abilities": [
+        {
+          "name": "Fire Nova",
+          "text": "Damages the melee group"
+        }
+      ],
+      "positioning": [
+        "Fight away from the ranged group"
+      ],
+      "everyone": [
+        "The melee group takes damage from Fire Nova"
+      ],
+      "tank": [
+        "Maintain the primary threat position while fighting away from ranged"
+      ],
+      "healer": [
+        "Stand away from the boss and focus healing on the melee group while focusing the tank"
+      ],
+      "damage": [
+        "AoE down the adds before Emberseer spawns",
+        "Ranged DPS stay away from Emberseer to avoid Fire Nova",
+        "Do not overtake the tank's primary threat"
+      ]
+    },
+    {
+      "name": "Solakar Flamewreath",
+      "overview": "A special boss that only spawns during the Father Flame event in the Rookery of Upper Blackrock Spire. It spawns adds",
+      "abilities": [
+        {
+          "name": "War Stomp",
+          "text": "Stay away from the boss to avoid it"
+        }
+      ],
+      "positioning": [
+        "Tank the boss against the wall where it spawns"
+      ],
+      "tank": [
+        "Pick up adds as they spawn so they do not attack healers",
+        "Maintain threat on the boss while DPS burn it"
+      ],
+      "healer": [
+        "Stand away from the boss to avoid War Stomp",
+        "Keep the group topped off while focusing the tank"
+      ],
+      "damage": [
+        "Focus down the adds when they spawn, otherwise focus the boss",
+        "Ranged should stand away from the boss to avoid War Stomp"
+      ]
+    },
+    {
+      "name": "Goraluk Anvilcrack",
+      "overview": "A basic melee encounter that is optional and often skipped",
+      "abilities": [
+        {
+          "name": "Backhand",
+          "text": "Stuns the main tank"
+        }
+      ],
+      "positioning": [
+        "Tank the boss away from the group"
+      ],
+      "tank": [
+        "The off tank gets aggro or Taunts the boss when the main tank is stunned by Backhand"
+      ],
+      "healer": [
+        "Focus healing on the main tank while standing away from the boss",
+        "The main tank needs extra healing when stunned"
+      ],
+      "damage": [
+        "This fight is a tank and spank",
+        "Do not overtake the primary threat position from the tanks"
+      ]
+    },
+    {
+      "name": "Warchief Rend Blackhand",
+      "overview": "Watches from an unreachable ledge, then enters with his mount Gyth. Both must be defeated to progress",
+      "abilities": [
+        {
+          "name": "Whirlwind",
+          "text": "Rend's melee attack, avoid while both mobs are alive"
+        },
+        {
+          "name": "Thunderclap",
+          "text": "Rend's ability, ranged should stay out of range"
+        },
+        {
+          "name": "Corrosive Acid Breath",
+          "text": "Gyth breath, stay behind Gyth"
+        },
+        {
+          "name": "Flame Breath",
+          "text": "Gyth breath, stay behind Gyth"
+        }
+      ],
+      "positioning": [
+        "Stay behind Gyth to avoid his breath attacks"
+      ],
+      "everyone": [
+        "If you have the Seal of Ascension equipped, right-click it to summon Vaelstrasz to heal the group"
+      ],
+      "tank": [
+        "Main tank stays on Gyth while the off tank picks up Rend",
+        "Avoid Rend's Whirlwind and Thunderclap while both mobs are alive"
+      ],
+      "healer": [
+        "Assign a healer to each tank",
+        "Stay at maximum range to avoid Whirlwind and Thunderclap"
+      ],
+      "damage": [
+        "When split at 20%, focus Gyth first, then switch to Rend",
+        "Melee should avoid Rend's Whirlwind as best as possible",
+        "Ranged should stay at maximum distance"
+      ]
+    },
+    {
+      "name": "The Beast",
+      "overview": "A challenging boss in a room in Upper Blackrock Spire. Clear the surrounding adds first and watch for stealth Blackhand Assassins",
+      "abilities": [
+        {
+          "name": "Flamebreak",
+          "text": "Area damage that knocks players back"
+        },
+        {
+          "name": "Fear",
+          "text": "Fears nearby players"
+        }
+      ],
+      "positioning": [
+        "Tank keeps their back to a wall so they are not knocked around by Flamebreak",
+        "Ranged and healers stay at max distance to outrange Fear and Flamebreak"
+      ],
+      "everyone": [
+        "Clear the surrounding adds before pulling The Beast",
+        "Watch for stealth Blackhand Assassins"
+      ],
+      "tank": [
+        "Hold top threat so The Beast returns to the tank after charging another raid member"
+      ],
+      "healer": [
+        "Watch who The Beast charges and give them extra healing",
+        "Keep melee and tanks topped off for Flamebreak AoE"
+      ],
+      "damage": [
+        "Ranged DPS should stay at max distance",
+        "Anyone charged should use self-healing to ease the healers' load"
+      ]
+    },
+    {
+      "name": "General Drakkisath",
+      "overview": "The final Upper boss, accompanied by two Chromatic Elite Guard adds. Often called the hardest fight in Upper Blackrock Spire",
+      "abilities": [
+        {
+          "name": "Flame Breath",
+          "text": "Frontal damage"
+        },
+        {
+          "name": "Cleave",
+          "text": "Melee damage"
+        },
+        {
+          "name": "Conflagration",
+          "text": "Hits the tank hard and must be taunted off"
+        },
+        {
+          "name": "Thunderclap",
+          "text": "Ranged DPS should avoid it"
+        }
+      ],
+      "positioning": [
+        "Face the boss toward a wall and away from the group",
+        "One DPS kites Drakkisath back around The Beast's room, a Mage with Blink is suggested"
+      ],
+      "tank": [
+        "Assign one tank to each Chromatic Elite Guard, killing the main tank's guard first",
+        "Off tank taunts Drakkisath after Conflagration"
+      ],
+      "healer": [
+        "Assign a healer to the tanks and spread HoTs across the raid",
+        "Heal the first tank after Conflagration",
+        "Do not cast on the kiting player, it generates threat"
+      ],
+      "damage": [
+        "Kill the adds in order, then Drakkisath",
+        "The kiter stays behind the boss to avoid Flame Breath and Cleave",
+        "Ranged DPS stay at max distance"
+      ]
+    },
+    {
+      "name": "Jed Runewatcher",
+      "rare": true,
+      "overview": "An optional rare boss that patrols the same room as Goraluk Anvilcrack. Some groups check for him and reset if he is not there",
+      "abilities": [],
+      "positioning": [
+        "Tank against a wall and hold the primary threat position"
+      ],
+      "tank": [
+        "Maintain primary threat"
+      ],
+      "healer": [
+        "Focus healing on the tank"
+      ],
+      "damage": [
+        "Tank and spank, letting the tank hold threat"
+      ]
+    },
+    {
+      "name": "Lord Valthalak",
+      "overview": "A Tier 0.5 quest boss summoned in The Beast's room with the Brazier of Beckoning. Often called the hardest encounter of that questline",
+      "abilities": [
+        {
+          "name": "Shadow Bolt Volley",
+          "text": "Fired at the group after 40% health"
+        },
+        {
+          "name": "Adds' channel",
+          "text": "Kills its target if the channel finishes, regardless of health"
+        }
+      ],
+      "positioning": [
+        "Tank in the middle of the room"
+      ],
+      "everyone": [
+        "Kill the adds quickly, since their channel kills the target if it finishes"
+      ],
+      "tank": [
+        "Hold threat and save defensive cooldowns for the last 20%"
+      ],
+      "healer": [
+        "Prioritize the main tank",
+        "Others take little damage apart from occasional Shadow Bolt Volley"
+      ],
+      "damage": [
+        "Melee DPS kill adds immediately when they spawn",
+        "Adds stop spawning at 40%",
+        "Save cooldowns for the last 20%"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Incarcerators",
+      "note": "Waves before Pyroguard Emberseer. Low health, easily killed with AoE"
+    },
+    {
+      "name": "Smolderthorn Shadow Priests",
+      "note": "Accompany Vosh'gajin"
+    },
+    {
+      "name": "Spire Spiders and Spire Spiderlings",
+      "note": "Surround Mother Smolderweb. Their Immature Venom Sacs cure poisons"
+    },
+    {
+      "name": "Worg Pups",
+      "note": "Accompany Halycon. Low health"
+    },
+    {
+      "name": "Elite ogres",
+      "note": "Flood Urok's room in waves"
+    },
+    {
+      "name": "Non-elite adds",
+      "note": "Four spawn when Crystal Fang dies"
+    },
+    {
+      "name": "Blackhand Assassins",
+      "note": "Stealthy enemies that may be in The Beast's room. Clear before the fight"
+    },
+    {
+      "name": "Chromatic Elite Guards",
+      "note": "Two adds that accompany Drakkisath. Each is assigned to a tank"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "instance": "Scarlet Monastery: Armory",
+  "map": "Scarlet Monastery",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/scarlet-monastery-armory",
+    "updated": "2026-11-15"
+  },
+  "level": {
+    "min": 36,
+    "max": 44
+  },
+  "players": null,
+  "summary": "Scarlet Monastery: Armory is the only dungeon in the game to contain only one boss, backed by several trash types",
+  "bosses": [
+    {
+      "name": "Herod",
+      "overview": "The sole boss of the Armory, tanked in the centre of the bottom-level room with a spinning Whirlwind mechanic",
+      "abilities": [
+        {
+          "name": "Cleave",
+          "text": "Targets the closest player within melee range of the tank"
+        },
+        {
+          "name": "Whirlwind",
+          "text": "After Blades of Light, Herod spins for high damage to anyone in melee range. He is immune to magic during it"
+        }
+      ],
+      "positioning": [
+        "Melee stand as far from the tank as possible to dodge Cleave",
+        "Casters stay at the top of the stairs where you enter during Whirlwind"
+      ],
+      "everyone": [
+        "Melee move out of range when Herod yells Blades of Light",
+        "After Herod dies, tank or root the Scarlet Trainees and AoE them down"
+      ],
+      "tank": [
+        "Tank Herod in the centre of the room on the bottom level"
+      ],
+      "damage": [
+        "Do not cast magic on Herod during Whirlwind"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Scarlet Protector",
+      "note": "Tanky, with Devotion Aura boosting nearby enemy armor. Kill ASAP. Holy Light heal is interruptible, so kick it"
+    },
+    {
+      "name": "Scarlet Myrmidon",
+      "note": "Hits very hard and uses Enrage at about 30% health, making it dangerous for the tank. High priority"
+    },
+    {
+      "name": "Scarlet Guardsman",
+      "note": "Disarm removes the tank's weapon for 10 seconds. Burn it down fast"
+    },
+    {
+      "name": "Scarlet Conjuror",
+      "note": "Casts Fireball, so kick or LoS it. Its Fire Elemental pet melees and should be treated as a normal enemy"
+    },
+    {
+      "name": "Scarlet Evoker",
+      "note": "Casts Fireball, so kick or LoS it. Uses Fire Shield, so heal through the extra damage"
+    }
+  ]
+}

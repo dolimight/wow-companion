@@ -1,0 +1,222 @@
+{
+  "instance": "Krol'dok Stronghold",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/kroldok-stronghold",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 40,
+    "max": 45
+  },
+  "players": null,
+  "summary": "The capital of the Krol'dok Ogres in the Riverglades, with six bosses and trash from the Twilight's Hammer and Shadowhide Gnolls",
+  "bosses": [
+    {
+      "name": "Slavecrusher Grox",
+      "overview": "The first boss, who controls nearby Redridge Prisoners and calls them to help throughout the fight",
+      "abilities": [
+        {
+          "name": "Force Compliance",
+          "text": "Calls nearby Redridge Prisoners to help him during the fight"
+        },
+        {
+          "name": "Bloodlust",
+          "text": "Buffs himself and nearby enemies"
+        },
+        {
+          "name": "Knockdown",
+          "text": "Stuns the primary threat target for two seconds"
+        }
+      ],
+      "positioning": [
+        "Clear a spot of prisoners before pulling, since he patrols the mines he oversees"
+      ],
+      "everyone": [
+        "Quickly take out any prisoners that are called to help"
+      ],
+      "tank": [
+        "Survive the two-second Knockdown stun"
+      ],
+      "healer": [
+        "Keep the tank alive while they are stunned by Knockdown"
+      ],
+      "damage": [
+        "Kill called prisoners quickly before focusing the boss"
+      ]
+    },
+    {
+      "name": "Twilight Commander Zarmok",
+      "overview": "Guards the entrance to the Ogre city and patrols among Twilight Grunts he trains, so pulls must be timed",
+      "abilities": [
+        {
+          "name": "Strike",
+          "text": "Hits the tank for a large portion of their health"
+        },
+        {
+          "name": "Rending Whirl",
+          "text": "Instant AoE damage to all nearby melee players"
+        },
+        {
+          "name": "Enrage",
+          "text": "At 30% health, buffs himself and all of his abilities"
+        }
+      ],
+      "positioning": [
+        "Clear most Twilight Grunts before pulling and time trash pulls so he is not pulled"
+      ],
+      "everyone": [
+        "The fewer melee players in the group, the easier this fight is"
+      ],
+      "tank": [
+        "Take Strike, which removes a good portion of health"
+      ],
+      "healer": [
+        "Give the fight full attention, since it is heavy on healing"
+      ],
+      "damage": [
+        "Take the boss down quickly, especially after the 30% Enrage"
+      ]
+    },
+    {
+      "name": "War Handler Ashka",
+      "overview": "Accompanied by the pets Snarlfang and Terrorhowl, which she sends to fixate on random players",
+      "abilities": [
+        {
+          "name": "Command: Kill!",
+          "text": "Sends her pets to fixate on random players"
+        },
+        {
+          "name": "Strike",
+          "text": "Damages the tank"
+        }
+      ],
+      "positioning": [
+        "Focus the adds first and use all available stuns, then take down the boss"
+      ],
+      "everyone": [
+        "Use stuns and focus the adds before the boss"
+      ],
+      "tank": [
+        "Take Strike damage on the tank"
+      ],
+      "damage": [
+        "Paladins use Hammer of Justice and Rogues use Cheap Shot or Kidney Shot on adds",
+        "Paladins can use Blessing of Protection on a fixated caster or healer"
+      ]
+    },
+    {
+      "name": "Nar'gurk",
+      "overview": "A powerful Ogre accompanied by Shadowhide Gnolls and Twilight's Hammer members, whose adds make the fight hard",
+      "abilities": [
+        {
+          "name": "Convert",
+          "text": "Mind controls a player until they are reduced to 50% health"
+        },
+        {
+          "name": "Shadow Bolt Volley",
+          "text": "AoE damage to all party members"
+        }
+      ],
+      "positioning": [
+        "Pull and kill some adds before starting, and use Polymorph or Sap to remove mobs temporarily",
+        "Adds killed before a wipe do not respawn on retry"
+      ],
+      "everyone": [
+        "Shadow Bolt Volley hits all party members with AoE damage"
+      ],
+      "damage": [
+        "Kill adds as soon as possible if you have no crowd control",
+        "Take control of mind controlled players and avoid burst that kills them"
+      ]
+    },
+    {
+      "name": "Bossman Toof",
+      "overview": "The encounter starts when players aggro the two Krol'dok Centurions at the start of the bridge, with more Brutes spawning on the way",
+      "abilities": [
+        {
+          "name": "Mortal Strike",
+          "text": "Same ability as Krol'dok Centurions, but more powerful"
+        },
+        {
+          "name": "Thunderclap",
+          "text": "Same ability as Krol'dok Centurions, but more powerful"
+        },
+        {
+          "name": "Demoralizing Shout",
+          "text": "Same ability as Krol'dok Centurions, but more powerful"
+        },
+        {
+          "name": "Bloodlust",
+          "text": "Cast by two Krol'dok Shaman to buff the boss"
+        }
+      ],
+      "positioning": [
+        "Aggro the two Centurions at the start of the bridge, since Brutes keep spawning as you cross"
+      ],
+      "everyone": [
+        "Watch for another wave of Brute adds during the fight"
+      ],
+      "healer": [
+        "Mortal Strike reduces healing received by 50 percent"
+      ],
+      "damage": [
+        "Kill the two Krol'dok Shaman fast, then focus the boss",
+        "Use crowd control on Brutes or take them down fast"
+      ]
+    },
+    {
+      "name": "Overlord Mugg",
+      "overview": "The final boss, guarded by two Krol'dok Centurions, who hits hard and fast",
+      "abilities": [
+        {
+          "name": "Mugg's Fury",
+          "text": "Swaps weapons, starting with Set of Maces and then Set of Mauls"
+        },
+        {
+          "name": "Crushing Slam",
+          "text": "Jumps to a ranged target, damaging and knocking back nearby players"
+        }
+      ],
+      "positioning": [
+        "Take down the two Centurion adds as soon as possible"
+      ],
+      "everyone": [
+        "Quickly take out the adds to reduce the boss's damage"
+      ],
+      "tank": [
+        "Keep the tank alive while the boss hits hard and fast"
+      ],
+      "healer": [
+        "Keep the tank alive through the boss's heavy hits"
+      ],
+      "damage": [
+        "Druid or Warrior should use Demoralizing Shout or Demoralizing Roar and Thunder Clap at the start",
+        "Use those debuffs to reduce incoming damage to the tank"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Twilight Grunt",
+      "note": "Weak alone but deadly in groups of 2 or more, with AoE Bladestorm, so kill them ASAP and use all stuns"
+    },
+    {
+      "name": "Twilight Outrider",
+      "note": "Ground mounted, travel in groups of 3 on roads, and Hooked Net immobilizes the tank; scout ahead"
+    },
+    {
+      "name": "Twilight Peon",
+      "note": "Alert nearby packs when aggroed and move very fast, so use stuns and slows"
+    },
+    {
+      "name": "Krol'dok Shaman",
+      "note": "Spam Lightning Bolt on the threat target and cast Bloodlust on allies, dangerous with physical trash"
+    },
+    {
+      "name": "Krol'dok Centurions",
+      "note": "Powerful physical damage with Mortal Strike, Thunderclap, and Demoralizing Shout, worse when Bloodlust is cast on them"
+    }
+  ]
+}

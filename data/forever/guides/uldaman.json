@@ -1,0 +1,249 @@
+{
+  "instance": "Uldaman",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/uldaman",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 41,
+    "max": 51
+  },
+  "players": null,
+  "summary": "A very large Badlands dungeon with a level spike in its second half, usually run in one go, home to troggs, Dark Iron, and Archaedas",
+  "bosses": [
+    {
+      "name": "Revelosh",
+      "overview": "An early trogg boss accompanied by two Stonevault Rockchewers that cannot be pulled separately",
+      "abilities": [
+        {
+          "name": "Lightning Bolt",
+          "text": "Cast by Revelosh"
+        },
+        {
+          "name": "Chain Lightning",
+          "text": "Cast by Revelosh"
+        },
+        {
+          "name": "Enrage",
+          "text": "Rockchewers only enrage at low HP"
+        }
+      ],
+      "everyone": [
+        "If you cannot crowd control the Rockchewers, focus Revelosh first, then the adds, to avoid Enrage"
+      ],
+      "damage": [
+        "Crowd control such as Polymorph from a Mage can help"
+      ]
+    },
+    {
+      "name": "The Lost Dwarves",
+      "overview": "A Horde-only boss fight against Baelog, Eric 'The Swift', and Olaf",
+      "abilities": [
+        {
+          "name": "Shoot",
+          "text": "Baelog's ranged attack"
+        },
+        {
+          "name": "Intercept",
+          "text": "Eric 'The Swift' charge; crowd control him to stop it"
+        },
+        {
+          "name": "Shield Slam",
+          "text": "Olaf stuns the tank for 2 seconds, which can move threat"
+        }
+      ],
+      "positioning": [
+        "Stack on the tank and slowly drag the other two to Baelog so he cannot shoot"
+      ],
+      "everyone": [
+        "Use crowd control on all three, prioritizing Eric 'The Swift' for his Intercept"
+      ],
+      "tank": [
+        "Olaf's Shield Slam stuns the tank for 2 seconds, allowing threat to shift"
+      ],
+      "damage": [
+        "Crowd control Baelog if needed"
+      ]
+    },
+    {
+      "name": "Ironaya",
+      "overview": "Only available after combining the Gni'kiv Medallion and The Shaft of Tsol into the Staff of Prehistoria",
+      "abilities": [
+        {
+          "name": "Knock Away",
+          "text": "A knockback"
+        },
+        {
+          "name": "War Stomp",
+          "text": "A knockback, not a stun"
+        },
+        {
+          "name": "Arcing Smash",
+          "text": "A frontal attack"
+        }
+      ],
+      "positioning": [
+        "The medallion is in a chest in the Lost Dwarves room; the Shaft drops from Revelosh",
+        "Place the Staff of Prehistoria on the keystone in the room after Revelosh's area"
+      ],
+      "tank": [
+        "Face her away from the party against a wall to negate Knock Away and Arcing Smash",
+        "Be ready to taunt after a knockback, since knockbacks also drop threat"
+      ],
+      "healer": [
+        "Stay away from the boss to avoid War Stomp"
+      ],
+      "damage": [
+        "Ranged should stay away from the boss to avoid War Stomp"
+      ]
+    },
+    {
+      "name": "Obsidian Sentinel",
+      "overview": "The fourth boss, found near the back entrance, which summons adds from its body and is level 44",
+      "abilities": [
+        {
+          "name": "Summon Obsidian Shard",
+          "text": "Summons adds throughout the fight from its body"
+        }
+      ],
+      "everyone": [
+        "Take down the adds first, then the boss"
+      ],
+      "damage": [
+        "Immune to damage over time effects, so do not rely on DoTs"
+      ]
+    },
+    {
+      "name": "Ancient Stone Keeper",
+      "overview": "Very dangerous if trash is pulled with him; he patrols his room and is immune to damage over time effects",
+      "abilities": [
+        {
+          "name": "Sand Storms",
+          "text": "Silences players hit by a storm and slows their movement"
+        }
+      ],
+      "positioning": [
+        "Carefully pull the trash around him until it is safe to pull the boss"
+      ],
+      "everyone": [
+        "Sand Storms can be fatal when other trash is involved"
+      ],
+      "damage": [
+        "Immune to damage over time effects, so do not rely on DoTs"
+      ]
+    },
+    {
+      "name": "Galgann Firehammer",
+      "overview": "A fire sorcerer Dark Iron Dwarf accompanied by two Shadowforge Geologists",
+      "abilities": [
+        {
+          "name": "Fire Nova",
+          "text": "Fire damage to nearby players"
+        },
+        {
+          "name": "Flame Lash",
+          "text": "Burst damage that reduces fire resistance"
+        },
+        {
+          "name": "Flame Shock",
+          "text": "Burst damage"
+        },
+        {
+          "name": "Amplify Flames",
+          "text": "Can be fatal with his other fire abilities if not dispelled"
+        }
+      ],
+      "positioning": [
+        "Keep all ranged far from the boss to avoid Fire Nova"
+      ],
+      "everyone": [
+        "A Paladin or Priest with magic dispel should remove Amplify Flames whenever it goes out"
+      ],
+      "healer": [
+        "Keep the tank close to full HP, since Flame Shock and Flame Lash burst can be deadly"
+      ],
+      "damage": [
+        "Crowd control and stun the adds, or kill them ASAP without crowd control"
+      ]
+    },
+    {
+      "name": "Grimlok",
+      "overview": "The penultimate boss, fought with a Stonevault Geomancer, a Stonevault Brawler, and a Jadespine Basilisk",
+      "abilities": [
+        {
+          "name": "Bloodlust",
+          "text": "Makes everyone attack faster and harder"
+        },
+        {
+          "name": "Shrink",
+          "text": "Cast during the fight"
+        },
+        {
+          "name": "Lightning Bolt",
+          "text": "Cast during the fight"
+        },
+        {
+          "name": "Chain Bolt",
+          "text": "Cast during the fight"
+        }
+      ],
+      "everyone": [
+        "Use personal or external defensives on the tank during Bloodlust",
+        "Use stuns on the adds to reduce incoming damage"
+      ],
+      "damage": [
+        "Kill the Jadespine Basilisk first, since its Crystalline Slumber stun lasts 15 seconds",
+        "Then focus down Grimlok"
+      ]
+    },
+    {
+      "name": "Archaedas",
+      "overview": "The final boss, level 47, whose main ability is a Ground Tremor stun and adds summoned at 20 percent HP",
+      "abilities": [
+        {
+          "name": "Ground Tremor",
+          "text": "Stuns all nearby players for 2 seconds"
+        },
+        {
+          "name": "Awaken Earthen Guardians",
+          "text": "Summons adds at 20 percent HP"
+        },
+        {
+          "name": "Awaken Vault Warder",
+          "text": "Summons adds at 20 percent HP"
+        }
+      ],
+      "positioning": [
+        "Pull the boss and drag him upstairs into the previous room to buy time"
+      ],
+      "damage": [
+        "A Hunter with Aspect of the Cheetah can pull and drag him, then burn him from 20 percent to 0",
+        "Without that, use crowd control or stuns on the adds"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Stonevault Oracle",
+      "note": "Casts Healing Wave, Lightning Shield, and Lava Spout Totem; prioritize these and kill totems immediately"
+    },
+    {
+      "name": "Jadespine Basilisk",
+      "note": "Reflection reflects magic damage for 5 seconds; Crystalline Slumber stuns for 15 seconds and must be dispelled ASAP"
+    },
+    {
+      "name": "Earthen Sculptor",
+      "note": "Flame Buffet deals increasing damage per application; kill fast"
+    },
+    {
+      "name": "Shadowforge Relic Hunter",
+      "note": "Important; interrupt Heal, and stun them since Silence lasts 6 seconds"
+    },
+    {
+      "name": "Shadowforge Geologist",
+      "note": "Flame Lash reduces fire resistance; move out of powerful Flame Spike AoE and heal Flame Lash targets"
+    }
+  ]
+}

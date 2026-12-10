@@ -75,8 +75,8 @@ World of Warcraft art is © Blizzard Entertainment
 
 # WoW: Forever art
 
-`forever/*.jpg` are the loading-screen images of WoW: Forever's dungeons and raids (`LoadingScreens` through `Map`), read from the game files with the app's game data engine by `npm run forever-instances` on 2026-12-09
-Widescreen images are cropped like the raid art. Classic 4:3 screens, read from the shared data folder when Forever has not streamed them, are cut out of their frame and logo and saved 1440 px wide at JPEG quality 80
+`forever/*.jpg` are the loading-screen images of WoW: Forever's dungeons and raids (`LoadingScreens` through `Map`), read from the game files by `npm run forever-instances` on 2026-12-10
+Forever's own copies are 2048 px; when the launcher has not streamed one to disk, the script fetches it from Blizzard's CDN by the encoding key in Forever's build (`scripts/cdn.ts`). Widescreen images are cropped like the raid art and saved up to 2048 px wide. Classic 4:3 screens are cut out of their frame and logo and saved 2048 px wide at JPEG quality 80. Scarlet Monastery's four wings share one image. Instances newer than the installed game files, and raids whose loading screen has no image in the installed build (Hyjal Summit, The Barrow Deeps), have none yet
 World of Warcraft art is © Blizzard Entertainment
 
 # Encounter icons

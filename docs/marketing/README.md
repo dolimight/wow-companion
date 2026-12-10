@@ -17,6 +17,8 @@ Original promotional artwork and real app captures for the project README and sh
 
 The banner and social card were created on 2026-11-03 with the built-in image-generation tool, using the existing [compass logo](../../public/assets/wow-companion-logo.png) as a supporting brand reference. Their atlas scenes are original promotional illustrations, not game maps or app screenshots
 
+On 2026-12-10 the banner's footer line was replaced by hand to read 'A local desktop companion for Retail WoW and WoW: Forever', once the app supported both editions; the rest of the image is unchanged
+
 The [exact prompts](prompts.md) retain the requested copy, visual direction, and restrictions. The existing logo's provenance remains in [app assets](../../public/assets/README.md)
 
 The app captures were taken on 2026-11-12 from the development build in dark mode at 1460 pixels wide (the gear plan at 1460 by 1120), using the maintainer's own character with the owner's consent. Item icons, talent art, and the character model come from the locally installed game; top-player names, scores, and builds come from public Raider.IO rankings; damage values come from a local SimulationCraft run

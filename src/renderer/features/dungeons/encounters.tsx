@@ -43,7 +43,7 @@ export const flagLabels: Partial<Record<JournalFlag, { label: string; tone: 'neu
   tank: { label: 'Tank', tone: 'neutral' }, healer: { label: 'Healer', tone: 'neutral' }, damage: { label: 'Damage', tone: 'neutral' },
 }
 
-export function BossCard({ boss, index, role, plan, defaultOpen, showMythic = false, character, coach }: { boss: JournalBoss; index: number; role: JournalRole; plan: StrategyNotes | undefined; defaultOpen: boolean; showMythic?: boolean; /** Shows the boss's loot for this character, as raids drop it per boss */ character?: Character; /** Offers tips for this character's spec from the connected AI assistant */ coach?: { character: Character; instance: string; difficulty: string } }) {
+export function BossCard({ boss, index, role, plan, defaultOpen, showMythic = false, character, coach, badges, numbered = true, footer, loot }: { boss: JournalBoss; index: number; role: JournalRole; plan: StrategyNotes | undefined; defaultOpen: boolean; showMythic?: boolean; /** Shows the boss's loot for this character, as raids drop it per boss */ character?: Character; /** Offers tips for this character's spec from the connected AI assistant */ coach?: { character: Character; instance: string; difficulty: string }; /** More chips beside the boss's name, such as a rare spawn's */ badges?: React.ReactNode; /** False for an encounter outside the boss count, such as a rare spawn */ numbered?: boolean; /** Shown last in the open card, such as where this boss's strategy came from */ footer?: React.ReactNode; /** How the loot list reads, for loot that is not this season's */ loot?: LootSource }) {
   const [open, setOpen] = useState(defaultOpen)
   const tips = boss.tips.filter(tip => tip.role === role).map(tip => tip.text)
   const keyCount = boss.abilities.flatMap(ability => [ability, ...ability.children]).filter(ability => whyItMatters(ability.flags, role)).length
@@ -51,7 +51,7 @@ export function BossCard({ boss, index, role, plan, defaultOpen, showMythic = fa
     <Card as="article" className="boss-card">
       <button type="button" className="boss-head" aria-expanded={open} onClick={() => setOpen(!open)}>
         <ItemIcon icon={boss.portrait} size="large" label={boss.name} />
-        <span className="boss-title"><b>{boss.name}</b><Badge>Boss {index + 1}</Badge>{keyCount > 0 && <Badge tone="blue">{keyCount} for {roleLabels[role].toLowerCase()}</Badge>}{plan?.positioning?.length ? <Badge><Move size={11} aria-hidden="true" />Positioning</Badge> : null}</span>
+        <span className="boss-title"><b>{boss.name}</b>{numbered && <Badge>Boss {index + 1}</Badge>}{badges}{keyCount > 0 && <Badge tone="blue">{keyCount} for {roleLabels[role].toLowerCase()}</Badge>}{plan?.positioning?.length ? <Badge><Move size={11} aria-hidden="true" />Positioning</Badge> : null}</span>
         <ChevronDown size={16} className="boss-chevron" aria-hidden="true" />
       </button>
       {open && <div className="boss-body">
@@ -59,7 +59,8 @@ export function BossCard({ boss, index, role, plan, defaultOpen, showMythic = fa
         <StrategyView notes={plan} role={role} journalTips={tips} showMythic={showMythic} />
         {coach && <BossCoach {...coach} boss={boss} role={role} plan={plan} mythic={showMythic} />}
         <div className="boss-abilities">{boss.abilities.map(ability => <Ability key={ability.id} ability={ability} role={role} />)}</div>
-        {character && boss.loot?.length ? <div className="boss-loot"><h4><Gem size={14} aria-hidden="true" />Loot</h4><LootList items={boss.loot} character={character} /></div> : null}
+        {character && boss.loot?.length ? <div className="boss-loot"><h4><Gem size={14} aria-hidden="true" />Loot</h4><LootList items={boss.loot} character={character} {...loot} /></div> : character && loot?.none ? <p className="muted small">{loot.none}</p> : null}
+        {footer}
       </div>}
     </Card>
   )
@@ -129,8 +130,11 @@ export function Ability({ ability, role, depth = 0 }: { ability: JournalAbility;
   )
 }
 
+/** Where a loot table comes from: the current season's has Voidcore rolls; an older game's names its own source */
+export type LootSource = { voidcore?: boolean; note?: string; /** Said in place of the loot list when a boss has none known */ none?: string }
+
 /** A loot table with what drops for you first, and a Voidcore roll's odds over those */
-export function LootList({ items: listed, character }: { items: LootItem[]; character: Character }) {
+export function LootList({ items: listed, character, voidcore = true, note }: { items: LootItem[]; character: Character } & LootSource) {
   const [all, setAll] = useState(false)
   const items = useMemo(() => uniqueDrops(listed), [listed])
   // Level is left out: a character synced before the level cap still wants to know what drops at it
@@ -143,7 +147,7 @@ export function LootList({ items: listed, character }: { items: LootItem[]; char
   return (
     <div className="loot">
       <p className="loot-summary"><b>{mine.size} of {gear}</b> gear drops for {spec}{others > 0 ? ` · ${others} non-gear ${others === 1 ? 'drop' : 'drops'}` : ''}</p>
-      {mine.size > 0 && <Card size="sm" className="loot-voidcore">
+      {voidcore && mine.size > 0 && <Card size="sm" className="loot-voidcore">
         <Sparkles size={15} aria-hidden="true" />
         <span><b>Nebulous Voidcore · {voidcoreShare(mine.size)}% each</b><small>A bonus roll gives one of the {mine.size} pieces for your loot specialization; ones you already won with a Voidcore leave its pool, so the odds rise as you collect them</small></span>
       </Card>}
@@ -159,7 +163,7 @@ export function LootList({ items: listed, character }: { items: LootItem[]; char
         ))}
       </div>
       {items.length > mine.size && <Button variant="quiet" onClick={() => setAll(!all)}>{all ? `Only gear for ${spec}` : `Show all ${items.length} drops`}</Button>}
-      <p className="muted small">Loot from the Encounter Journal. Blizzard doesn't publish drop rates, so only the Voidcore's odds are shown</p>
+      <p className="muted small">{note ?? "Loot from the Encounter Journal. Blizzard doesn't publish drop rates, so only the Voidcore's odds are shown"}</p>
     </div>
   )
 }
@@ -201,11 +205,11 @@ export function PlayBar({ title, detail, extra, popout, bosses, step, onStep, ro
 }
 
 /** The boss on screen: portrait, name, and where it falls in the run, with room on the right for a pace or other facts */
-export function PlayHero({ boss, step, total, children }: { boss: JournalBoss; step: number; total: number; children?: React.ReactNode }) {
+export function PlayHero({ boss, step, total, label, children }: { boss: JournalBoss; step: number; total: number; /** Replaces "Boss N of M", such as for a rare spawn outside the count */ label?: string; children?: React.ReactNode }) {
   return (
     <Card as="section" className="play-hero" aria-label={boss.name}>
       <ItemIcon icon={boss.portrait} size="large" label={boss.name} />
-      <div className="play-hero-name"><small>Boss {step + 1} of {total}</small><h2>{boss.name}</h2></div>
+      <div className="play-hero-name"><small>{label ?? `Boss ${step + 1} of ${total}`}</small><h2>{boss.name}</h2></div>
       {children}
     </Card>
   )

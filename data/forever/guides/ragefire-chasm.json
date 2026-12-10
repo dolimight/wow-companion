@@ -1,0 +1,117 @@
+{
+  "instance": "Ragefire Chasm",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/ragefire-chasm",
+    "updated": "2026-11-17"
+  },
+  "level": {
+    "min": 13,
+    "max": 18
+  },
+  "players": null,
+  "summary": "Horde-only dungeon in Orgrimmar with four bosses, featuring Elementals, Troggs, and members of the Burning Blade",
+  "bosses": [
+    {
+      "name": "Oggleflint",
+      "overview": "First boss, chieftain of the Ragefire Troggs, with several other troggs around him",
+      "abilities": [
+        {
+          "name": "Cleave",
+          "text": "His only ability"
+        }
+      ],
+      "positioning": [
+        "Pull a few of the troggs before pulling the boss, since the group can get overwhelmed easily"
+      ],
+      "tank": [
+        "Face the boss away from the rest of the group"
+      ]
+    },
+    {
+      "name": "Taragaman the Hungerer",
+      "overview": "Second boss, a demon with two abilities that is tanked in the middle of its platform",
+      "abilities": [
+        {
+          "name": "Fire Nova",
+          "text": "Instant AoE fire damage to everyone within melee range"
+        },
+        {
+          "name": "Uppercut",
+          "text": "Hits the tank, knocking them slightly back and up into the air"
+        }
+      ],
+      "positioning": [
+        "Tank in the middle of the platform to avoid being knocked into the lava",
+        "Pull any patrolling mobs before the boss"
+      ],
+      "tank": [
+        "Stay in the middle of the platform so Uppercut knockback does not send you into lava"
+      ]
+    },
+    {
+      "name": "Jergosh the Invoker",
+      "overview": "Third boss, a Warlock accompanied by two adds that are weaker than him",
+      "abilities": [
+        {
+          "name": "Curse of Weakness",
+          "text": "Curses players"
+        },
+        {
+          "name": "Immolate",
+          "text": "Fire damage over time, his main spell"
+        }
+      ],
+      "positioning": [
+        "Accompanied by two other adds"
+      ],
+      "damage": [
+        "Kill Jergosh first, before the two adds, since he is the most powerful of the three"
+      ]
+    },
+    {
+      "name": "Bazzalan",
+      "overview": "Final boss, accompanied by two adds, who is killed quickly before the adds",
+      "abilities": [
+        {
+          "name": "Poison",
+          "text": "Poisons the primary threat target"
+        },
+        {
+          "name": "Sinister Strike",
+          "text": "Instant physical damage to the primary threat target"
+        }
+      ],
+      "damage": [
+        "Take Bazzalan out fast, then kill his two adds"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Ragefire Shaman",
+      "note": "Casts Lightning Bolt and Healing Wave; pull into line of sight to close distance, interrupt or stun the heal"
+    },
+    {
+      "name": "Ragefire Trogg",
+      "note": "Part of the trogg pack that makes Oggleflint pulls overwhelming"
+    },
+    {
+      "name": "Molten Elemental",
+      "note": "Auto attacks and has Fire Shield, which deals reflective fire damage"
+    },
+    {
+      "name": "Searing Blade Cultist",
+      "note": "Applies Curse of Agony to the primary threat target as shadow damage over time"
+    },
+    {
+      "name": "Searing Blade Enforcer",
+      "note": "Shield Slam stuns the primary threat target for 2 seconds, so avoid pulling many at once to prevent chain-stuns"
+    },
+    {
+      "name": "Searing Blade Warlock",
+      "note": "Spams Shadow Bolt at the primary threat target, with a Voidwalker Minion; pull out of line of sight"
+    }
+  ]
+}

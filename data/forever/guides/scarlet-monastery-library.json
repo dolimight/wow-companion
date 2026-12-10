@@ -1,0 +1,89 @@
+{
+  "instance": "Scarlet Monastery: Library",
+  "map": "Scarlet Monastery",
+  "kind": "dungeon",
+  "source": {
+    "name": "Method",
+    "url": "https://www.method.gg/wow-forever/dungeons/scarlet-monastery-library",
+    "updated": "2026-11-19"
+  },
+  "level": {
+    "min": 33,
+    "max": 41
+  },
+  "players": null,
+  "summary": "Scarlet Monastery: Library is a pretty short and simple dungeon with only two bosses",
+  "bosses": [
+    {
+      "name": "Houndmaster Loksey",
+      "overview": "A very simple first boss, pulled alongside three elite Scarlet Tracking Hounds that auto-attack",
+      "abilities": [
+        {
+          "name": "Battle Shout",
+          "text": "Buffs attack power and attack speed of himself and the hounds"
+        },
+        {
+          "name": "Bloodlust",
+          "text": "Buffs attack power and attack speed of himself and the hounds"
+        }
+      ],
+      "damage": [
+        "Crowd control the Scarlet Tracking Hounds or cleave them down alongside the boss"
+      ]
+    },
+    {
+      "name": "Arcanist Doan",
+      "overview": "The second and final boss, far more complex than Loksey, with two hard counters: line of sight and distance",
+      "abilities": [
+        {
+          "name": "Detonation",
+          "text": "When the cast finishes, huge damage to targets in range if Doan has line of sight"
+        },
+        {
+          "name": "Silence",
+          "text": "10 second silence"
+        },
+        {
+          "name": "Arcane Explosion",
+          "text": "Damages players near him"
+        },
+        {
+          "name": "Arcane Bubble",
+          "text": "Shields Doan completely for 8 seconds"
+        }
+      ],
+      "positioning": [
+        "Option 1: tank in the very centre of the room and everyone runs to the outside on Detonation",
+        "Option 2: tank by the door and everyone breaks line of sight from the other side of the doorframe",
+        "Option 3: tank in the hallway outside his room and everyone breaks line of sight behind a pillar"
+      ],
+      "everyone": [
+        "Break line of sight or get out of range when Detonation is cast",
+        "After Doan dies, loot The Scarlet Key from the chest behind him"
+      ],
+      "tank": [
+        "Tank Doan at one of the three positions"
+      ],
+      "healer": [
+        "Heal through Arcane Explosion or outrange it"
+      ],
+      "damage": [
+        "Stop attacking during Arcane Bubble"
+      ]
+    }
+  ],
+  "trash": [
+    {
+      "name": "Scarlet Diviner",
+      "note": "Casts Fireball. Kick or LoS it to pull them into melee"
+    },
+    {
+      "name": "Scarlet Chaplain",
+      "note": "Power Word: Shield on targets, and Renew self-heals that can be kicked. Focus them before they get many heals"
+    },
+    {
+      "name": "Scarlet Adept",
+      "note": "Heal on allied targets and Holy Smite. Kick both, or LoS Holy Smite, and burn them down"
+    }
+  ]
+}

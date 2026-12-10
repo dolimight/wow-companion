@@ -284,6 +284,10 @@ function ExternalSource({ url, children }: { url: string | null | undefined; chi
     </Button>
   );
 }
+/** "Observed 3 hr ago", or "Not observed yet" before the first sync */
+function observed(value: string | null | undefined) {
+  return value ? `Observed ${ago(value)}` : "Not observed yet";
+}
 /** "3 hr ago", capitalized for table cells, or "Not observed" */
 function age(value: string | null | undefined) {
   if (!value) return "Not observed";
@@ -407,7 +411,8 @@ function MiniPlay() {
   if (!result.character) return <EmptyState icon={Archive} title="Character unavailable" description="Open play mode again from the main window" />;
   return (
     <MiniPlayContext.Provider value={true}>
-      {params.section === "raids" ? <RaidsPage character={result.character} /> : <DungeonsPage character={result.character} />}
+      {editionOf(result.character) === "forever" ? <ForeverInstancesPage character={result.character} kind={params.section === "raids" ? "raid" : "dungeon"} />
+        : params.section === "raids" ? <RaidsPage character={result.character} /> : <DungeonsPage character={result.character} />}
     </MiniPlayContext.Provider>
   );
 }
@@ -597,7 +602,7 @@ function SelectedPane({ character, activity }: { character: Character; activity:
         <h3>{action.title}</h3>
         <p>{action.description}</p>
       </div>
-      <div className="pane-observation">Observed {age(character.observedAt).toLowerCase()}</div>
+      <div className="pane-observation">{observed(character.observedAt)}</div>
       <div className="pane-exits">
         <CharacterLink characterId={character.id} destination={{ section: "overview" }} className="button button-primary full-width">
           <ArrowRight size={14} />
@@ -1373,7 +1378,7 @@ function CharacterFrame({
           <h1>{heading}</h1>
           <p>
             {spec(character)} · {character.region.toUpperCase()} / {character.realm}
-            {character.level != null ? ` · Level ${character.level}` : ""} · Observed {age(character.observedAt).toLowerCase()}{character.gearObservedAt && character.gearObservedAt !== character.observedAt ? ` · gear ${ago(character.gearObservedAt)}` : ""}
+            {character.level != null ? ` · Level ${character.level}` : ""} · {observed(character.observedAt)}{character.gearObservedAt && character.gearObservedAt !== character.observedAt ? ` · gear ${ago(character.gearObservedAt)}` : ""}
           </p>
           <GearFreshness character={character} />
         </div>
@@ -2104,8 +2109,8 @@ function GearEditor({
             {current?.itemId && !planned?.catalyst && <VariantToggle key={`variant:${selected}`} item={current} character={character} top={topPlayers.data} value={current.variantBonusIds ?? []} onChange={(variantBonusIds) => updateItem(true, { variantBonusIds })} />}
             <EnhancementRecommendations character={character} items={items} slot={selected} sockets={socketsOf(current)} enchantable={canEnchant(current, selected)} weights={statWeights} onWeights={(weights) => { setStatWeights(weights); setDirty(true); }} disabled={inspectorDirty} onApply={(kind, value) => updateItem(true, kind === "enchant" ? { enchant: value } : { gems: value })} />
             <p className="inspector-note">
-              This plan is scoped to {character.name}, {spec(character)}, and{" "}
-              {activityNames[activity]}
+              {editionOf(character) === "forever" ? <>This plan is scoped to {character.name}</> : <>This plan is scoped to {character.name}, {spec(character)}, and{" "}
+              {activityNames[activity]}</>}
               <br />
               It does not equip items in WoW
             </p>
@@ -2852,7 +2857,7 @@ function ModelsRoute() {
   const selection=modelsRoute.useSearch();
   const active=(roster.data??[]).filter(c=>!c.archived);
   const character=active.find(c=>c.id===lastCharacterOf(settings.data))??active.find(c=>c.isMain)??active[0]??null;
-  return <ModelViewerPage character={character} selection={selection} onSelect={next=>void navigate({to:'/models',search:next})}/>;
+  return <ModelViewerPage character={character} selection={selection} forever={settings.data?.edition==='forever'} onSelect={next=>void navigate({to:'/models',search:next})}/>;
 }
 const positive=(value:unknown)=>{const number=Number(value);return Number.isInteger(number)&&number>0?number:undefined};
 const modelsRoute=createRoute({getParentRoute:()=>rootRoute,path:'/models',validateSearch:(search:Record<string,unknown>):ViewerSelection=>({
