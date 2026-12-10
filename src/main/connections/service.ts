@@ -8,7 +8,7 @@ import { readInstall, type Edition, type WowInstall } from '../gamedata/install'
 import type { SecretStore } from '../secrets'
 import { addonStatus, installAddon, removeAddon, savedVariableFiles, type AddonStatus } from './addon'
 import { REDIRECT_URI, waitForAuthorizationCode } from './oauth-loopback'
-import { authorizeUrl, BlizzardApi, BlizzardError, blizzardRegions, fetchAccountCharacters, fetchBlizzardProfile, fetchCollectedAppearances, fetchRealms, realmSlug, requestToken, userInfo, type AccountCharacter, type BlizzardCredentials, type BlizzardProfile, type BlizzardRegion } from '../providers/blizzard'
+import { authorizeUrl, BlizzardApi, BlizzardError, blizzardRegions, fetchAccountCharacters, fetchBlizzardProfile, surnameFromPath, fetchCollectedAppearances, fetchRealms, realmSlug, requestToken, userInfo, type AccountCharacter, type BlizzardCredentials, type BlizzardProfile, type BlizzardRegion } from '../providers/blizzard'
 import type { Character } from '../../shared/domain'
 import type { GameDataStatus } from '../../shared/gamedata'
 
@@ -144,19 +144,49 @@ export function createConnections(options: ConnectionsOptions) {
     const region = character.region.toLowerCase() as BlizzardRegion
     if (!blizzardRegions.includes(region)) throw new Error('Blizzard data is not available for this region')
     if (character.edition === 'forever' && !character.surname) throw new Error('Blizzard finds WoW: Forever characters by name and surname. Log in once with the addon, or add the character with its surname')
-    const profile = await fetchBlizzardProfile(await blizzard(), { region, realm: character.realm, name: character.name, surname: character.surname, edition: character.edition })
+    const profile = await fetchBlizzardProfile(await blizzard(), { region, realm: character.realm, name: character.name, surname: character.surname, edition: character.edition }).catch(error => {
+      if (character.edition === 'forever' && error instanceof BlizzardError && error.status === 404) throw new Error('Blizzard shares WoW: Forever characters from level 10, after you log out. The addon keeps this character current until then')
+      throw error
+    })
     return applyProfile(characterId, profile, await collectedForAccount(region))
   }
 
-  async function addCharacter(input: { region: BlizzardRegion; realm?: string; name: string; surname?: string | null; edition?: Edition }) {
-    const lookup = z.object({ region: z.enum(blizzardRegions), realm: z.string().trim().max(100).default(''), name: z.string().trim().min(2).max(24), surname: z.string().trim().min(2).max(24).nullable().default(null), edition: z.enum(['retail', 'forever']).default('retail') })
-      .refine(value => value.edition === 'forever' ? !!value.surname : value.realm.length > 0, { message: 'Enter the realm, or the surname for a WoW: Forever character' }).parse(input)
+  type AccountDetails = { characterId?: number | null; profilePath?: string | null; className?: string | null; raceName?: string | null; level?: number | null }
+  async function addCharacter(input: { region: BlizzardRegion; realm?: string; name: string; surname?: string | null; edition?: Edition } & AccountDetails) {
+    const parsed = z.object({ region: z.enum(blizzardRegions), realm: z.string().trim().max(100).default(''), name: z.string().trim().min(2).max(24), surname: z.string().trim().min(2).max(24).nullable().default(null), edition: z.enum(['retail', 'forever']).default('retail'), characterId: z.number().int().positive().nullable().default(null), profilePath: z.string().max(200).nullable().default(null), className: z.string().max(100).nullable().default(null), raceName: z.string().max(100).nullable().default(null), level: z.number().int().nonnegative().nullable().default(null) })
+      .safeParse(input)
+    if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? 'That character could not be read')
+    const lookup = { ...parsed.data, surname: parsed.data.surname ?? surnameFromPath(parsed.data.profilePath) }
+    if (lookup.edition === 'forever') return addForeverCharacter(lookup)
+    if (!lookup.realm) throw new Error('Enter the realm')
     const profile = await fetchBlizzardProfile(await blizzard(), lookup)
     const ref = { provider: 'blizzard' as const, edition: lookup.edition, region: lookup.region, realmId: profile.realmSlug, characterKey: String(profile.characterId) }
     const existing = await db.call('findCharacterByRef', ref, profile.name, profile.realm)
     const character = existing ?? await db.call('addCharacter', { edition: lookup.edition, region: lookup.region, realm: profile.realm, name: profile.name, surname: lookup.surname, sourceRefs: [ref] })
     if (existing?.archived) await db.call('restoreCharacter', existing.id)
     return applyProfile(character.id, profile, await collectedForAccount(lookup.region))
+  }
+
+  /**
+   * Blizzard lists every Forever character on the account but shares a profile only from level 10, after logout.
+   * The account list is enough to add the character; its profile fills in once Blizzard has one
+   */
+  async function addForeverCharacter(lookup: { region: BlizzardRegion; name: string; surname: string | null; characterId: number | null; profilePath: string | null; className: string | null; raceName: string | null; level: number | null }) {
+    let profile: BlizzardProfile | null = null
+    if (lookup.surname || lookup.profilePath) {
+      profile = await fetchBlizzardProfile(await blizzard(), { ...lookup, realm: 'Forever', edition: 'forever', path: lookup.profilePath }).catch(error => {
+        if (error instanceof BlizzardError && error.status === 404 && lookup.characterId) return null
+        throw error
+      })
+    } else if (!lookup.characterId) throw new Error('Enter the surname for a WoW: Forever character')
+    const characterKey = String(profile?.characterId ?? lookup.characterId)
+    const ref = { provider: 'blizzard' as const, edition: 'forever' as const, region: lookup.region, realmId: profile?.realmSlug ?? 'forever', characterKey }
+    const existing = await db.call('findCharacterByRef', ref, profile?.name ?? lookup.name, profile?.realm ?? 'Forever')
+    const character = existing ?? await db.call('addCharacter', { edition: 'forever', region: lookup.region, realm: profile?.realm ?? 'Forever', name: profile?.name ?? lookup.name, surname: lookup.surname, className: lookup.className ?? 'Unknown', raceName: lookup.raceName ?? 'Unknown', level: lookup.level, sourceRefs: [ref] })
+    if (existing?.archived) await db.call('restoreCharacter', existing.id)
+    if (profile) return applyProfile(character.id, profile, null)
+    await options.changed(character.id)
+    return character
   }
 
   return {
@@ -269,12 +299,12 @@ export function createConnections(options: ConnectionsOptions) {
       if (!signed) throw new Error('Sign in with Battle.net to list your characters')
       return fetchAccountCharacters(await blizzard(), signed.accessToken, signed.region, undefined, gameData.currentStatus.install?.edition ?? 'retail')
     },
-    async importAccountCharacters(characters: Array<{ name: string; realm: string }>) {
+    async importAccountCharacters(characters: Array<{ name: string; realm: string } & AccountDetails>) {
       const signed = await session()
       if (!signed) throw new Error('Sign in with Battle.net to import your characters')
       const imported: string[] = [], failed: Array<{ name: string; reason: string }> = []
       for (const entry of characters.slice(0, 60)) {
-        try { imported.push((await addCharacter({ region: signed.region, realm: entry.realm, name: entry.name, edition: gameData.currentStatus.install?.edition ?? 'retail' })).id) } catch (error) { failed.push({ name: entry.name, reason: error instanceof Error ? error.message : 'Import failed' }) }
+        try { imported.push((await addCharacter({ ...entry, region: signed.region, edition: gameData.currentStatus.install?.edition ?? 'retail' })).id) } catch (error) { failed.push({ name: entry.name, reason: error instanceof Error ? error.message : 'Import failed' }) }
       }
       return { imported, failed }
     },

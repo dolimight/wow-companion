@@ -207,7 +207,8 @@ export function BattlenetImportSheet({ open, onOpenChange, onImported }: { open:
     } catch (e) { if (!cancelled.current) { setError(errorMessage(e)); setPhase("idle"); } }
   }
   const importMutation = useMutation({
-    mutationFn: () => api.importAccountCharacters([...chosen].map((key) => { const [name, realm] = key.split("|"); return { name: name!, realm: realm! }; })),
+    // Forever characters need the account list's details, since Blizzard has no profile for them below level 10
+    mutationFn: () => api.importAccountCharacters((characters.data ?? []).filter((c) => chosen.has(`${c.name}|${c.realm}`)).map((c) => ({ name: c.name, realm: c.realm, characterId: c.id, profilePath: c.profilePath, className: c.className, raceName: c.raceName, level: c.level }))),
     onSuccess: (result) => {
       void client.invalidateQueries();
       notify(result.failed.length ? `${result.imported.length} imported · ${result.failed.length} could not be read` : `${result.imported.length} characters imported`);

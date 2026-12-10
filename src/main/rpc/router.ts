@@ -207,7 +207,7 @@ export function createRouter(s:RouterServices){return t.router({
   completeBattlenetSignIn:p.mutation(()=>run(()=>s.connections.completeSignIn())),
   cancelBattlenetSignIn:p.mutation(()=>s.connections.cancelSignIn()),
   accountCharacters:p.query(()=>run(()=>s.connections.accountCharacters())),
-  importAccountCharacters:p.input(z.object({characters:z.array(z.object({name:z.string().min(1).max(100),realm:z.string().min(1).max(100)})).max(60)})).mutation(({input})=>run(()=>s.connections.importAccountCharacters(input.characters))),
+  importAccountCharacters:p.input(z.object({characters:z.array(z.object({name:z.string().min(1).max(100),realm:z.string().min(1).max(100),characterId:z.number().int().positive().nullable().default(null),profilePath:z.string().max(200).nullable().default(null),className:z.string().max(100).nullable().default(null),raceName:z.string().max(100).nullable().default(null),level:z.number().int().nonnegative().nullable().default(null)})).max(60)})).mutation(({input})=>run(()=>s.connections.importAccountCharacters(input.characters))),
   signOutBattlenet:p.mutation(()=>run(()=>s.connections.signOut())),
   changes:p.subscription(()=>observable<ChangeEvent>(emit=>{const listener=(event:ChangeEvent)=>emit.next(event);s.events.on('changed',listener);return()=>s.events.off('changed',listener)})),
 })}

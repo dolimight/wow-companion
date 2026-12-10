@@ -126,7 +126,7 @@ export const api={
  completeBattlenetSignIn:async()=>(await client()).completeBattlenetSignIn.mutate(),
  cancelBattlenetSignIn:async()=>(await client()).cancelBattlenetSignIn.mutate(),
  accountCharacters:async()=>(await client()).accountCharacters.query(),
- importAccountCharacters:async(characters:Array<{name:string;realm:string}>)=>(await client()).importAccountCharacters.mutate({characters}),
+ importAccountCharacters:async(characters:Array<{name:string;realm:string;characterId?:number|null;profilePath?:string|null;className?:string|null;raceName?:string|null;level?:number|null}>)=>(await client()).importAccountCharacters.mutate({characters}),
  signOutBattlenet:async()=>(await client()).signOutBattlenet.mutate(),
   chooseWowFolder:()=>native('chooseWowFolder'),
   chooseImportFile:()=>native('chooseImportFile'),chooseWatchFile:()=>native('chooseWatchFile'),

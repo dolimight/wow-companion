@@ -84,6 +84,26 @@ export function characterPath(lookup: { realm: string; name: string; surname?: s
   return `/profile/wow/character/${encodeURIComponent(realmSlug(lookup.realm))}/${encodeURIComponent(lookup.name.toLocaleLowerCase())}`
 }
 
+/** Blizzard's own link to a character's public profile, kept only when it is a character profile path */
+export function profilePathOf(href: string | null | undefined) {
+  if (!href) return null
+  try {
+    const path = new URL(href).pathname
+    return /^\/profile\/wow\/character\/[^/]+(\/[^/]+)?$/.test(path) ? path : null
+  } catch { return null }
+}
+
+/** A Forever profile path is /profile/wow/character/{name}-{surname}; names never contain a hyphen, so the rest is the surname */
+export function surnameFromPath(path: string | null | undefined) {
+  const slug = path?.match(/^\/profile\/wow\/character\/([^/]+)$/)?.[1]
+  if (!slug) return null
+  const value = decodeURIComponent(slug)
+  const split = value.indexOf('-')
+  if (split <= 0 || split === value.length - 1) return null
+  const surname = value.slice(split + 1)
+  return surname.charAt(0).toLocaleUpperCase() + surname.slice(1)
+}
+
 export function realmSlug(realm: string) {
   return realm.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
@@ -293,8 +313,8 @@ export function parseBlizzardProfile(input: { summary: unknown; equipment: unkno
 }
 
 /** Optional endpoints fail soft: a private keystone or PvP profile leaves those values unknown */
-export async function fetchBlizzardProfile(api: BlizzardApi, lookup: { region: BlizzardRegion; realm: string; name: string; surname?: string | null; edition?: Edition }, signal?: AbortSignal): Promise<BlizzardProfile> {
-  const base = characterPath(lookup)
+export async function fetchBlizzardProfile(api: BlizzardApi, lookup: { region: BlizzardRegion; realm: string; name: string; surname?: string | null; edition?: Edition; path?: string | null }, signal?: AbortSignal): Promise<BlizzardProfile> {
+  const base = profilePathOf(lookup.path ? `https://api.blizzard.com${lookup.path}` : null) ?? characterPath(lookup)
   const edition = lookup.edition ?? 'retail'
   const options = { region: lookup.region, signal, edition }
   const optional = (path: string) => api.get(base + path, 'profile', options).catch(error => { if (error instanceof BlizzardError && (error.status === 429 || error.status === 401)) throw error; return null })
@@ -315,12 +335,12 @@ export async function fetchBlizzardProfile(api: BlizzardApi, lookup: { region: B
   return parseBlizzardProfile({ summary, equipment, appearance, media, keystone, keystoneSeason, keystoneTimers, pvp, statistics, specializations, raids, currentExpansionId }, lookup.region)
 }
 
-const accountSchema = z.object({ wow_accounts: z.array(z.object({ characters: z.array(z.object({ id: z.number(), name: z.string(), level: z.number().optional(), realm: z.object({ name: z.string(), slug: z.string() }).optional(), playable_class: named.optional(), playable_race: named.optional() })).default([]) })).default([]) })
-export type AccountCharacter = { id: number; name: string; realm: string; level: number | null; className: string | null; raceName: string | null }
+const accountSchema = z.object({ wow_accounts: z.array(z.object({ characters: z.array(z.object({ id: z.number(), name: z.string(), level: z.number().optional(), realm: z.object({ name: z.string(), slug: z.string() }).optional(), playable_class: named.optional(), playable_race: named.optional(), character: z.object({ href: z.string() }).optional() })).default([]) })).default([]) })
+export type AccountCharacter = { id: number; name: string; realm: string; level: number | null; className: string | null; raceName: string | null; profilePath: string | null }
 
 export async function fetchAccountCharacters(api: BlizzardApi, userToken: string, region: BlizzardRegion, signal?: AbortSignal, edition: Edition = 'retail'): Promise<AccountCharacter[]> {
   const data = accountSchema.parse(await api.get('/profile/user/wow', 'profile', { region, token: userToken, signal, what: 'This account', edition }))
-  return data.wow_accounts.flatMap(account => account.characters).map(c => ({ id: c.id, name: c.name, realm: c.realm?.name ?? 'Forever', level: c.level ?? null, className: c.playable_class?.name ?? null, raceName: c.playable_race?.name ?? null })).sort((a, b) => (b.level ?? 0) - (a.level ?? 0) || a.name.localeCompare(b.name))
+  return data.wow_accounts.flatMap(account => account.characters).map(c => ({ id: c.id, name: c.name, realm: c.realm?.name ?? 'Forever', profilePath: profilePathOf(c.character?.href), level: c.level ?? null, className: c.playable_class?.name ?? null, raceName: c.playable_race?.name ?? null })).sort((a, b) => (b.level ?? 0) - (a.level ?? 0) || a.name.localeCompare(b.name))
 }
 
 const realmIndexSchema = z.object({ realms: z.array(z.object({ name: z.string(), slug: z.string() })).default([]) })

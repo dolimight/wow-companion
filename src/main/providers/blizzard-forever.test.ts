@@ -16,3 +16,16 @@ describe('WoW: Forever on the Blizzard API', () => {
     expect(profile).toMatchObject({ name: 'Astra', realm: 'Forever', realmSlug: 'forever', level: 42, className: 'Warrior' })
   })
 })
+
+describe('Forever account characters', () => {
+  it('keeps Blizzard profile links and reads the surname from them', async () => {
+    const { profilePathOf, surnameFromPath } = await import('./blizzard')
+    expect(profilePathOf('https://us.api.blizzard.com/profile/wow/character/kaitlyn-ironbrew?namespace=profile-forever-us')).toBe('/profile/wow/character/kaitlyn-ironbrew')
+    expect(profilePathOf('https://us.api.blizzard.com/profile/wow/character/zuljin/dolimight')).toBe('/profile/wow/character/zuljin/dolimight')
+    expect(profilePathOf('https://us.api.blizzard.com/data/wow/item/1')).toBeNull()
+    expect(profilePathOf('not a url')).toBeNull()
+    expect(surnameFromPath('/profile/wow/character/kaitlyn-ironbrew')).toBe('Ironbrew')
+    expect(surnameFromPath('/profile/wow/character/kaitlyn')).toBeNull()
+    expect(surnameFromPath('/profile/wow/character/zuljin/dolimight')).toBeNull()
+  })
+})
