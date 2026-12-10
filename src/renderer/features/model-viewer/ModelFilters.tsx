@@ -75,7 +75,7 @@ export function ModelFilters({ value, onChange, items, looks, forever = false }:
       {items && (
         <>
           <AppSelect label="Quality" value={value.quality == null ? 'any' : String(value.quality)} options={[{ value: 'any', label: 'Any quality' }, ...qualityNames.map((name, index) => ({ value: String(index), label: name }))]} onValueChange={next => set({ quality: next === 'any' ? null : Number(next) })} />
-          <AppSelect label="Source" value={value.source} options={[{ value: 'any', label: 'Any source' }, { value: 'dungeon', label: 'Dungeons' }, { value: 'raid', label: 'Raids' }, { value: 'crafted', label: 'Crafted' }]} onValueChange={next => set({ source: next as ModelFilterValues['source'] })} />
+          {!forever && <AppSelect label="Source" value={value.source} options={[{ value: 'any', label: 'Any source' }, { value: 'dungeon', label: 'Dungeons' }, { value: 'raid', label: 'Raids' }, { value: 'crafted', label: 'Crafted' }]} onValueChange={next => set({ source: next as ModelFilterValues['source'] })} />}
           {!forever && <AppSelect label="Expansion" value={value.expansion == null ? 'any' : String(value.expansion)} options={[{ value: 'any', label: 'Any expansion' }, ...expansionNames.map((name, index) => ({ value: String(index), label: name })).reverse()]} onValueChange={next => set({ expansion: next === 'any' ? null : Number(next) })} />}
           <div className="model-filter">
             <span>Item level</span>

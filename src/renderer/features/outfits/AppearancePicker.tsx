@@ -50,13 +50,15 @@ export function AppearancePicker({ slot, label, character, onClose, onPick }: {
   const host = useRef<HTMLDivElement>(null)
   const { data: gameData } = useGameData()
   const ready = gameData?.state === 'ready'
+  // WoW: Forever's files have one expansion and no item sources, so those filters would only empty the grid
+  const forever = gameData?.install?.edition === 'forever'
   const weaponSlot = slot === 'mainHand' || slot === 'offHand'
   const allowed = classWeaponSubclasses(character.className)
   const families = weaponFamilies.filter(entry => !allowed || entry.subclasses.some(id => allowed.includes(id)))
   const filters = {
-    slot, text: term, armor: armorForClass(character.className), source,
+    slot, text: term, armor: armorForClass(character.className), source: forever ? 'any' as const : source,
     character: { className: character.className, specId: character.specId, level: character.level },
-    quality: quality === 'any' ? null : Number(quality), expansion: expansion === 'any' ? null : Number(expansion),
+    quality: quality === 'any' ? null : Number(quality), expansion: forever || expansion === 'any' ? null : Number(expansion),
     inventoryTypes: weaponSlot ? wieldFilters[wield] ?? null : null,
     weaponSubclasses: weaponSlot && wield !== 'off' ? families.find(entry => entry.value === weapon)?.subclasses ?? null : null,
   }
@@ -96,9 +98,9 @@ export function AppearancePicker({ slot, label, character, onClose, onPick }: {
         <label className="model-page-search"><Search size={15} aria-hidden="true" />
           <Input autoFocus aria-label="Search appearances" placeholder="Search by item name" maxLength={100} value={text} onChange={event => setText(event.currentTarget.value)} />
         </label>
-        <AppSelect label="Expansion" value={expansion} onValueChange={setExpansion} options={[{ value: 'any', label: 'Any expansion' }, ...expansionNames.map((name, i) => ({ value: String(i), label: name })).reverse()]} />
+        {!forever && <AppSelect label="Expansion" value={expansion} onValueChange={setExpansion} options={[{ value: 'any', label: 'Any expansion' }, ...expansionNames.map((name, i) => ({ value: String(i), label: name })).reverse()]} />}
         <AppSelect label="Quality" value={quality} onValueChange={setQuality} options={[{ value: 'any', label: 'Any quality' }, ...qualityNames.map((name, i) => ({ value: String(i), label: name }))]} />
-        <AppSelect label="Source" value={source} onValueChange={value => setSource(value as typeof source)} options={sources} />
+        {!forever && <AppSelect label="Source" value={source} onValueChange={value => setSource(value as typeof source)} options={sources} />}
         {weaponSlot && <>
           <AppSelect label="Handedness" value={wield} onValueChange={value => { setWield(value); if (value === 'off') setWeapon('any') }}
             options={slot === 'offHand'
